@@ -9,7 +9,7 @@ import { GUIDES } from "./guides-data.mjs";
 
 const ROOT = process.cwd();
 const DOMAIN = "https://calcwisehub.com";
-const ASSET_VER = "20261223.4";
+const ASSET_VER = "20261224.1";
 const TODAY = "2026-12-23";
 const AFFILIATES = JSON.parse(fs.readFileSync(path.join(ROOT, "affiliates.json"), "utf8"));
 const SCENARIOS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/scenarios.json"), "utf8")).scenarios || [];
@@ -198,26 +198,39 @@ function renderScenarioLinksHtml(lang, lp, items, headingOpts = {}) {
   `;
 }
 
-function selectAdjacentScenarios(engine, currentScenario, allScenarios, maxCount = 3) {
-  const groupForTool = (tool) => engine.CATALOG_GROUPS.find((g) => g.slugs.includes(tool))?.id || "";
-  const currentGroup = groupForTool(currentScenario.tool);
-  const sameTool = allScenarios.filter((s) => s.slug !== currentScenario.slug && s.tool === currentScenario.tool);
-  const samePillar = allScenarios.filter(
-    (s) => s.slug !== currentScenario.slug && s.tool !== currentScenario.tool && groupForTool(s.tool) === currentGroup
-  );
-  const others = allScenarios.filter(
-    (s) => s.slug !== currentScenario.slug && s.tool !== currentScenario.tool && groupForTool(s.tool) !== currentGroup
-  );
-  // Pick closest neighbors within the same tool first, then same financial pillar
-  const sameToolIdx = allScenarios.filter((s) => s.tool === currentScenario.tool).findIndex((s) => s.slug === currentScenario.slug);
-  const orderedSameTool = sameTool
-    .map((s) => {
-      const idx = allScenarios.filter((x) => x.tool === currentScenario.tool).findIndex((x) => x.slug === s.slug);
-      return { s, dist: Math.abs(idx - sameToolIdx) };
-    })
+const TOPIC_CLUSTERS = [
+  ["paycheck", "income-tax"],
+  ["loan", "prepayment", "mortgage-affordability", "mortgage-rate-change", "down-payment", "rent-vs-buy", "mortgage-amortized", "mortgage-principal", "combination-loan"],
+  ["credit-card-minimum", "credit-card-interest", "credit-card-installment", "debt-ratio"],
+  ["emergency-fund", "savings-goal", "monthly-budget"],
+  ["sip-compound", "roth-ira", "fire-retirement", "retirement", "401k", "etf-return", "dividend-reinvestment", "dividend-yield", "cagr", "irr", "xirr", "inflation"],
+  ["profit-margin", "gross-margin", "sales-tax", "vat", "exchange-rate"],
+];
+
+function selectAdjacentScenarios(_engine, currentScenario, allScenarios, maxCount = 3) {
+  const clusterForTool = (tool) => TOPIC_CLUSTERS.findIndex((c) => c.includes(tool));
+  const currentCluster = clusterForTool(currentScenario.tool);
+
+  const toolScenarios = allScenarios.filter((s) => s.tool === currentScenario.tool);
+  const sameToolIdx = toolScenarios.findIndex((s) => s.slug === currentScenario.slug);
+  const orderedSameTool = toolScenarios
+    .filter((s) => s.slug !== currentScenario.slug)
+    .map((s) => ({
+      s,
+      dist: Math.abs(toolScenarios.findIndex((x) => x.slug === s.slug) - sameToolIdx),
+    }))
     .sort((a, b) => a.dist - b.dist)
     .map((x) => x.s);
-  return [...orderedSameTool, ...samePillar, ...others].slice(0, maxCount);
+
+  const sameTopicCluster = currentCluster >= 0
+    ? allScenarios.filter(
+        (s) => s.slug !== currentScenario.slug && s.tool !== currentScenario.tool && clusterForTool(s.tool) === currentCluster
+      )
+    : [];
+
+  // Never fall back across unrelated financial topics (e.g. never place paycheck scenarios on profit-margin).
+  // When empty, scenariosHtml is omitted and the page falls back cleanly to same-category Related Calculators.
+  return [...orderedSameTool, ...sameTopicCluster].slice(0, maxCount);
 }
 
 function renderGuideCardsHtml(lang, lp, items, headingOpts = {}) {
@@ -1100,7 +1113,9 @@ function writeHeaders(resources) {
   const rules = [
     defaults,
     ...["js", "css", "svg", "jpg", "png"].map(ext => `/assets/*.${ext}\n  Cache-Control: public, max-age=31536000, immutable`),
-    ...["sitemap.xml", "robots.txt", "ads.txt"].map(name => `/${name}\n  Cache-Control: public, max-age=86400`),
+    `/sitemap.xml\n  Cache-Control: public, max-age=300, must-revalidate\n  Content-Type: application/xml; charset=utf-8`,
+    `/robots.txt\n  Cache-Control: public, max-age=300, must-revalidate`,
+    `/ads.txt\n  Cache-Control: public, max-age=3600, must-revalidate`,
     `/.well-known/*\n${protect}`,
     ...[...resources, keyFile].map(name => {
       const type = name.endsWith(".json") ? "application/json" : "text/plain";
@@ -1283,6 +1298,7 @@ function buildAll() {
         highlights: loc.highlights,
         parentCrumb: parentTitle,
         crumbLabel: loc.crumbLabel || h1,
+        parentBackLink: { href: lp(parentRoute), title: parentTitle },
         customFaqs: scFaqs,
         titleFor,
         answer,

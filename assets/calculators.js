@@ -2090,6 +2090,8 @@
       "emergency-fund": ["monthly-budget", "savings-goal", "paycheck", "debt-ratio"],
       "savings-goal": ["emergency-fund", "sip-compound", "monthly-budget", "down-payment"],
       "income-tax": ["paycheck", "monthly-budget", "401k", "retirement"],
+      "paycheck": ["income-tax", "monthly-budget", "savings-goal", "emergency-fund"],
+      "profit-margin": ["gross-margin", "sales-tax", "vat", "exchange-rate"],
       "gross-margin": ["profit-margin", "vat", "sales-tax", "exchange-rate"],
       "exchange-rate": ["vat", "sales-tax", "gross-margin", "profit-margin"],
       "sales-tax": ["vat", "exchange-rate", "gross-margin", "monthly-budget"],
@@ -2377,15 +2379,19 @@
     `;
   }
 
-  function renderRelatedHtml(slug, localPathFn, titleFor) {
+  function renderRelatedHtml(slug, localPathFn, titleFor, parentBackLink = null) {
     const rel = relatedSlugsFor(slug);
+    const backBtn = parentBackLink
+      ? `<a class="glass-btn" href="${parentBackLink.href}">← ${escapeHtml(tPair(`返回完整版：${parentBackLink.title}`, `Back to Full ${parentBackLink.title}`))}</a>`
+      : "";
     return `
-      <section class="section-block glass-card">
+      <section class="section-block glass-card" data-related-calculators>
         <div class="section-header">
           <div>
             <span class="badge badge--neutral">${escapeHtml(tPair("关联测算工具", "Next Decision Step"))}</span>
             <h2>${escapeHtml(tPair("搭配使用，交叉验证你的财务方案", "Continue Modelling With Related Calculators"))}</h2>
           </div>
+          ${backBtn}
         </div>
         <div class="calc-grid">
           ${rel.map((rSlug) => {
@@ -2796,7 +2802,7 @@
 
           ${page.scenariosHtml || ""}
 
-          ${renderRelatedHtml(slug, localPathFn, page.titleFor)}
+          ${renderRelatedHtml(slug, localPathFn, page.titleFor, !page.scenariosHtml ? page.parentBackLink : null)}
         </div>
 
         <aside class="calc-side-col">
