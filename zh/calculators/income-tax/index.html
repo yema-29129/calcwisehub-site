@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个税计算器（含公式与敏感度对比表）- CalcwiseHub</title>
+    <meta name="description" content="个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="keywords" content="个税计算器" />
+    <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://calcwisehub.com/zh/calculators/income-tax/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/income-tax/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/calculators/income-tax/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/calculators/income-tax/" />
+
+    <meta property="og:site_name" content="CalcwiseHub" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="个税计算器（含公式与敏感度对比表）- CalcwiseHub" />
+    <meta property="og:description" content="个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta property="og:url" content="https://calcwisehub.com/zh/calculators/income-tax/" />
+    <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="个税计算器（含公式与敏感度对比表）- CalcwiseHub" />
+    <meta name="twitter:description" content="个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcwisehub.com/zh/"},{"@type":"ListItem","position":2,"name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/"},{"@type":"ListItem","position":3,"name":"个税计算器","item":"https://calcwisehub.com/zh/calculators/income-tax/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"个税计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/income-tax/","description":"个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么税后结果只是估算？","acceptedAnswer":{"@type":"Answer","text":"因为各国税务制度、社保缴纳基数、专项扣除和个人情况可能不同。这个结果适合做初步判断，不等于最终薪资单。"}},{"@type":"Question","name":"跨国求职时还能用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。它特别适合用来做相对比较，但正式决定前仍建议核对当地税务和雇主福利规则。"}},{"@type":"Question","name":"毛利率（Margin）和加价率（Markup）有什么区别？","acceptedAnswer":{"@type":"Answer","text":"利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。"}},{"@type":"Question","name":"谈薪或接单报价时为什么要先折算有效税负？","acceptedAnswer":{"@type":"Answer","text":"累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。"}}]}]</script>
+    <script src="/assets/site.js?v=20261223" defer></script>
+    <script src="/assets/calculators.js?v=20261223" defer></script>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/zh/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>实时演算</span>
+              </span>
+              <span>财务与商业决策计算工作台</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/zh/">工作台首页</a><a class="nav__link" href="/zh/calculators/">全部计算器</a><a class="nav__link" href="/zh/guide/">公式与方法论</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/calculators/income-tax/" class="" hreflang="en">EN</a>
+                <a href="/zh/calculators/income-tax/" class="is-active" hreflang="zh-CN">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="切换深浅主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-stack">
+        
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a>
+        <span>/</span>
+        <a href="/zh/calculators/">全部计算器</a>
+        <span>/</span>
+        <span>个税计算器</span>
+      </nav>
+
+      <section class="kpi-strip" data-kpi-strip>
+        
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>税后月收入</span>
+          <span class="dot pulse" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-box__value is-accent">¥16,110.00</div>
+        <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>预估月税额</span>
+          
+        </div>
+        <div class="kpi-box__value ">¥890.00</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>综合扣除后应税额</span>
+          
+        </div>
+        <div class="kpi-box__value ">¥11,000.00</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>税负比例</span>
+          
+        </div>
+        <div class="kpi-box__value ">4.45%</div>
+        
+      </div>
+    
+      </section>
+
+      <div class="ad-slot" data-ad-slot="income-tax-top"></div>
+
+      <div class="calc-workspace">
+        <div class="calc-main-col">
+          <section class="calc-header-card glass-card">
+            <div class="calc-title-block">
+              <div class="calc-meta-row">
+                <span class="badge">税务 / 薪资</span>
+                <span class="badge badge--neutral">默认币种：CNY</span>
+              </div>
+              <h1>个税计算器</h1>
+              <p>快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。</p>
+            </div>
+            <div class="calc-highlights">
+              <span class="highlight-chip">自动按地区匹配税务说明</span><span class="highlight-chip">适合谈薪与预算规划</span><span class="highlight-chip">看清税后收入而不是只看税前</span>
+            </div>
+
+            <form class="form-panel" data-calculator-form="income-tax" novalidate>
+              <div class="form-grid" data-fields>
+                
+        <div class="field ">
+          <label for="monthly-income">税前月收入</label>
+          <input id="monthly-income" name="monthly-income" type="number"  value="20000" />
+        </div>
+      
+        <div class="field ">
+          <label for="social-insurance">社保/福利扣除</label>
+          <input id="social-insurance" name="social-insurance" type="number"  value="3000" />
+        </div>
+      
+        <div class="field field--full">
+          <label for="special-deduction">专项附加扣除</label>
+          <input id="special-deduction" name="special-deduction" type="number"  value="1000" />
+        </div>
+      
+              </div>
+              
+                <div class="preset-bar">
+                  <span class="preset-bar__label">快捷情景预设：</span>
+                  <div class="pill-row" data-preset-row>
+                    <button type="button" class="pill " data-preset-index="0">低水位 (-15%)</button><button type="button" class="pill is-active" data-preset-index="1">标准测算</button><button type="button" class="pill " data-preset-index="2">增长情景 (+20%)</button>
+                  </div>
+                </div>
+              
+              <div class="action-bar">
+                <div class="action-group">
+                  <button type="submit" class="glass-btn primary">重新计算</button>
+                  <button type="button" class="glass-btn" data-calc-action="csv">导出对比 CSV</button>
+                  <button type="button" class="glass-btn" data-calc-action="copy">复制带参数链接</button>
+                  <button type="button" class="glass-btn" data-calc-action="reset">重置默认值</button>
+                </div>
+                <span class="live-hint" data-live-feedback>
+                  <span class="dot pulse" aria-hidden="true"></span>
+                  <span>输入变更实时同步刷新</span>
+                </span>
+              </div>
+            </form>
+          </section>
+
+          <section class="section-block glass-card" data-charts-section>
+            <div class="section-header">
+              <div>
+                <span class="badge">可视化趋势</span>
+                <h2>周期变化与结构对比图</h2>
+              </div>
+            </div>
+            <div data-charts><div class="charts-grid">
+        <article class="chart-box">
+          <div>
+            <h3>税前与税后收入对比</h3>
+            <p>直观看懂收入被税费和扣除影响后的变化。</p>
+          </div>
+          <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>税前收入</span>
+      
+        <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>税后收入</span>
+      </div>
+          <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="税前与税后收入对比">
+            <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            
+          <path d="M0.0,158.5 L50.9,154.6 L101.8,148.6 L152.7,140.6 L203.6,130.7 L254.5,118.9 L305.5,105.4 L356.4,90.1 L407.3,73.1 L458.2,54.4 L509.1,34.0 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
+          <path d="M0.0,158.5 L50.9,154.6 L101.8,148.6 L152.7,140.6 L203.6,130.7 L254.5,118.9 L305.5,105.4 L356.4,90.1 L407.3,73.1 L458.2,54.4 L509.1,34.0 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          <path d="M0.0,158.8 L50.9,155.7 L101.8,150.8 L152.7,144.4 L203.6,136.4 L254.5,126.9 L305.5,116.0 L356.4,103.7 L407.3,90.0 L458.2,74.9 L509.1,58.5 L560.0,40.8 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
+          <path d="M0.0,158.8 L50.9,155.7 L101.8,150.8 L152.7,144.4 L203.6,136.4 L254.5,126.9 L305.5,116.0 L356.4,103.7 L407.3,90.0 L458.2,74.9 L509.1,58.5 L560.0,40.8" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          </svg>
+          <div class="chart-axis-row">
+            <span>第1年</span>
+            <span>第6年</span>
+            <span>第12年</span>
+          </div>
+        </article>
+      
+        <article class="chart-box">
+          <div>
+            <h3>提薪后的到手增幅</h3>
+            <p>税前增加不一定等于到手等比例增加。</p>
+          </div>
+          <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>税前增长</span>
+      
+        <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>税后增长</span>
+      </div>
+          <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="提薪后的到手增幅">
+            <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            
+          <path d="M0.0,157.9 L62.2,152.5 L124.4,144.0 L186.7,132.8 L248.9,118.9 L311.1,102.5 L373.3,83.5 L435.6,62.1 L497.8,38.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
+          <path d="M0.0,157.9 L62.2,152.5 L124.4,144.0 L186.7,132.8 L248.9,118.9 L311.1,102.5 L373.3,83.5 L435.6,62.1 L497.8,38.2 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          <path d="M0.0,158.4 L62.2,154.3 L124.4,148.0 L186.7,139.6 L248.9,129.1 L311.1,116.8 L373.3,102.5 L435.6,86.4 L497.8,68.4 L560.0,48.7 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
+          <path d="M0.0,158.4 L62.2,154.3 L124.4,148.0 L186.7,139.6 L248.9,129.1 L311.1,116.8 L373.3,102.5 L435.6,86.4 L497.8,68.4 L560.0,48.7" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          </svg>
+          <div class="chart-axis-row">
+            <span>第1年</span>
+            <span>第5年</span>
+            <span>第10年</span>
+          </div>
+        </article>
+      </div></div>
+          </section>
+
+          <div class="ad-slot" data-ad-slot="income-tax-mid"></div>
+
+          <div data-comparisons>
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>不同收入水平的税后参考</h2>
+            <p>以当前扣除参数为基础，查看不同薪资下的大致到手变化。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>税前月收入</th><th>税后月收入</th><th>税负比例</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>¥16,000.00</td><td>¥12,510.00</td><td>3.06%</td></tr><tr><td>¥20,000.00</td><td>¥16,110.00</td><td>4.45%</td></tr><tr><td>¥24,000.00</td><td>¥19,410.00</td><td>6.63%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>税前月收入敏感度对比</h2>
+            <p>保持其余输入不变，观察单一核心变量上下浮动时的结果差异。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>税前月收入</th><th>税后月收入</th><th>预估月税额</th><th>综合扣除后应税额</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>17,000</td><td>¥13,410.00</td><td>¥590.00</td><td>¥8,000.00</td></tr><tr><td>20,000</td><td>¥16,110.00</td><td>¥890.00</td><td>¥11,000.00</td></tr><tr><td>23,000</td><td>¥18,610.00</td><td>¥1,390.00</td><td>¥14,000.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>社保/福利扣除敏感度对比</h2>
+            <p>保持其余输入不变，观察单一核心变量上下浮动时的结果差异。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>社保/福利扣除</th><th>税后月收入</th><th>预估月税额</th><th>综合扣除后应税额</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2,550</td><td>¥16,515.00</td><td>¥935.00</td><td>¥11,450.00</td></tr><tr><td>3,000</td><td>¥16,110.00</td><td>¥890.00</td><td>¥11,000.00</td></tr><tr><td>3,450</td><td>¥15,705.00</td><td>¥845.00</td><td>¥10,550.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+          <div data-insights-article>
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--green">公式方法论与解读</span>
+            <h2>计算原理与实操判断要点</h2>
+          </div>
+        </div>
+        <div class="formula-callout"><strong class="mono">核心公式：</strong><span>应纳税所得额 = max(税前收入 − 社保福利扣除 − 免征额及专项附加扣除, 0)，套用超额累进税率表计算预估税额与税后实发工资。</span></div>
+        <div class="insight-grid">
+          <div class="insight-box"><strong>核心结论速读</strong><p>按中国大陆综合所得月度免征额（5,000 元）与累进税率表估算。</p></div><div class="insight-box"><strong>适合哪些场景</strong><p>谈 offer、做年预算、比较不同城市薪资时都很有用。</p></div><div class="insight-box"><strong>最容易忽略的点</strong><p>很多人只看税前涨薪，却没有意识到税后实际提升可能比想象中小。</p></div>
+        </div>
+        <div class="article-stack">
+          
+            <article class="article-subcard">
+              <h3>为什么税后收入比税前数字更重要</h3>
+              <p>真正决定生活质量和储蓄能力的，不是合同上的税前数字，而是每个月实际到账的金额。个税计算器最大的价值，是把“看起来很高”的收入，拆成真实可以支配的现金流。</p><p>考虑到 中国 的税务环境与福利扣除习惯会不同，页面默认使用更贴近该地区的说明与币种。</p>
+              
+            </article>
+          
+            <article class="article-subcard">
+              <h3>如何把结果用在现实决策里</h3>
+              
+              <ul><li>比较两个 offer 时，优先看税后差额。</li><li>做月预算时，用税后收入减去固定支出。</li><li>如果跨地区工作，注意币种、社保和扣除口径差异。</li></ul>
+            </article>
+          
+        </div>
+      </section>
+    </div>
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">常见问题解答</span>
+            <h2>使用前最常遇到的关键疑问</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          
+            <details class="faq-item" open>
+              <summary>为什么税后结果只是估算？</summary>
+              <p>因为各国税务制度、社保缴纳基数、专项扣除和个人情况可能不同。这个结果适合做初步判断，不等于最终薪资单。</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>跨国求职时还能用吗？</summary>
+              <p>可以。它特别适合用来做相对比较，但正式决定前仍建议核对当地税务和雇主福利规则。</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>毛利率（Margin）和加价率（Markup）有什么区别？</summary>
+              <p>利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>谈薪或接单报价时为什么要先折算有效税负？</summary>
+              <p>累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。</p>
+            </details>
+          
+        </div>
+      </section>
+    
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--neutral">关联测算工具</span>
+            <h2>搭配使用，交叉验证你的财务方案</h2>
+          </div>
+        </div>
+        <div class="calc-grid">
+          
+              <a class="calc-card" href="/zh/calculators/paycheck/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">税务</span>
+                  </div>
+                  <h3>工资到手计算器</h3>
+                  <p>根据时薪、每周工时和扣税比例快速估算工资到手金额。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/profit-margin/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">经营 / 成本</span>
+                  </div>
+                  <h3>利润率计算器</h3>
+                  <p>快速计算收入、成本、利润和利润率，适合报价和经营分析。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/gross-margin/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">经营 / 成本</span>
+                  </div>
+                  <h3>毛利率计算器</h3>
+                  <p>计算售价、进货成本、毛利润和毛利率，适合电商、零售和服务定价。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/sales-tax/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">税务</span>
+                  </div>
+                  <h3>销售税计算器</h3>
+                  <p>输入税前金额和税率，快速算出销售税和税后总价。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+        </div>
+      </section>
+    
+        </div>
+
+        <aside class="calc-side-col">
+          <div class="side-summary-card glass-card">
+            <h2>
+              <span>实时测算摘要</span>
+              <span class="status-pill"><span class="dot pulse"></span>实时</span>
+            </h2>
+            <div class="side-kpi-list" data-side-kpis>
+              
+      <div class="side-kpi-item">
+        <small>税后月收入</small>
+        <strong>¥16,110.00</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>预估月税额</small>
+        <strong>¥890.00</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>综合扣除后应税额</small>
+        <strong>¥11,000.00</strong>
+      </div>
+    
+            </div>
+            <p class="side-note" data-side-note>按中国大陆综合所得月度免征额（5,000 元）与累进税率表估算。</p>
+            <div class="disclaimer-box">
+              免责声明：测算结果基于标准财务数学模型，仅供个人规划与方案对比参考，不构成税务、信贷审批或投资建议。
+            </div>
+            <div class="ad-slot" data-ad-slot="income-tax-sidebar"></div>
+          </div>
+        </aside>
+      </div>
+    
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/zh/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>透明公式 · 情景敏感度矩阵 · 本地隐私计算</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                提供房贷摊销、提前还贷、定投复利、FIRE 退休、信用卡真实年化成本及商业毛利净利率测算。所有输入均在浏览器本地即时运算，不上传个人财务隐私。
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>核心专栏</h3>
+              <div class="site-footer__links">
+                <a href="/zh/calculators/loan/">贷款与房贷摊销计算器</a>
+                <a href="/zh/calculators/prepayment/">提前还款划算度对比</a>
+                <a href="/zh/calculators/sip-compound/">定投复利增长模型</a>
+                <a href="/zh/calculators/401k/">401(k) 与退休金匹配</a>
+                <a href="/zh/calculators/profit-margin/">商业利润率与加价率</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>方法论与站点合规</h3>
+              <div class="site-footer__links">
+                <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/about/">关于 CalcwiseHub</a>
+                <a href="/zh/privacy/">隐私与 Cookie 政策</a>
+                <a href="/zh/terms/">服务使用条款</a>
+                <a href="/zh/disclaimer/">财务免责声明</a>
+                <a href="/zh/contact/">联系与纠错反馈</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
+            <span>
+              合作伙伴：
+              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
+              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">天马黑珍珠社群</a> ·
+              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>本站使用本地存储记忆深浅主题偏好，并使用匿名分析优化计算器体验。</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>知道了</button>
+      </div>
+    </div>
+  </body>
+</html>

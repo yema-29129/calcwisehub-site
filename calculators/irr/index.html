@@ -1,99 +1,525 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IRR 内部收益率计算器 - 全球计算器中心</title>
-    <meta name="description" content="IRR 内部收益率计算器 - 根据项目初始投入和未来现金流，估算内部收益率，适合项目回报比较。 适合项目回报比较；把现金流统一成一个收益率；适合投资复盘和方案筛选。 支持在线测算、结果对比、图表说明与常见问题查看。" />
-    <meta name="keywords" content="IRR 内部收益率计算器,IRR 内部收益率计算器 在线计算器,免费 IRR 内部收益率计算器,IRR 内部收益率计算器 工具,投资理财,适合项目回报比较,把现金流统一成一个收益率,适合投资复盘和方案筛选,结果说明,常见问题,calcwisehub" />
-<link rel="canonical" href="https://calcwisehub.com/calculators/irr/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/calculators/irr/" />
-    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/en/calculators/irr/" />
-    <link rel="alternate" hreflang="es" href="https://calcwisehub.com/es/calculators/irr/" />
-    <link rel="alternate" hreflang="fr" href="https://calcwisehub.com/fr/calculators/irr/" />
-    <link rel="alternate" hreflang="de" href="https://calcwisehub.com/de/calculators/irr/" />
-    <link rel="alternate" hreflang="pt" href="https://calcwisehub.com/pt/calculators/irr/" />
-    <link rel="alternate" hreflang="ru" href="https://calcwisehub.com/ru/calculators/irr/" />
-    <link rel="alternate" hreflang="ja" href="https://calcwisehub.com/ja/calculators/irr/" />
-    <link rel="alternate" hreflang="ko" href="https://calcwisehub.com/ko/calculators/irr/" />
-    <link rel="alternate" hreflang="ar" href="https://calcwisehub.com/ar/calculators/irr/" />
-    <link rel="alternate" hreflang="hi" href="https://calcwisehub.com/hi/calculators/irr/" />
-    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/en/calculators/irr/" />
+    <title>IRR Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub</title>
+    <meta name="description" content="IRR Calculator: Estimate internal rate of return from an upfront investment and future cash flows. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta name="keywords" content="IRR Calculator" />
+    
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://calcwisehub.com/calculators/irr/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/irr/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/calculators/irr/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/calculators/irr/" />
 
-    <meta name="robots" content="index,follow" />
-    <meta property="og:title" content="IRR 内部收益率计算器" />
-    <meta property="og:description" content="IRR 内部收益率计算器 - 根据项目初始投入和未来现金流，估算内部收益率，适合项目回报比较。 适合项目回报比较；把现金流统一成一个收益率；适合投资复盘和方案筛选。 支持在线测算、结果对比、图表说明与常见问题查看。" />
+    <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="IRR Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
+    <meta property="og:description" content="IRR Calculator: Estimate internal rate of return from an upfront investment and future cash flows. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
     <meta property="og:url" content="https://calcwisehub.com/calculators/irr/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IRR Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
+    <meta name="twitter:description" content="IRR Calculator: Estimate internal rate of return from an upfront investment and future cash flows. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
-    <link rel="icon" href="/assets/favicon.svg?v=20260323a" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20260323a" />
-    <script src="/assets/site.js?v=20261201-seo3" defer></script>
-    <script src="/assets/calculators.js?v=20260323a" defer></script>
-    <script src="/assets/calculators-extra.js?v=20260323a" defer></script>
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcwisehub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://calcwisehub.com/calculators/"},{"@type":"ListItem","position":3,"name":"IRR Calculator","item":"https://calcwisehub.com/calculators/irr/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"IRR Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/irr/","description":"IRR Calculator: Estimate internal rate of return from an upfront investment and future cash flows. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a higher IRR always better?","acceptedAnswer":{"@type":"Answer","text":"Not always. Cash-flow stability, risk, project scale, and payback timing still matter."}},{"@type":"Question","name":"What annual return assumption is realistic for long-term projections?","acceptedAnswer":{"@type":"Answer","text":"Test a conservative 5%–6% case alongside a 7%–8% historical equity baseline, and cross-check with a 2.5%–3% inflation assumption to view real purchasing power."}},{"@type":"Question","name":"Does a 0.50% difference in fees or tax drag matter over 20+ years?","acceptedAnswer":{"@type":"Answer","text":"Over a 20- to 30-year horizon, a 0.50% annual fee drag can erode 8% to 12% of ending wealth because lost fees stop compounding."}}]}]</script>
+    <script src="/assets/site.js?v=20261223" defer></script>
+    <script src="/assets/calculators.js?v=20261223" defer></script>
   </head>
   <body>
-    <div data-site-header></div>
-    <main class="calc-page">
-      <section class="page-hero">
-        <div class="container">
-          <div class="breadcrumb"><a href="/">首页</a><span>/</span><a href="/calculators/">计算器合集</a><span>/</span><span data-calc-title>IRR 内部收益率计算器</span></div>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>Live Engine</span>
+              </span>
+              <span>Financial & Business Decision Calculators</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/">Overview</a><a class="nav__link" href="/calculators/">All Calculators</a><a class="nav__link" href="/guide/">Methodology</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/calculators/irr/" class="is-active" hreflang="en">EN</a>
+                <a href="/zh/calculators/irr/" class="" hreflang="zh-CN">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-stack">
+        
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/calculators/">Calculators</a>
+        <span>/</span>
+        <span>IRR Calculator</span>
+      </nav>
+
+      <section class="kpi-strip" data-kpi-strip>
+        
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>IRR</span>
+          <span class="dot pulse" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-box__value is-accent">15.74%</div>
+        <div class="bar-track"><div class="bar-fill" style="width:16%"></div></div>
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Initial Investment</span>
+          
+        </div>
+        <div class="kpi-box__value ">$50,000.00</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Total Cash In</span>
+          
+        </div>
+        <div class="kpi-box__value ">$73,000.00</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Net Gain (Cash In - Investment)</span>
+          
+        </div>
+        <div class="kpi-box__value ">$23,000.00</div>
+        
+      </div>
+    
+      </section>
+
+      <div class="ad-slot" data-ad-slot="irr-top"></div>
+
+      <div class="calc-workspace">
+        <div class="calc-main-col">
+          <section class="calc-header-card glass-card">
+            <div class="calc-title-block">
+              <div class="calc-meta-row">
+                <span class="badge">Investing</span>
+                <span class="badge badge--neutral">Currency: USD</span>
+              </div>
+              <h1>IRR Calculator</h1>
+              <p>Estimate internal rate of return from an upfront investment and future cash flows.</p>
+            </div>
+            <div class="calc-highlights">
+              <span class="highlight-chip">Useful for project comparison</span><span class="highlight-chip">Turns cash flows into one rate</span><span class="highlight-chip">Works for investment review and screening</span>
+            </div>
+
+            <form class="form-panel" data-calculator-form="irr" novalidate>
+              <div class="form-grid" data-fields>
+                
+        <div class="field ">
+          <label for="initial-outflow">Initial Investment</label>
+          <input id="initial-outflow" name="initial-outflow" type="number"  value="50000" />
+        </div>
+      
+        <div class="field ">
+          <label for="year-1">Year 1 Cash Flow</label>
+          <input id="year-1" name="year-1" type="number"  value="14000" />
+        </div>
+      
+        <div class="field ">
+          <label for="year-2">Year 2 Cash Flow</label>
+          <input id="year-2" name="year-2" type="number"  value="17500" />
+        </div>
+      
+        <div class="field ">
+          <label for="year-3">Year 3 Cash Flow</label>
+          <input id="year-3" name="year-3" type="number"  value="19500" />
+        </div>
+      
+        <div class="field field--full">
+          <label for="year-4">Year 4 Cash Flow</label>
+          <input id="year-4" name="year-4" type="number"  value="22000" />
+        </div>
+      
+              </div>
+              
+                <div class="preset-bar">
+                  <span class="preset-bar__label">Quick Scenarios:</span>
+                  <div class="pill-row" data-preset-row>
+                    <button type="button" class="pill " data-preset-index="0">Conservative</button><button type="button" class="pill is-active" data-preset-index="1">Baseline Plan</button><button type="button" class="pill " data-preset-index="2">Accelerated (+25%)</button>
+                  </div>
+                </div>
+              
+              <div class="action-bar">
+                <div class="action-group">
+                  <button type="submit" class="glass-btn primary">Recalculate</button>
+                  <button type="button" class="glass-btn" data-calc-action="csv">Export CSV</button>
+                  <button type="button" class="glass-btn" data-calc-action="copy">Copy Share Link</button>
+                  <button type="button" class="glass-btn" data-calc-action="reset">Reset</button>
+                </div>
+                <span class="live-hint" data-live-feedback>
+                  <span class="dot pulse" aria-hidden="true"></span>
+                  <span>Auto-updates as you type</span>
+                </span>
+              </div>
+            </form>
+          </section>
+
+          <section class="section-block glass-card" data-charts-section>
+            <div class="section-header">
+              <div>
+                <span class="badge">Visual Projection</span>
+                <h2>Trajectory &amp; Breakdown Charts</h2>
+              </div>
+            </div>
+            <div data-charts><div class="charts-grid">
+        <article class="chart-box">
+          <div>
+            <h3>Cash-flow recovery path</h3>
+            <p>See how quickly the project recovers the upfront investment.</p>
+          </div>
+          <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Cumulative inflows</span>
+      
+        <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>Initial outflow</span>
+      </div>
+          <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="Cash-flow recovery path">
+            <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            
+          <path d="M0.0,131.6 L186.7,96.1 L373.3,56.6 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
+          <path d="M0.0,131.6 L186.7,96.1 L373.3,56.6 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          <path d="M0.0,58.6 L186.7,58.6 L373.3,58.6 L560.0,58.6 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
+          <path d="M0.0,58.6 L186.7,58.6 L373.3,58.6 L560.0,58.6" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          </svg>
+          <div class="chart-axis-row">
+            <span>Y1</span>
+            <span>Y2</span>
+            <span>Y4</span>
+          </div>
+        </article>
+      </div></div>
+          </section>
+
+          <div class="ad-slot" data-ad-slot="irr-mid"></div>
+
+          <div data-comparisons>
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Annual cash-flow table</h2>
+            <p>IRR becomes more useful once the cash-flow structure is clear.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Year</th><th>Cash Flow</th><th>Cumulative Inflows</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>$14,000.00</td><td>$14,000.00</td></tr><tr><td>2</td><td>$17,500.00</td><td>$31,500.00</td></tr><tr><td>3</td><td>$19,500.00</td><td>$51,000.00</td></tr><tr><td>4</td><td>$22,000.00</td><td>$73,000.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Sensitivity by Year 1 Cash Flow</h2>
+            <p>Hold other inputs constant to see how shifting this single driver changes the outcome.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Year 1 Cash Flow</th><th>IRR</th><th>Initial Investment</th><th>Total Cash In</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>13,995</td><td>15.73%</td><td>$50,000.00</td><td>$72,995.00</td></tr><tr><td>14,000</td><td>15.74%</td><td>$50,000.00</td><td>$73,000.00</td></tr><tr><td>14,005</td><td>15.74%</td><td>$50,000.00</td><td>$73,005.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Sensitivity by Initial Investment</h2>
+            <p>Hold other inputs constant to see how shifting this single driver changes the outcome.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Initial Investment</th><th>IRR</th><th>Initial Investment</th><th>Total Cash In</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>42,500</td><td>23.64%</td><td>$42,500.00</td><td>$73,000.00</td></tr><tr><td>50,000</td><td>15.74%</td><td>$50,000.00</td><td>$73,000.00</td></tr><tr><td>57,500</td><td>9.53%</td><td>$57,500.00</td><td>$73,000.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+          <div data-insights-article>
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--green">Formula &amp; Decision Context</span>
+            <h2>Mathematical Basis &amp; Practical Interpretation</h2>
+          </div>
+        </div>
+        <div class="formula-callout"><strong class="mono">Core Formula: </strong><span>IRR solves ∑ [CF_t / (1 + IRR)^t] = 0 for t = 0…N, representing the discount rate where Net Present Value (NPV) equals zero.</span></div>
+        <div class="insight-grid">
+          <div class="insight-box"><strong>Executive Takeaway</strong><p>IRR matters because it compresses uneven annual cash flows into one comparable return figure.</p></div><div class="insight-box"><strong>Primary decision use</strong><p>It is especially useful when comparing projects, stores, product lines, or one-off investments.</p></div><div class="insight-box"><strong>Key sensitivity driver</strong><p>Whenever the future cash-flow assumption changes, users naturally return to recalculate the return rate.</p></div>
+        </div>
+        <div class="article-stack">
+          
+            <article class="article-subcard">
+              <h3>Why IRR is often used to compare projects</h3>
+              <p>Many projects are difficult to judge from profit alone because timing and payback speed matter. IRR is designed to capture that pattern.</p>
+              
+            </article>
+          
+            <article class="article-subcard">
+              <h3>Step-by-step verification checklist</h3>
+              
+              <ul><li>Make sure the cash flows are estimated on a yearly basis.</li><li>Then compare the IRR against your target return.</li><li>Finally layer in risk and liquidity before deciding.</li></ul>
+            </article>
+          
         </div>
       </section>
-      <section class="container calc-shell">
-        <div class="calc-main">
-          <section class="calc-hero-stack content-card">
-            <article class="calc-hero-stack__content">
-              <div class="calc-hero-card__meta">
-                <span class="badge" data-calc-category>投资理财</span>
-                <span class="tag" data-region-context></span>
-              </div>
-              <h1 data-calc-title>IRR 内部收益率计算器</h1>
-              <p data-calc-subtitle>根据项目初始投入和未来现金流，估算内部收益率，适合项目回报比较。</p>
-              <div class="calc-hero-card__quick" data-calc-quick><div class="mini-stat"><strong>适合项目回报比较</strong><span>适合收藏和反复试算</span></div><div class="mini-stat"><strong>把现金流统一成一个收益率</strong><span>适合收藏和反复试算</span></div><div class="mini-stat"><strong>适合投资复盘和方案筛选</strong><span>适合收藏和反复试算</span></div></div>
-            </article>
-            <div class="calc-form-panel">
-              <div class="form-panel__head">
-                <span class="badge">直接输入参数开始测算</span>
-                <h2>核心结果</h2>
-                <p data-form-prompt></p>
-              </div>
-              <form class="calc-form" data-calculator-form="irr">
-                <div class="form-grid" data-fields></div>
-                <div data-hero-presets></div>
-                <div class="button-row">
-                  <button type="submit" data-submit-label>立即测算</button>
-                  <span class="live-feedback" data-live-feedback></span>
-                </div>
-              </form>
-            </div>
-          </section>
-          <section data-result-overview></section>
-          <section data-comparisons></section>
-          <section data-decision-guide></section>
-          <section data-scenarios></section>
-          <section class="article-grid" data-charts></section>
-          <section class="article-grid" data-article></section>
-          <section class="article-grid" data-faq></section>
-          <section data-related-tools></section>
+    </div>
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Frequently Asked Questions</span>
+            <h2>Common Questions &amp; Edge Cases</h2>
+          </div>
         </div>
-        <aside class="calc-sidebar">
-          <div class="result sticky-card result-panel">
-            <h2 data-result-heading>核心结果</h2>
-            <div class="result__grid" data-result-grid></div>
-            <p data-result-note></p>
-            <div data-result-actions></div>
-            <div class="disclaimer" data-disclaimer>结果用于测算与比较，不构成投资、税务、贷款或法律建议。请以实际机构规则和最新数据为准。</div>
-            <div data-ad-slot="irr-sidebar"></div>
+        <div class="faq-list">
+          
+            <details class="faq-item" open>
+              <summary>Is a higher IRR always better?</summary>
+              <p>Not always. Cash-flow stability, risk, project scale, and payback timing still matter.</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>What annual return assumption is realistic for long-term projections?</summary>
+              <p>Test a conservative 5%–6% case alongside a 7%–8% historical equity baseline, and cross-check with a 2.5%–3% inflation assumption to view real purchasing power.</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>Does a 0.50% difference in fees or tax drag matter over 20+ years?</summary>
+              <p>Over a 20- to 30-year horizon, a 0.50% annual fee drag can erode 8% to 12% of ending wealth because lost fees stop compounding.</p>
+            </details>
+          
+        </div>
+      </section>
+    
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--neutral">Next Decision Step</span>
+            <h2>Continue Modelling With Related Calculators</h2>
+          </div>
+        </div>
+        <div class="calc-grid">
+          
+              <a class="calc-card" href="/calculators/sip-compound/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Long-Term Investing / SIP</span>
+                  </div>
+                  <h3>SIP Compound Calculator</h3>
+                  <p>See contributions, gains, compounding speed, and long-term outcomes in a single focused page.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/401k/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Investing</span>
+                  </div>
+                  <h3>401(k) Calculator</h3>
+                  <p>Estimate 401(k) contributions, employer match, and long-term compounding for retirement planning.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/roth-ira/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Investing</span>
+                  </div>
+                  <h3>Roth IRA Calculator</h3>
+                  <p>Estimate Roth IRA contributions and tax-free long-term growth for retirement planning.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/fire-retirement/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Investing</span>
+                  </div>
+                  <h3>FIRE Calculator</h3>
+                  <p>Estimate the assets required for financial independence, the current gap, and how many years remain at your current savings pace.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+        </div>
+      </section>
+    
+        </div>
+
+        <aside class="calc-side-col">
+          <div class="side-summary-card glass-card">
+            <h2>
+              <span>Live Summary</span>
+              <span class="status-pill"><span class="dot pulse"></span>LIVE</span>
+            </h2>
+            <div class="side-kpi-list" data-side-kpis>
+              
+      <div class="side-kpi-item">
+        <small>IRR</small>
+        <strong>15.74%</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>Initial Investment</small>
+        <strong>$50,000.00</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>Total Cash In</small>
+        <strong>$73,000.00</strong>
+      </div>
+    
+            </div>
+            <p class="side-note" data-side-note>IRR matters because it compresses uneven annual cash flows into one comparable return figure.</p>
+            <div class="disclaimer-box">
+              Disclaimer: Outputs are mathematical estimates for planning and scenario comparison only, not official tax, lending, or investment advice.
+            </div>
+            <div class="ad-slot" data-ad-slot="irr-sidebar"></div>
           </div>
         </aside>
-      </section>
-    </main>
-    <div class="mobile-summary" data-mobile-summary></div>
-    <div data-site-footer></div>
+      </div>
+    
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>Transparent Formulas · Sensitivity Matrices · Client-Side Privacy</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                 precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Calculator Pillars</h3>
+              <div class="site-footer__links">
+                <a href="/calculators/loan/">Mortgage & Loan Calculator</a>
+                <a href="/calculators/prepayment/">Mortgage Prepayment Calculator</a>
+                <a href="/calculators/sip-compound/">Compound Interest & SIP</a>
+                <a href="/calculators/401k/">401(k) & Employer Match</a>
+                <a href="/calculators/profit-margin/">Profit Margin & Markup</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Methodology & Governance</h3>
+              <div class="site-footer__links">
+                <a href="/guide/">Formula Methodology</a>
+                <a href="/about/">About CalcwiseHub</a>
+                <a href="/privacy/">Privacy & Cookies</a>
+                <a href="/terms/">Terms of Use</a>
+                <a href="/disclaimer/">Financial Disclaimer</a>
+                <a href="/contact/">Contact & Feedback</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
+            <span>
+              Partners: 
+              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
+              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
+              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>We use local storage to save your theme preference and privacy-safe analytics to improve calculator accuracy.</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>Got it</button>
+      </div>
+    </div>
   </body>
 </html>

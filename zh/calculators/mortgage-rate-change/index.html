@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>房贷利率变化计算器（含公式与敏感度对比表）- CalcwiseHub</title>
+    <meta name="description" content="房贷利率变化计算器：比较利率上调或下调后，月供和总利息会发生多大变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="keywords" content="房贷利率变化计算器" />
+    <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://calcwisehub.com/zh/calculators/mortgage-rate-change/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/mortgage-rate-change/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/calculators/mortgage-rate-change/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/calculators/mortgage-rate-change/" />
+
+    <meta property="og:site_name" content="CalcwiseHub" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="房贷利率变化计算器（含公式与敏感度对比表）- CalcwiseHub" />
+    <meta property="og:description" content="房贷利率变化计算器：比较利率上调或下调后，月供和总利息会发生多大变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta property="og:url" content="https://calcwisehub.com/zh/calculators/mortgage-rate-change/" />
+    <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="房贷利率变化计算器（含公式与敏感度对比表）- CalcwiseHub" />
+    <meta name="twitter:description" content="房贷利率变化计算器：比较利率上调或下调后，月供和总利息会发生多大变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcwisehub.com/zh/"},{"@type":"ListItem","position":2,"name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/"},{"@type":"ListItem","position":3,"name":"房贷利率变化计算器","item":"https://calcwisehub.com/zh/calculators/mortgage-rate-change/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"房贷利率变化计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/mortgage-rate-change/","description":"房贷利率变化计算器：比较利率上调或下调后，月供和总利息会发生多大变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"只看月供变化就够了吗？","acceptedAnswer":{"@type":"Answer","text":"不够。月供决定当下压力，总利息变化决定长期成本。"}},{"@type":"Question","name":"等额本息与缩短年限怎么取舍？","acceptedAnswer":{"@type":"Answer","text":"如果家庭现金流有波动或有更高回报的低风险去处，可优先保证月供安全垫；如果利率偏高且现金充裕，缩短年限或提前还本能显著削减总利息。"}},{"@type":"Question","name":"结果包含房产税、物业费和房屋保险吗？","acceptedAnswer":{"@type":"Answer","text":"基础本息计算仅涵盖银行贷款本金与利息，实际买房月度持有支出还应预留物业费、维修基金及当地房产税费。"}}]}]</script>
+    <script src="/assets/site.js?v=20261223" defer></script>
+    <script src="/assets/calculators.js?v=20261223" defer></script>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/zh/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>实时演算</span>
+              </span>
+              <span>财务与商业决策计算工作台</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/zh/">工作台首页</a><a class="nav__link" href="/zh/calculators/">全部计算器</a><a class="nav__link" href="/zh/guide/">公式与方法论</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/calculators/mortgage-rate-change/" class="" hreflang="en">EN</a>
+                <a href="/zh/calculators/mortgage-rate-change/" class="is-active" hreflang="zh-CN">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="切换深浅主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-stack">
+        
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a>
+        <span>/</span>
+        <a href="/zh/calculators/">全部计算器</a>
+        <span>/</span>
+        <span>房贷利率变化计算器</span>
+      </nav>
+
+      <section class="kpi-strip" data-kpi-strip>
+        
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>原月供</span>
+          <span class="dot pulse" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-box__value is-accent">¥5,277.78</div>
+        <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>新月供</span>
+          
+        </div>
+        <div class="kpi-box__value ">¥5,011.57</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>每月变化</span>
+          
+        </div>
+        <div class="kpi-box__value ">-¥266.21</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>总利息变化</span>
+          
+        </div>
+        <div class="kpi-box__value ">-¥70,279.62</div>
+        
+      </div>
+    
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mortgage-rate-change-top"></div>
+
+      <div class="calc-workspace">
+        <div class="calc-main-col">
+          <section class="calc-header-card glass-card">
+            <div class="calc-title-block">
+              <div class="calc-meta-row">
+                <span class="badge">贷款 / 房产</span>
+                <span class="badge badge--neutral">默认币种：CNY</span>
+              </div>
+              <h1>房贷利率变化计算器</h1>
+              <p>比较利率上调或下调后，月供和总利息会发生多大变化。</p>
+            </div>
+            <div class="calc-highlights">
+              <span class="highlight-chip">适合存量房贷重定价</span><span class="highlight-chip">看清降息带来的现金流变化</span><span class="highlight-chip">支持直接比较旧利率和新利率</span>
+            </div>
+
+            <form class="form-panel" data-calculator-form="mortgage-rate-change" novalidate>
+              <div class="form-grid" data-fields>
+                
+        <div class="field ">
+          <label for="principal">剩余本金</label>
+          <input id="principal" name="principal" type="number"  value="900000" />
+        </div>
+      
+        <div class="field ">
+          <label for="old-rate">原利率 (%)</label>
+          <input id="old-rate" name="old-rate" type="number" step="0.01" value="4.3" />
+        </div>
+      
+        <div class="field ">
+          <label for="new-rate">新利率 (%)</label>
+          <input id="new-rate" name="new-rate" type="number" step="0.01" value="3.75" />
+        </div>
+      
+        <div class="field ">
+          <label for="years">剩余年限</label>
+          <input id="years" name="years" type="number"  value="22" />
+        </div>
+      
+              </div>
+              
+                <div class="preset-bar">
+                  <span class="preset-bar__label">快捷情景预设：</span>
+                  <div class="pill-row" data-preset-row>
+                    <button type="button" class="pill " data-preset-index="0">保守预算 (-15%)</button><button type="button" class="pill is-active" data-preset-index="1">基准方案</button><button type="button" class="pill " data-preset-index="2">压力测试 (+18%)</button>
+                  </div>
+                </div>
+              
+              <div class="action-bar">
+                <div class="action-group">
+                  <button type="submit" class="glass-btn primary">重新计算</button>
+                  <button type="button" class="glass-btn" data-calc-action="csv">导出对比 CSV</button>
+                  <button type="button" class="glass-btn" data-calc-action="copy">复制带参数链接</button>
+                  <button type="button" class="glass-btn" data-calc-action="reset">重置默认值</button>
+                </div>
+                <span class="live-hint" data-live-feedback>
+                  <span class="dot pulse" aria-hidden="true"></span>
+                  <span>输入变更实时同步刷新</span>
+                </span>
+              </div>
+            </form>
+          </section>
+
+          <section class="section-block glass-card" data-charts-section>
+            <div class="section-header">
+              <div>
+                <span class="badge">可视化趋势</span>
+                <h2>周期变化与结构对比图</h2>
+              </div>
+            </div>
+            <div data-charts><div class="charts-grid">
+        <article class="chart-box">
+          <div>
+            <h3>旧利率 vs 新利率</h3>
+            <p>把利率调整前后的月供变化直接画出来。</p>
+          </div>
+          <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>原方案</span>
+      
+        <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>新方案</span>
+      </div>
+          <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="旧利率 vs 新利率">
+            <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            
+          <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
+          <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          <path d="M0.0,159.6 L24.3,158.6 L48.7,157.0 L73.0,154.9 L97.4,152.3 L121.7,149.2 L146.1,145.6 L170.4,141.6 L194.8,137.1 L219.1,132.2 L243.5,126.8 L267.8,121.0 L292.2,114.8 L316.5,108.2 L340.9,101.1 L365.2,93.6 L389.6,85.7 L413.9,77.5 L438.3,68.8 L462.6,59.7 L487.0,50.2 L511.3,40.4 L535.7,30.1 L560.0,19.5 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
+          <path d="M0.0,159.6 L24.3,158.6 L48.7,157.0 L73.0,154.9 L97.4,152.3 L121.7,149.2 L146.1,145.6 L170.4,141.6 L194.8,137.1 L219.1,132.2 L243.5,126.8 L267.8,121.0 L292.2,114.8 L316.5,108.2 L340.9,101.1 L365.2,93.6 L389.6,85.7 L413.9,77.5 L438.3,68.8 L462.6,59.7 L487.0,50.2 L511.3,40.4 L535.7,30.1 L560.0,19.5" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          </svg>
+          <div class="chart-axis-row">
+            <span>第1年</span>
+            <span>第12年</span>
+            <span>第24年</span>
+          </div>
+        </article>
+      </div></div>
+          </section>
+
+          <div class="ad-slot" data-ad-slot="mortgage-rate-change-mid"></div>
+
+          <div data-comparisons>
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>利率变化结果表</h2>
+            <p>最关键的月供和利息变化放在同一张表里。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>指标</th><th>旧利率</th><th>新利率</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>月供</td><td>¥5,277.78</td><td>¥5,011.57</td></tr><tr><td>总还款（含本金+利息）</td><td>¥1,393,335.22</td><td>¥1,323,055.60</td></tr><tr><td>总利息</td><td>¥493,335.22</td><td>¥423,055.60</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>剩余年限敏感度对比</h2>
+            <p>保持其余输入不变，观察单一核心变量上下浮动时的结果差异。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>剩余年限</th><th>原月供</th><th>新月供</th><th>每月变化</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>17</td><td>¥6,226.55</td><td>¥5,973.09</td><td>-¥253.46</td></tr><tr><td>22</td><td>¥5,277.78</td><td>¥5,011.57</td><td>-¥266.21</td></tr><tr><td>27</td><td>¥4,699.96</td><td>¥4,421.36</td><td>-¥278.60</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>原利率 (%)敏感度对比</h2>
+            <p>保持其余输入不变，观察单一核心变量上下浮动时的结果差异。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>原利率 (%)</th><th>原月供</th><th>新月供</th><th>每月变化</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3.30</td><td>¥4,799.51</td><td>¥5,011.57</td><td>¥212.06</td></tr><tr><td>4.30</td><td>¥5,277.78</td><td>¥5,011.57</td><td>-¥266.21</td></tr><tr><td>5.30</td><td>¥5,781.08</td><td>¥5,011.57</td><td>-¥769.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+          <div data-insights-article>
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--green">公式方法论与解读</span>
+            <h2>计算原理与实操判断要点</h2>
+          </div>
+        </div>
+        <div class="formula-callout"><strong class="mono">核心公式：</strong><span>月供差额 ΔM = 新利率月供 − 原利率月供；剩余期限总利息变动 = ΔM × 剩余还款总月数。</span></div>
+        <div class="insight-grid">
+          <div class="insight-box"><strong>核心结论速读</strong><p>降息不只是数字变小，它会直接影响未来几年每个月的现金流余量。</p></div><div class="insight-box"><strong>核心适用场景</strong><p>适合在房贷重定价、提前部分还款或准备转贷时快速做判断。</p></div><div class="insight-box"><strong>关键敏感变量</strong><p>只要利率环境变化，用户就会回来重算，是很典型的高频复访工具。</p></div>
+        </div>
+        <div class="article-stack">
+          
+            <article class="article-subcard">
+              <h3>为什么利率变化值得单独算一次</h3>
+              <p>哪怕只调整了零点几的利率，在长达十几二十年的房贷里，也可能对应可观的月供差异和总利息变化。</p>
+              
+            </article>
+          
+            <article class="article-subcard">
+              <h3>测算核对步骤</h3>
+              
+              <ul><li>先看每月能多出或少掉多少现金流。</li><li>再看整个剩余贷款期会省下或多付多少利息。</li><li>如果变化很大，再考虑是否要同步调整理财和还款计划。</li></ul>
+            </article>
+          
+        </div>
+      </section>
+    </div>
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">常见问题解答</span>
+            <h2>使用前最常遇到的关键疑问</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          
+            <details class="faq-item" open>
+              <summary>只看月供变化就够了吗？</summary>
+              <p>不够。月供决定当下压力，总利息变化决定长期成本。</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>等额本息与缩短年限怎么取舍？</summary>
+              <p>如果家庭现金流有波动或有更高回报的低风险去处，可优先保证月供安全垫；如果利率偏高且现金充裕，缩短年限或提前还本能显著削减总利息。</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>结果包含房产税、物业费和房屋保险吗？</summary>
+              <p>基础本息计算仅涵盖银行贷款本金与利息，实际买房月度持有支出还应预留物业费、维修基金及当地房产税费。</p>
+            </details>
+          
+        </div>
+      </section>
+    
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--neutral">关联测算工具</span>
+            <h2>搭配使用，交叉验证你的财务方案</h2>
+          </div>
+        </div>
+        <div class="calc-grid">
+          
+              <a class="calc-card" href="/zh/calculators/loan/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">贷款 / 房贷 / 车贷</span>
+                  </div>
+                  <h3>贷款计算器</h3>
+                  <p>输入本金、利率与期限，马上看清月供压力、总利息成本和总还款规模。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/prepayment/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">房贷优化</span>
+                  </div>
+                  <h3>提前还款房贷计算器</h3>
+                  <p>比较提前还款后是降低月供更划算，还是保持月供缩短年限更有效。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/mortgage-affordability/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">贷款 / 房产</span>
+                  </div>
+                  <h3>购房承受力计算器</h3>
+                  <p>根据收入、现有债务、利率和首付估算大致可承受的房屋价格。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/rent-vs-buy/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">贷款 / 房产</span>
+                  </div>
+                  <h3>房租 vs 买房成本计算器</h3>
+                  <p>把首付、月供、租金和房价增长放到同一页，看清短中期到底租更灵活还是买更合适。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+        </div>
+      </section>
+    
+        </div>
+
+        <aside class="calc-side-col">
+          <div class="side-summary-card glass-card">
+            <h2>
+              <span>实时测算摘要</span>
+              <span class="status-pill"><span class="dot pulse"></span>实时</span>
+            </h2>
+            <div class="side-kpi-list" data-side-kpis>
+              
+      <div class="side-kpi-item">
+        <small>原月供</small>
+        <strong>¥5,277.78</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>新月供</small>
+        <strong>¥5,011.57</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>每月变化</small>
+        <strong>-¥266.21</strong>
+      </div>
+    
+            </div>
+            <p class="side-note" data-side-note>降息不只是数字变小，它会直接影响未来几年每个月的现金流余量。</p>
+            <div class="disclaimer-box">
+              免责声明：测算结果基于标准财务数学模型，仅供个人规划与方案对比参考，不构成税务、信贷审批或投资建议。
+            </div>
+            <div class="ad-slot" data-ad-slot="mortgage-rate-change-sidebar"></div>
+          </div>
+        </aside>
+      </div>
+    
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/zh/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>透明公式 · 情景敏感度矩阵 · 本地隐私计算</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                提供房贷摊销、提前还贷、定投复利、FIRE 退休、信用卡真实年化成本及商业毛利净利率测算。所有输入均在浏览器本地即时运算，不上传个人财务隐私。
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>核心专栏</h3>
+              <div class="site-footer__links">
+                <a href="/zh/calculators/loan/">贷款与房贷摊销计算器</a>
+                <a href="/zh/calculators/prepayment/">提前还款划算度对比</a>
+                <a href="/zh/calculators/sip-compound/">定投复利增长模型</a>
+                <a href="/zh/calculators/401k/">401(k) 与退休金匹配</a>
+                <a href="/zh/calculators/profit-margin/">商业利润率与加价率</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>方法论与站点合规</h3>
+              <div class="site-footer__links">
+                <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/about/">关于 CalcwiseHub</a>
+                <a href="/zh/privacy/">隐私与 Cookie 政策</a>
+                <a href="/zh/terms/">服务使用条款</a>
+                <a href="/zh/disclaimer/">财务免责声明</a>
+                <a href="/zh/contact/">联系与纠错反馈</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
+            <span>
+              合作伙伴：
+              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
+              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">天马黑珍珠社群</a> ·
+              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>本站使用本地存储记忆深浅主题偏好，并使用匿名分析优化计算器体验。</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>知道了</button>
+      </div>
+    </div>
+  </body>
+</html>

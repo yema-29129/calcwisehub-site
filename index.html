@@ -1,150 +1,799 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>全球计算器中心 - 贷款、税务、理财、房贷与生活工具合集</title>
-    <meta
-      name="description"
-      content="一个面向全球用户的多语言计算器网站，提供贷款、税务、投资、退休、健康、数学与生活工具。"
-    />
-    <meta name="keywords" content="计算器,贷款计算器,房贷计算器,税务计算器,复利计算器,退休计算器,汇率转换,全球计算器" />
-    <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
-<link rel="canonical" href="https://calcwisehub.com/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/" />
-    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/en/" />
-    <link rel="alternate" hreflang="es" href="https://calcwisehub.com/es/" />
-    <link rel="alternate" hreflang="fr" href="https://calcwisehub.com/fr/" />
-    <link rel="alternate" hreflang="de" href="https://calcwisehub.com/de/" />
-    <link rel="alternate" hreflang="pt" href="https://calcwisehub.com/pt/" />
-    <link rel="alternate" hreflang="ru" href="https://calcwisehub.com/ru/" />
-    <link rel="alternate" hreflang="ja" href="https://calcwisehub.com/ja/" />
-    <link rel="alternate" hreflang="ko" href="https://calcwisehub.com/ko/" />
-    <link rel="alternate" hreflang="ar" href="https://calcwisehub.com/ar/" />
-    <link rel="alternate" hreflang="hi" href="https://calcwisehub.com/hi/" />
-    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/en/" />
-
+    <title>CalcwiseHub - Financial &amp; Business Decision Calculators (Mortgage, 401k, FIRE, Margin)</title>
+    <meta name="description" content="36 transparent financial and business calculators with live sensitivity tables and CSV export: mortgage amortization, prepayment, 401(k), Roth IRA, FIRE, credit payoff, and profit margin." />
+    <meta name="keywords" content="mortgage calculator,loan amortization calculator,compound interest calculator,401k calculator,roth ira calculator,FIRE calculator,profit margin calculator,credit card payoff calculator" />
+    
     <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta property="og:title" content="全球计算器中心 - 贷款、税务、理财、房贷与生活工具合集" />
-    <meta property="og:description" content="一个面向全球用户的多语言计算器网站，提供贷款、个税、公积金贷款、定投复利、退休、提前还款、存款、汇率、国债收益率等工具。" />
+    <link rel="canonical" href="https://calcwisehub.com/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/" />
+
+    <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CalcwiseHub - Financial &amp; Business Decision Calculators (Mortgage, 401k, FIRE, Margin)" />
+    <meta property="og:description" content="36 transparent financial and business calculators with live sensitivity tables and CSV export: mortgage amortization, prepayment, 401(k), Roth IRA, FIRE, credit payoff, and profit margin." />
     <meta property="og:url" content="https://calcwisehub.com/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "智算工具箱",
-        "url": "https://calcwisehub.com/",
-        "description": "集合贷款、税务、理财和生活类计算器的网站",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://calcwisehub.com/calculators/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      }
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CalcwiseHub - Financial &amp; Business Decision Calculators (Mortgage, 401k, FIRE, Margin)" />
+    <meta name="twitter:description" content="36 transparent financial and business calculators with live sensitivity tables and CSV export: mortgage amortization, prepayment, 401(k), Roth IRA, FIRE, credit payoff, and profit margin." />
+    <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
     </script>
-    <link rel="icon" href="/assets/favicon.svg?v=20260323a" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20260323a" />
-    <script src="/assets/site.js?v=20261201-seo3" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}}]</script>
+    <script src="/assets/site.js?v=20261223" defer></script>
+    
   </head>
   <body>
-    <div class="site-shell">
-      <div data-site-header></div>
-      <main>
-        <section class="hero">
-          <div class="container hero__grid">
-            <div class="hero__content">
-              <h1 class="home-promo-title" data-i18n="hero-title">买房先算月供，涨薪先算到手，投资先看复利</h1>
-              <p data-i18n="hero-text">贷款、个税、退休、复利、汇率这些关键决策，都值得在动手之前先算清楚。这里把复杂公式做成清晰直观的工具页，让你更快看懂结果，也更安心做决定。</p>
-              <div class="hero__actions">
-                <a class="button" href="/calculators/" data-i18n="hero-primary">浏览全部计算器</a>
-                <a class="button button--secondary" href="/guide/" data-i18n="hero-secondary">查看使用说明</a>
-              </div>
-            </div>
-            <aside class="hero-card">
-              <div class="hero-metrics">
-                <div class="metric">
-                  <strong data-i18n="metric-1-value">101+</strong>
-                  <span data-i18n="metric-1-text">覆盖贷款、投资、税务、健康、数学与生活等高频场景</span>
-                </div>
-                <div class="metric">
-                  <strong data-i18n="metric-2-value">3秒</strong>
-                  <span data-i18n="metric-2-text">输入关键数字后，更快看到结果与变化趋势</span>
-                </div>
-                <div class="metric">
-                  <strong data-i18n="metric-3-value">全球可用</strong>
-                  <span data-i18n="metric-3-text">自动匹配语言与地区，打开就能直接开始试算</span>
-                </div>
-                <div class="metric">
-                  <strong data-i18n="metric-4-value">值得收藏</strong>
-                  <span data-i18n="metric-4-text">同一工具可反复改参数比较，适合真正做决定前回来再算</span>
-                </div>
-              </div>
-              <div data-ad-slot="home-top-banner"></div>
-            </aside>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="container">
-            <div class="section-title">
-              <div>
-                <span class="badge" data-i18n="sec1-badge">核心入口</span>
-                <h2 data-i18n="sec1-title">把重要的人生数字，提前算明白</h2>
-              </div>
-              <p data-i18n="sec1-text">无论是准备买房、比较 offer、开始定投，还是规划退休，这里都能帮你把关键数字拆开看清楚，再决定下一步怎么做。</p>
-            </div>
-            <div class="cards">
-              <a class="card" href="/calculators/loan/">
-                <h3 data-i18n="card-loan-title">贷款计算器</h3>
-                <p data-i18n="card-loan-text">看清月供、总利息和总成本，买房买车前先把未来 10 年到 30 年的压力算明白。</p>
-              </a>
-              <a class="card" href="/calculators/income-tax/">
-                <h3 data-i18n="card-tax-title">个税计算器</h3>
-                <p data-i18n="card-tax-text">输入税前收入和扣除项，立刻看到真实到手金额，谈薪、换工作、跨城市决策更有底。</p>
-              </a>
-              <a class="card" href="/calculators/prepayment/">
-                <h3 data-i18n="card-prepay-title">提前还款房贷计算器</h3>
-                <p data-i18n="card-prepay-text">一键比较降低月供和缩短年限两种路径，找到更适合你家庭现金流的提前还款策略。</p>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="container section-grid">
-            <div class="content-card feature-panel feature-panel--clarity">
-              <span class="badge" data-i18n="sec2a-badge">看得更清楚</span>
-              <h3 data-i18n="sec2a-title">不只是算出一个结果，而是把结果讲明白</h3>
-              <ul class="list">
-                <li data-i18n="sec2a-item1">算完之后，页面会继续给你图表、对比表、常见问题和结果说明，帮你知道数字为什么会这样变化。</li>
-                <li data-i18n="sec2a-item2">你不需要来回切换多个网页查解释，同一页里就能看懂月供、税后收入、复利增长或退休缺口背后的逻辑。</li>
-                <li data-i18n="sec2a-item3">当结果看得懂、看得全、还能反复改参数比较时，这个工具自然更值得收藏，也更适合在真正做决定前回来再算一次。</li>
-              </ul>
-            </div>
-            <div class="content-card feature-panel feature-panel--ease">
-              <span class="badge" data-i18n="sec2b-badge">用得更顺手</span>
-              <h3 data-i18n="sec2b-title">打开就能开始算，越用越贴近你的真实场景</h3>
-              <ul class="list">
-                <li data-i18n="sec2b-item1">页面会根据你的语言和地区，优先展示更熟悉的币种、单位和说明方式，减少刚打开时的陌生感。</li>
-                <li data-i18n="sec2b-item2">无论你是在看房贷、做预算、算工资到手，还是规划长期投资，都能更快进入“这页就是我现在需要的工具”状态。</li>
-                <li data-i18n="sec2b-item3">当一个站点能在不同阶段都帮你省时间、看清风险、找到更合适的数字方案，它就不只是工具，而会变成你愿意长期使用的决策助手。</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-      </main>
-      <div data-site-footer></div>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
     </div>
 
-    <div class="consent-banner" data-consent-banner>
-      <div class="consent-banner__inner">
-        <p data-consent-text>本站会使用 Cookie、本地存储以及统计脚本来优化体验、投放广告和分析访问数据。</p>
-        <div class="button-row">
-          <button type="button" data-consent-accept>同意并继续</button>
-          <button class="secondary" type="button" data-consent-dismiss>稍后再说</button>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>Live Engine</span>
+              </span>
+              <span>Financial & Business Decision Calculators</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/" aria-current="page">Overview</a><a class="nav__link" href="/calculators/">All Calculators</a><a class="nav__link" href="/guide/">Methodology</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/" class="is-active" hreflang="en">EN</a>
+                <a href="/zh/" class="" hreflang="zh-CN">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
         </div>
+      </header>
+
+      <main class="page-stack">
+        
+    <section class="kpi-strip" data-home-kpis>
+      
+        <div class="kpi-box">
+          <div class="kpi-box__label">
+            <span>Monthly Payment</span>
+            <span class="dot pulse" aria-hidden="true"></span>
+          </div>
+          <div class="kpi-box__value is-accent">$2,012.10</div>
+          <div class="bar-track"><div class="bar-fill" style="width:56%"></div></div>
+        </div>
+      
+        <div class="kpi-box">
+          <div class="kpi-box__label">
+            <span>Loan Principal</span>
+            
+          </div>
+          <div class="kpi-box__value ">$320,000</div>
+          
+        </div>
+      
+        <div class="kpi-box">
+          <div class="kpi-box__label">
+            <span>Total Interest</span>
+            
+          </div>
+          <div class="kpi-box__value ">$404,355</div>
+          
+        </div>
+      
+        <div class="kpi-box">
+          <div class="kpi-box__label">
+            <span>Interest Share</span>
+            
+          </div>
+          <div class="kpi-box__value ">55.8%</div>
+          
+        </div>
+      
+    </section>
+
+    <section class="workbench-card glass-card" data-home-workbench>
+      <div class="workbench-top">
+        <div class="workbench-intro">
+          <span class="badge">Interactive Decision Workbench · 36 Verified Financial Models</span>
+          <h1>Model Mortgage Costs, Compound Wealth & Business Margins Instantly</h1>
+          <p>No signup walls or black-box guesses. Adjust numbers right here to test real-time sensitivity, then open the full calculator for transparent formulas, scenario matrices, and CSV export.</p>
+        </div>
+        <div class="pill-row" role="tablist" aria-label="Quick Calculator Mode">
+          <button type="button" class="pill is-active" data-wb-tab="mortgage">Mortgage & Loan</button>
+          <button type="button" class="pill" data-wb-tab="compound">Compound Growth</button>
+          <button type="button" class="pill" data-wb-tab="margin">Profit Margin</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="workbench-form-box glass-subcard">
+          <div class="form-grid" data-wb-fields>
+            <div class="field">
+              <label for="wb-a">Loan Amount (USD)</label>
+              <input id="wb-a" type="number" step="5000" value="320000" />
+            </div>
+            <div class="field">
+              <label for="wb-b">Interest Rate (%)</label>
+              <input id="wb-b" type="number" step="0.05" value="6.45" />
+            </div>
+            <div class="field field--full">
+              <label for="wb-c">Loan Term (Years)</label>
+              <input id="wb-c" type="number" step="1" value="30" />
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench-result-box glass-subcard">
+          <div>
+            <div class="kpi-box__label">
+              <span data-wb-headline-lbl>Monthly Payment</span>
+              <span class="badge badge--green" data-wb-badge>Real-Time Amortization</span>
+            </div>
+            <div class="kpi-box__value is-accent" style="font-size:30px;margin:6px 0 10px;" data-wb-headline-val>$2,012.10</div>
+            <div class="bar-track" style="margin-bottom:10px;">
+              <div class="bar-fill" data-wb-bar style="width:56%"></div>
+            </div>
+            <p class="side-note" data-wb-summary>Total repayment of $724,355 over 30 years (55.8% goes to interest).</p>
+          </div>
+          <div class="action-group" style="margin-top:8px;">
+            <a class="glass-btn primary" data-wb-cta href="/calculators/loan/">Open Full Loan Breakdown →</a>
+            <a class="glass-btn" href="/calculators/">Browse All 36 Calculators</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block glass-card">
+      <div class="section-header">
+        <div>
+          <span class="badge">Curated Financial Directory</span>
+          <h2>36 Focused Money & Business Decision Calculators</h2>
+          <p>Focused strictly on high-impact personal finance and unit-economics decisions—every page includes formulas, sensitivity tables, and CSV export.</p>
+        </div>
+        <span class="badge badge--neutral" data-calc-count>36 tools</span>
+      </div>
+
+      
+    <div class="toolbar-row">
+      <div class="pill-row" role="tablist" aria-label="Categories">
+        <button type="button" class="pill is-active" data-cat-filter="all">All (36)</button><button type="button" class="pill " data-cat-filter="mortgage">Mortgage &amp; Housing (9)</button><button type="button" class="pill " data-cat-filter="investing">Investing &amp; Retirement (12)</button><button type="button" class="pill " data-cat-filter="cashflow">Credit &amp; Cash Flow (8)</button><button type="button" class="pill " data-cat-filter="business">Tax &amp; Business (7)</button>
+      </div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          type="search"
+          class="search-input"
+          data-calc-search
+          placeholder="Filter 36 tools: mortgage, 401k, FIRE, APR, margin..."
+          aria-label="Search calculators"
+        />
+      </div>
+    </div>
+  
+
+      <div class="calc-grid">
+        
+          <a class="calc-card" href="/calculators/loan/" data-cat="mortgage" data-search="loan calculator enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly. mortgage &amp; real estate loan">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Loan Calculator</h3>
+              <p>Enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/prepayment/" data-cat="mortgage" data-search="mortgage prepayment calculator compare whether prepaying should reduce the monthly bill or shorten the loan term instead. mortgage &amp; real estate prepayment">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Mortgage Prepayment Calculator</h3>
+              <p>Compare whether prepaying should reduce the monthly bill or shorten the loan term instead.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/mortgage-affordability/" data-cat="mortgage" data-search="mortgage affordability calculator estimate an affordable home price from income, debt, rate, and down payment. mortgage &amp; real estate mortgage-affordability">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Mortgage Affordability Calculator</h3>
+              <p>Estimate an affordable home price from income, debt, rate, and down payment.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/rent-vs-buy/" data-cat="mortgage" data-search="rent vs. buy calculator compare rent, down payment, mortgage cost, and home appreciation on one page. mortgage &amp; real estate rent-vs-buy">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Rent vs. Buy Calculator</h3>
+              <p>Compare rent, down payment, mortgage cost, and home appreciation on one page.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/down-payment/" data-cat="mortgage" data-search="home down payment calculator estimate the down payment, mortgage principal, and monthly payment from home price and down-payment ratio. mortgage &amp; real estate down-payment">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Home Down Payment Calculator</h3>
+              <p>Estimate the down payment, mortgage principal, and monthly payment from home price and down-payment ratio.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/mortgage-amortized/" data-cat="mortgage" data-search="level-payment mortgage calculator estimate monthly payment, total interest, and long-run cost under a level-payment mortgage. mortgage &amp; real estate mortgage-amortized">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Level-Payment Mortgage Calculator</h3>
+              <p>Estimate monthly payment, total interest, and long-run cost under a level-payment mortgage.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/mortgage-principal/" data-cat="mortgage" data-search="equal-principal mortgage calculator see the first-payment burden, monthly decline, and total interest under an equal-principal mortgage. mortgage &amp; real estate mortgage-principal">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Equal-Principal Mortgage Calculator</h3>
+              <p>See the first-payment burden, monthly decline, and total interest under an equal-principal mortgage.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/mortgage-rate-change/" data-cat="mortgage" data-search="mortgage rate change calculator compare how a mortgage-rate change affects the monthly payment and total interest. mortgage &amp; real estate mortgage-rate-change">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Mortgage Rate Change Calculator</h3>
+              <p>Compare how a mortgage-rate change affects the monthly payment and total interest.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/combination-loan/" data-cat="mortgage" data-search="split &amp; piggyback mortgage calculator calculate combined monthly payments and total interest across primary and secondary mortgage tranches. mortgage &amp; real estate combination-loan">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Mortgage &amp; Real Estate</span>
+              </div>
+              <h3>Split &amp; Piggyback Mortgage Calculator</h3>
+              <p>Calculate combined monthly payments and total interest across primary and secondary mortgage tranches.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/sip-compound/" data-cat="investing" data-search="sip compound calculator see contributions, gains, compounding speed, and long-term outcomes in a single focused page. investing &amp; retirement sip-compound">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>SIP Compound Calculator</h3>
+              <p>See contributions, gains, compounding speed, and long-term outcomes in a single focused page.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/401k/" data-cat="investing" data-search="401(k) calculator estimate 401(k) contributions, employer match, and long-term compounding for retirement planning. investing &amp; retirement 401k">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>401(k) Calculator</h3>
+              <p>Estimate 401(k) contributions, employer match, and long-term compounding for retirement planning.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/roth-ira/" data-cat="investing" data-search="roth ira calculator estimate roth ira contributions and tax-free long-term growth for retirement planning. investing &amp; retirement roth-ira">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>Roth IRA Calculator</h3>
+              <p>Estimate Roth IRA contributions and tax-free long-term growth for retirement planning.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/fire-retirement/" data-cat="investing" data-search="fire calculator estimate the assets required for financial independence, the current gap, and how many years remain at your current savings pace. investing &amp; retirement fire-retirement">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>FIRE Calculator</h3>
+              <p>Estimate the assets required for financial independence, the current gap, and how many years remain at your current savings pace.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/retirement/" data-cat="investing" data-search="retirement calculator break retirement planning into required assets, existing capital, monthly saving, and future gap. investing &amp; retirement retirement">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>Retirement Calculator</h3>
+              <p>Break retirement planning into required assets, existing capital, monthly saving, and future gap.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/etf-return/" data-cat="investing" data-search="etf return calculator estimate long-term etf growth from an initial investment, recurring contributions, return assumptions, and fees. investing &amp; retirement etf-return">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>ETF Return Calculator</h3>
+              <p>Estimate long-term ETF growth from an initial investment, recurring contributions, return assumptions, and fees.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/dividend-reinvestment/" data-cat="investing" data-search="dividend reinvestment calculator estimate how reinvesting dividends changes share count, portfolio value, and income growth over time. investing &amp; retirement dividend-reinvestment">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>Dividend Reinvestment Calculator</h3>
+              <p>Estimate how reinvesting dividends changes share count, portfolio value, and income growth over time.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/dividend-yield/" data-cat="investing" data-search="dividend yield calculator convert share price and annual dividend into dividend yield for screening income assets. investing &amp; retirement dividend-yield">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>Dividend Yield Calculator</h3>
+              <p>Convert share price and annual dividend into dividend yield for screening income assets.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/cagr/" data-cat="investing" data-search="cagr calculator compare very different investment journeys using a single annualized metric. investing &amp; retirement cagr">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>CAGR Calculator</h3>
+              <p>Compare very different investment journeys using a single annualized metric.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/irr/" data-cat="investing" data-search="irr calculator estimate internal rate of return from an upfront investment and future cash flows. investing &amp; retirement irr">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>IRR Calculator</h3>
+              <p>Estimate internal rate of return from an upfront investment and future cash flows.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/xirr/" data-cat="investing" data-search="xirr calculator useful when investment cash flows happen on irregular dates, such as staggered buys, dividends, and exits. investing &amp; retirement xirr">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>XIRR Calculator</h3>
+              <p>Useful when investment cash flows happen on irregular dates, such as staggered buys, dividends, and exits.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/inflation/" data-cat="investing" data-search="inflation calculator make inflation visible by showing how purchasing power changes over time. investing &amp; retirement inflation">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Investing &amp; Retirement</span>
+              </div>
+              <h3>Inflation Calculator</h3>
+              <p>Make inflation visible by showing how purchasing power changes over time.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/credit-card-minimum/" data-cat="cashflow" data-search="credit card minimum payment calculator estimate how long a credit-card balance takes to clear and how much interest it costs when you pay only the minimum. credit, debt &amp; cash flow credit-card-minimum">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Credit Card Minimum Payment Calculator</h3>
+              <p>Estimate how long a credit-card balance takes to clear and how much interest it costs when you pay only the minimum.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/credit-card-interest/" data-cat="cashflow" data-search="credit card interest calculator estimate how a credit-card balance grows when it rolls forward at a high annual interest rate. credit, debt &amp; cash flow credit-card-interest">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Credit Card Interest Calculator</h3>
+              <p>Estimate how a credit-card balance grows when it rolls forward at a high annual interest rate.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/credit-card-installment/" data-cat="cashflow" data-search="credit card installment calculator estimate monthly payment, total fees, and full installment cost to judge whether a credit-card installment is worth it. credit, debt &amp; cash flow credit-card-installment">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Credit Card Installment Calculator</h3>
+              <p>Estimate monthly payment, total fees, and full installment cost to judge whether a credit-card installment is worth it.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/debt-ratio/" data-cat="cashflow" data-search="debt-to-income calculator quickly assess whether your debt burden sits in a safe, elevated, or risky range. credit, debt &amp; cash flow debt-ratio">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Debt-to-Income Calculator</h3>
+              <p>Quickly assess whether your debt burden sits in a safe, elevated, or risky range.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/emergency-fund/" data-cat="cashflow" data-search="emergency fund calculator estimate the emergency-fund target from your monthly spending and desired coverage period. credit, debt &amp; cash flow emergency-fund">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Emergency Fund Calculator</h3>
+              <p>Estimate the emergency-fund target from your monthly spending and desired coverage period.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/monthly-budget/" data-cat="cashflow" data-search="monthly budget calculator put income and key spending buckets on one page to reveal leftover cash and savings potential. credit, debt &amp; cash flow monthly-budget">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Monthly Budget Calculator</h3>
+              <p>Put income and key spending buckets on one page to reveal leftover cash and savings potential.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/net-worth/" data-cat="cashflow" data-search="net worth calculator combine cash, investments, property, and debt to reveal your real net worth. credit, debt &amp; cash flow net-worth">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Net Worth Calculator</h3>
+              <p>Combine cash, investments, property, and debt to reveal your real net worth.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/savings-goal/" data-cat="cashflow" data-search="savings goal calculator backsolve the monthly savings needed to turn a vague goal into a plan. credit, debt &amp; cash flow savings-goal">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Credit, Debt &amp; Cash Flow</span>
+              </div>
+              <h3>Savings Goal Calculator</h3>
+              <p>Backsolve the monthly savings needed to turn a vague goal into a plan.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/paycheck/" data-cat="business" data-search="paycheck calculator estimate net paycheck from hourly pay, weekly hours, and withholding assumptions. paycheck, tax &amp; business margin paycheck">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Paycheck, Tax &amp; Business Margin</span>
+              </div>
+              <h3>Paycheck Calculator</h3>
+              <p>Estimate net paycheck from hourly pay, weekly hours, and withholding assumptions.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/income-tax/" data-cat="business" data-search="income tax calculator estimate take-home pay quickly to evaluate compensation changes, negotiations, or relocation. paycheck, tax &amp; business margin income-tax">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Paycheck, Tax &amp; Business Margin</span>
+              </div>
+              <h3>Income Tax Calculator</h3>
+              <p>Estimate take-home pay quickly to evaluate compensation changes, negotiations, or relocation.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/profit-margin/" data-cat="business" data-search="profit margin calculator calculate revenue, cost, profit, and margin for pricing and operations. paycheck, tax &amp; business margin profit-margin">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Paycheck, Tax &amp; Business Margin</span>
+              </div>
+              <h3>Profit Margin Calculator</h3>
+              <p>Calculate revenue, cost, profit, and margin for pricing and operations.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/gross-margin/" data-cat="business" data-search="gross margin calculator calculate selling price, cost, gross profit, and gross margin. paycheck, tax &amp; business margin gross-margin">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Paycheck, Tax &amp; Business Margin</span>
+              </div>
+              <h3>Gross Margin Calculator</h3>
+              <p>Calculate selling price, cost, gross profit, and gross margin.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/sales-tax/" data-cat="business" data-search="sales tax calculator enter a pre-tax amount and tax rate to calculate sales tax and the final total. paycheck, tax &amp; business margin sales-tax">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Paycheck, Tax &amp; Business Margin</span>
+              </div>
+              <h3>Sales Tax Calculator</h3>
+              <p>Enter a pre-tax amount and tax rate to calculate sales tax and the final total.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/vat/" data-cat="business" data-search="vat calculator split the pre-tax amount, vat amount, and tax-inclusive total for quoting and invoicing. paycheck, tax &amp; business margin vat">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Paycheck, Tax &amp; Business Margin</span>
+              </div>
+              <h3>VAT Calculator</h3>
+              <p>Split the pre-tax amount, VAT amount, and tax-inclusive total for quoting and invoicing.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+          <a class="calc-card" href="/calculators/exchange-rate/" data-cat="business" data-search="exchange rate calculator useful for travel spending, cross-border payments, study-abroad budgets, and global commerce. paycheck, tax &amp; business margin exchange-rate">
+            <div>
+              <div class="calc-card__top">
+                <span class="badge">Paycheck, Tax &amp; Business Margin</span>
+              </div>
+              <h3>Exchange Rate Calculator</h3>
+              <p>Useful for travel spending, cross-border payments, study-abroad budgets, and global commerce.</p>
+            </div>
+            <div class="calc-card__foot">
+              <span>Formula · Sensitivity Table · CSV</span>
+              <span class="calc-card__arrow">→</span>
+            </div>
+          </a>
+        
+      </div>
+      <div class="glass-subcard" data-calc-empty style="display:none;padding:22px;text-align:center;">
+        <strong>No matching calculators found</strong>
+        <p style="margin:6px 0 0;color:var(--text-muted);">Try keywords like mortgage, prepayment, 401k, FIRE, APR, margin, or VAT.</p>
+      </div>
+    </section>
+
+    <section class="section-block glass-card">
+      <div class="section-header">
+        <div>
+          <span class="badge badge--green">Verification & Methodology</span>
+          <h2>Built for Scenario Verification, Not Single-Number Guesses</h2>
+        </div>
+      </div>
+      <div class="insight-grid">
+        <div class="insight-box">
+          <h3>1. Transparent Mathematical Formulas</h3>
+          <p>Every tool documents its exact equation—standard fixed-rate amortization, Newton-Raphson IRR/XIRR solvers, and margin-vs-markup identities.</p>
+        </div>
+        <div class="insight-box">
+          <h3>2. Built-In Sensitivity Matrices</h3>
+          <p>See immediately how a ±1% rate move, ±5-year horizon shift, or 10% price discount alters your bottom line without manual re-entry.</p>
+        </div>
+        <div class="insight-box">
+          <h3>3. 100% Client-Side Financial Privacy</h3>
+          <p>Income, net worth, debt balances, and business margins never leave your browser. Export tables to CSV or share parameterized URLs safely.</p>
+        </div>
+      </div>
+    </section>
+  
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>Transparent Formulas · Sensitivity Matrices · Client-Side Privacy</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                 precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Calculator Pillars</h3>
+              <div class="site-footer__links">
+                <a href="/calculators/loan/">Mortgage & Loan Calculator</a>
+                <a href="/calculators/prepayment/">Mortgage Prepayment Calculator</a>
+                <a href="/calculators/sip-compound/">Compound Interest & SIP</a>
+                <a href="/calculators/401k/">401(k) & Employer Match</a>
+                <a href="/calculators/profit-margin/">Profit Margin & Markup</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Methodology & Governance</h3>
+              <div class="site-footer__links">
+                <a href="/guide/">Formula Methodology</a>
+                <a href="/about/">About CalcwiseHub</a>
+                <a href="/privacy/">Privacy & Cookies</a>
+                <a href="/terms/">Terms of Use</a>
+                <a href="/disclaimer/">Financial Disclaimer</a>
+                <a href="/contact/">Contact & Feedback</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
+            <span>
+              Partners: 
+              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
+              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
+              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>We use local storage to save your theme preference and privacy-safe analytics to improve calculator accuracy.</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>Got it</button>
       </div>
     </div>
   </body>

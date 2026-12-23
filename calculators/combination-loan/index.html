@@ -1,99 +1,525 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>组合贷款计算器 - 全球计算器中心</title>
-    <meta name="description" content="组合贷款计算器，同时测算公积金贷款和商业贷款两部分月供、总利息和总还款。 适合在线试算、结果比较、Google 与百度收录页面建设。" />
-    <meta name="keywords" content="组合贷款计算器,组合贷款计算器 在线计算器,免费 组合贷款计算器,组合贷款计算器 工具,贷款 / 房产,贷款,房产,同时看公积金与商贷部分,适合买房方案对比,结果拆分更直观,结果说明,常见问题,calcwisehub" />
-<link rel="canonical" href="https://calcwisehub.com/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/en/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="es" href="https://calcwisehub.com/es/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="fr" href="https://calcwisehub.com/fr/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="de" href="https://calcwisehub.com/de/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="pt" href="https://calcwisehub.com/pt/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="ru" href="https://calcwisehub.com/ru/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="ja" href="https://calcwisehub.com/ja/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="ko" href="https://calcwisehub.com/ko/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="ar" href="https://calcwisehub.com/ar/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="hi" href="https://calcwisehub.com/hi/calculators/combination-loan/" />
-    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/en/calculators/combination-loan/" />
+    <title>Split &amp; Piggyback Mortgage Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub</title>
+    <meta name="description" content="Split &amp; Piggyback Mortgage Calculator: Calculate combined monthly payments and total interest across primary and secondary mortgage tranches. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta name="keywords" content="Combination Loan Calculator,Combination Loan Calculator formula,blended mortgage calculator" />
+    
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://calcwisehub.com/calculators/combination-loan/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/combination-loan/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/calculators/combination-loan/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/calculators/combination-loan/" />
 
-    <meta name="robots" content="index,follow" />
-    <meta property="og:title" content="组合贷款计算器" />
-    <meta property="og:description" content="组合贷款计算器，同时测算公积金贷款和商业贷款两部分月供、总利息和总还款。 适合在线试算、结果比较、Google 与百度收录页面建设。" />
+    <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Split &amp; Piggyback Mortgage Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
+    <meta property="og:description" content="Split &amp; Piggyback Mortgage Calculator: Calculate combined monthly payments and total interest across primary and secondary mortgage tranches. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
     <meta property="og:url" content="https://calcwisehub.com/calculators/combination-loan/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Split &amp; Piggyback Mortgage Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
+    <meta name="twitter:description" content="Split &amp; Piggyback Mortgage Calculator: Calculate combined monthly payments and total interest across primary and secondary mortgage tranches. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
-    <link rel="icon" href="/assets/favicon.svg?v=20260323a" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20260323a" />
-    <script src="/assets/site.js?v=20261201-seo3" defer></script>
-    <script src="/assets/calculators.js?v=20260323a" defer></script>
-    <script src="/assets/calculators-extra.js?v=20260323a" defer></script>
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcwisehub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://calcwisehub.com/calculators/"},{"@type":"ListItem","position":3,"name":"Split & Piggyback Mortgage Calculator","item":"https://calcwisehub.com/calculators/combination-loan/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Split & Piggyback Mortgage Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/combination-loan/","description":"Split & Piggyback Mortgage Calculator: Calculate combined monthly payments and total interest across primary and secondary mortgage tranches. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a combination loan always cheaper?","acceptedAnswer":{"@type":"Answer","text":"Not always. Loan caps, down-payment setup, and rate spread still matter."}},{"@type":"Question","name":"How should I weigh monthly payment vs. total lifetime interest?","acceptedAnswer":{"@type":"Answer","text":"Prioritize a comfortable monthly payment first so your emergency reserve stays intact; if your loan APR exceeds safe after-tax investment yields, extra principal payments cut lifetime interest fastest."}},{"@type":"Question","name":"Does the baseline loan payment include property tax, HOA, or homeowner insurance?","acceptedAnswer":{"@type":"Answer","text":"Standard principal-and-interest math covers loan amortization only. Budget separately for property taxes, homeowners insurance, PMI, and HOA dues."}}]}]</script>
+    <script src="/assets/site.js?v=20261223" defer></script>
+    <script src="/assets/calculators.js?v=20261223" defer></script>
   </head>
   <body>
-    <div data-site-header></div>
-    <main class="calc-page">
-      <section class="page-hero">
-        <div class="container">
-          <div class="breadcrumb"><a href="/">首页</a><span>/</span><a href="/calculators/">计算器合集</a><span>/</span><span data-calc-title>组合贷款计算器</span></div>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>Live Engine</span>
+              </span>
+              <span>Financial & Business Decision Calculators</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/">Overview</a><a class="nav__link" href="/calculators/">All Calculators</a><a class="nav__link" href="/guide/">Methodology</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/calculators/combination-loan/" class="is-active" hreflang="en">EN</a>
+                <a href="/zh/calculators/combination-loan/" class="" hreflang="zh-CN">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-stack">
+        
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/calculators/">Calculators</a>
+        <span>/</span>
+        <span>Split &amp; Piggyback Mortgage Calculator</span>
+      </nav>
+
+      <section class="kpi-strip" data-kpi-strip>
+        
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Combined Payment</span>
+          <span class="dot pulse" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-box__value is-accent">$1,999.65</div>
+        <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Principal</span>
+          
+        </div>
+        <div class="kpi-box__value ">$320,000.00</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Total Interest</span>
+          
+        </div>
+        <div class="kpi-box__value ">$399,875.02</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Total Repayment (Principal + Interest)</span>
+          
+        </div>
+        <div class="kpi-box__value ">$719,875.02</div>
+        
+      </div>
+    
+      </section>
+
+      <div class="ad-slot" data-ad-slot="combination-loan-top"></div>
+
+      <div class="calc-workspace">
+        <div class="calc-main-col">
+          <section class="calc-header-card glass-card">
+            <div class="calc-title-block">
+              <div class="calc-meta-row">
+                <span class="badge">Loans / Housing</span>
+                <span class="badge badge--neutral">Currency: USD</span>
+              </div>
+              <h1>Split &amp; Piggyback Mortgage Calculator</h1>
+              <p>Calculate combined monthly payments and total interest across primary and secondary mortgage tranches.</p>
+            </div>
+            <div class="calc-highlights">
+              <span class="highlight-chip">See provident and commercial parts together</span><span class="highlight-chip">Useful for comparing mortgage plans</span><span class="highlight-chip">Split results more clearly</span>
+            </div>
+
+            <form class="form-panel" data-calculator-form="combination-loan" novalidate>
+              <div class="form-grid" data-fields>
+                
+        <div class="field ">
+          <label for="fund-principal">Provident Loan</label>
+          <input id="fund-principal" name="fund-principal" type="number"  value="250000" />
+        </div>
+      
+        <div class="field ">
+          <label for="fund-rate">Provident Rate (%)</label>
+          <input id="fund-rate" name="fund-rate" type="number" step="0.01" value="6.1" />
+        </div>
+      
+        <div class="field ">
+          <label for="commercial-principal">Commercial Loan</label>
+          <input id="commercial-principal" name="commercial-principal" type="number"  value="70000" />
+        </div>
+      
+        <div class="field ">
+          <label for="commercial-rate">Commercial Rate (%)</label>
+          <input id="commercial-rate" name="commercial-rate" type="number" step="0.01" value="7.4" />
+        </div>
+      
+        <div class="field field--full">
+          <label for="years">Years</label>
+          <input id="years" name="years" type="number"  value="30" />
+        </div>
+      
+              </div>
+              
+                <div class="preset-bar">
+                  <span class="preset-bar__label">Quick Scenarios:</span>
+                  <div class="pill-row" data-preset-row>
+                    <button type="button" class="pill " data-preset-index="0">Conservative (-15%)</button><button type="button" class="pill is-active" data-preset-index="1">Baseline</button><button type="button" class="pill " data-preset-index="2">Stress Test (+18%)</button>
+                  </div>
+                </div>
+              
+              <div class="action-bar">
+                <div class="action-group">
+                  <button type="submit" class="glass-btn primary">Recalculate</button>
+                  <button type="button" class="glass-btn" data-calc-action="csv">Export CSV</button>
+                  <button type="button" class="glass-btn" data-calc-action="copy">Copy Share Link</button>
+                  <button type="button" class="glass-btn" data-calc-action="reset">Reset</button>
+                </div>
+                <span class="live-hint" data-live-feedback>
+                  <span class="dot pulse" aria-hidden="true"></span>
+                  <span>Auto-updates as you type</span>
+                </span>
+              </div>
+            </form>
+          </section>
+
+          <section class="section-block glass-card" data-charts-section>
+            <div class="section-header">
+              <div>
+                <span class="badge">Visual Projection</span>
+                <h2>Trajectory &amp; Breakdown Charts</h2>
+              </div>
+            </div>
+            <div data-charts><div class="charts-grid">
+        <article class="chart-box">
+          <div>
+            <h3>Projected outcome vs. baseline</h3>
+            <p>Compare total projected value against baseline cost or contributions across the horizon.</p>
+          </div>
+          <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Projected outcome</span>
+      
+        <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>Baseline input</span>
+      </div>
+          <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="Projected outcome vs. baseline">
+            <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            
+          <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
+          <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          <path d="M0.0,159.8 L24.3,159.2 L48.7,158.2 L73.0,157.0 L97.4,155.5 L121.7,153.7 L146.1,151.6 L170.4,149.2 L194.8,146.6 L219.1,143.7 L243.5,140.6 L267.8,137.2 L292.2,133.6 L316.5,129.7 L340.9,125.5 L365.2,121.2 L389.6,116.6 L413.9,111.7 L438.3,106.6 L462.6,101.3 L487.0,95.8 L511.3,90.0 L535.7,84.0 L560.0,77.8 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
+          <path d="M0.0,159.8 L24.3,159.2 L48.7,158.2 L73.0,157.0 L97.4,155.5 L121.7,153.7 L146.1,151.6 L170.4,149.2 L194.8,146.6 L219.1,143.7 L243.5,140.6 L267.8,137.2 L292.2,133.6 L316.5,129.7 L340.9,125.5 L365.2,121.2 L389.6,116.6 L413.9,111.7 L438.3,106.6 L462.6,101.3 L487.0,95.8 L511.3,90.0 L535.7,84.0 L560.0,77.8" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          </svg>
+          <div class="chart-axis-row">
+            <span>Y1</span>
+            <span>Y12</span>
+            <span>Y24</span>
+          </div>
+        </article>
+      </div></div>
+          </section>
+
+          <div class="ad-slot" data-ad-slot="combination-loan-mid"></div>
+
+          <div data-comparisons>
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Loan split overview</h2>
+            <p>See provident and commercial parts in the same table.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Part</th><th>Monthly Payment</th><th>Total Repayment (Principal + Interest)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Provident</td><td>$1,514.99</td><td>$545,395.31</td></tr><tr><td>Commercial</td><td>$484.67</td><td>$174,479.71</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Sensitivity by Years</h2>
+            <p>Hold other inputs constant to see how shifting this single driver changes the outcome.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Years</th><th>Combined Payment</th><th>Principal</th><th>Total Interest</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>25</td><td>$2,138.82</td><td>$320,000.00</td><td>$321,645.77</td></tr><tr><td>30</td><td>$1,999.65</td><td>$320,000.00</td><td>$399,875.02</td></tr><tr><td>35</td><td>$1,909.28</td><td>$320,000.00</td><td>$481,898.37</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Sensitivity by Provident Rate (%)</h2>
+            <p>Hold other inputs constant to see how shifting this single driver changes the outcome.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Provident Rate (%)</th><th>Combined Payment</th><th>Principal</th><th>Total Interest</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5.10</td><td>$1,842.04</td><td>$320,000.00</td><td>$343,134.51</td></tr><tr><td>6.10</td><td>$1,999.65</td><td>$320,000.00</td><td>$399,875.02</td></tr><tr><td>7.10</td><td>$2,164.75</td><td>$320,000.00</td><td>$459,308.47</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+          <div data-insights-article>
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--green">Formula &amp; Decision Context</span>
+            <h2>Mathematical Basis &amp; Practical Interpretation</h2>
+          </div>
+        </div>
+        <div class="formula-callout"><strong class="mono">Core Formula: </strong><span>Total Payment = PMT(P_1, r_1, n) + PMT(P_2, r_2, n), summing both loan tranches across the shared term.</span></div>
+        <div class="insight-grid">
+          <div class="insight-box"><strong>Executive Takeaway</strong><p>The key is not which component is cheaper in isolation, but what the merged payment and total cost look like.</p></div><div class="insight-box"><strong>Primary decision use</strong><p>Useful for comparing a blended mortgage with a pure commercial-loan plan.</p></div><div class="insight-box"><strong>Key sensitivity driver</strong><p>Users revisit to compare rates, caps, and terms repeatedly.</p></div>
+        </div>
+        <div class="article-stack">
+          
+            <article class="article-subcard">
+              <h3>Why a blended mortgage deserves its own page</h3>
+              <p>A blended mortgage combines two rate structures. Breaking them out separately makes long-term cost comparison clearer.</p>
+              
+            </article>
+          
+            <article class="article-subcard">
+              <h3>Step-by-step verification checklist</h3>
+              
+              <ul><li>Start with the combined payment.</li><li>Then inspect total interest.</li><li>Finally compare it with a pure commercial mortgage.</li></ul>
+            </article>
+          
         </div>
       </section>
-      <section class="container calc-shell">
-        <div class="calc-main">
-          <section class="calc-hero-stack content-card">
-            <article class="calc-hero-stack__content">
-              <div class="calc-hero-card__meta">
-                <span class="badge" data-calc-category>贷款 / 房产</span>
-                <span class="tag" data-region-context></span>
-              </div>
-              <h1 data-calc-title>组合贷款计算器</h1>
-              <p data-calc-subtitle>同时测算公积金贷款和商业贷款两部分月供、总利息和总还款。</p>
-              <div class="calc-hero-card__quick" data-calc-quick><div class="mini-stat"><strong>同时看公积金与商贷部分</strong><span>适合收藏和反复试算</span></div><div class="mini-stat"><strong>适合买房方案对比</strong><span>适合收藏和反复试算</span></div><div class="mini-stat"><strong>结果拆分更直观</strong><span>适合收藏和反复试算</span></div></div>
-            </article>
-            <div class="calc-form-panel">
-              <div class="form-panel__head">
-                <span class="badge">直接输入参数开始测算</span>
-                <h2>核心结果</h2>
-                <p data-form-prompt></p>
-              </div>
-              <form class="calc-form" data-calculator-form="combination-loan">
-                <div class="form-grid" data-fields></div>
-                <div data-hero-presets></div>
-                <div class="button-row">
-                  <button type="submit" data-submit-label>立即测算</button>
-                  <span class="live-feedback" data-live-feedback></span>
-                </div>
-              </form>
-            </div>
-          </section>
-          <section data-result-overview></section>
-          <section data-comparisons></section>
-          <section data-decision-guide></section>
-          <section data-scenarios></section>
-          <section class="article-grid" data-charts></section>
-          <section class="article-grid" data-article></section>
-          <section class="article-grid" data-faq></section>
-          <section data-related-tools></section>
+    </div>
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Frequently Asked Questions</span>
+            <h2>Common Questions &amp; Edge Cases</h2>
+          </div>
         </div>
-        <aside class="calc-sidebar">
-          <div class="result sticky-card result-panel">
-            <h2 data-result-heading>核心结果</h2>
-            <div class="result__grid" data-result-grid></div>
-            <p data-result-note></p>
-            <div data-result-actions></div>
-            <div class="disclaimer" data-disclaimer>结果用于测算与比较，不构成投资、税务、贷款或法律建议。请以实际机构规则和最新数据为准。</div>
-            <div data-ad-slot="combination-loan-sidebar"></div>
+        <div class="faq-list">
+          
+            <details class="faq-item" open>
+              <summary>Is a combination loan always cheaper?</summary>
+              <p>Not always. Loan caps, down-payment setup, and rate spread still matter.</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>How should I weigh monthly payment vs. total lifetime interest?</summary>
+              <p>Prioritize a comfortable monthly payment first so your emergency reserve stays intact; if your loan APR exceeds safe after-tax investment yields, extra principal payments cut lifetime interest fastest.</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>Does the baseline loan payment include property tax, HOA, or homeowner insurance?</summary>
+              <p>Standard principal-and-interest math covers loan amortization only. Budget separately for property taxes, homeowners insurance, PMI, and HOA dues.</p>
+            </details>
+          
+        </div>
+      </section>
+    
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--neutral">Next Decision Step</span>
+            <h2>Continue Modelling With Related Calculators</h2>
+          </div>
+        </div>
+        <div class="calc-grid">
+          
+              <a class="calc-card" href="/calculators/loan/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Loans / Mortgage / Auto</span>
+                  </div>
+                  <h3>Loan Calculator</h3>
+                  <p>Enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/prepayment/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Mortgage Optimization</span>
+                  </div>
+                  <h3>Mortgage Prepayment Calculator</h3>
+                  <p>Compare whether prepaying should reduce the monthly bill or shorten the loan term instead.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/mortgage-affordability/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Loans / Housing</span>
+                  </div>
+                  <h3>Mortgage Affordability Calculator</h3>
+                  <p>Estimate an affordable home price from income, debt, rate, and down payment.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/rent-vs-buy/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Loans / Housing</span>
+                  </div>
+                  <h3>Rent vs. Buy Calculator</h3>
+                  <p>Compare rent, down payment, mortgage cost, and home appreciation on one page.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+        </div>
+      </section>
+    
+        </div>
+
+        <aside class="calc-side-col">
+          <div class="side-summary-card glass-card">
+            <h2>
+              <span>Live Summary</span>
+              <span class="status-pill"><span class="dot pulse"></span>LIVE</span>
+            </h2>
+            <div class="side-kpi-list" data-side-kpis>
+              
+      <div class="side-kpi-item">
+        <small>Combined Payment</small>
+        <strong>$1,999.65</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>Principal</small>
+        <strong>$320,000.00</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>Total Interest</small>
+        <strong>$399,875.02</strong>
+      </div>
+    
+            </div>
+            <p class="side-note" data-side-note>The key is not which component is cheaper in isolation, but what the merged payment and total cost look like.</p>
+            <div class="disclaimer-box">
+              Disclaimer: Outputs are mathematical estimates for planning and scenario comparison only, not official tax, lending, or investment advice.
+            </div>
+            <div class="ad-slot" data-ad-slot="combination-loan-sidebar"></div>
           </div>
         </aside>
-      </section>
-    </main>
-    <div class="mobile-summary" data-mobile-summary></div>
-    <div data-site-footer></div>
+      </div>
+    
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>Transparent Formulas · Sensitivity Matrices · Client-Side Privacy</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                 precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Calculator Pillars</h3>
+              <div class="site-footer__links">
+                <a href="/calculators/loan/">Mortgage & Loan Calculator</a>
+                <a href="/calculators/prepayment/">Mortgage Prepayment Calculator</a>
+                <a href="/calculators/sip-compound/">Compound Interest & SIP</a>
+                <a href="/calculators/401k/">401(k) & Employer Match</a>
+                <a href="/calculators/profit-margin/">Profit Margin & Markup</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Methodology & Governance</h3>
+              <div class="site-footer__links">
+                <a href="/guide/">Formula Methodology</a>
+                <a href="/about/">About CalcwiseHub</a>
+                <a href="/privacy/">Privacy & Cookies</a>
+                <a href="/terms/">Terms of Use</a>
+                <a href="/disclaimer/">Financial Disclaimer</a>
+                <a href="/contact/">Contact & Feedback</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
+            <span>
+              Partners: 
+              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
+              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
+              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>We use local storage to save your theme preference and privacy-safe analytics to improve calculator accuracy.</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>Got it</button>
+      </div>
+    </div>
   </body>
 </html>

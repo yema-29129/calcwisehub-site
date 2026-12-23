@@ -1,99 +1,525 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>月度预算计算器 - 全球计算器中心</title>
-    <meta name="description" content="月度预算计算器 - 把收入和主要支出分类放进同一页，快速看清剩余结余和储蓄空间。 适合工资发放后做月预算；看清支出结构；适合和应急金、净资产工具一起用。 支持在线测算、结果对比、图表说明与常见问题查看。" />
-    <meta name="keywords" content="月度预算计算器,月度预算计算器 在线计算器,免费 月度预算计算器,月度预算计算器 工具,储蓄 / 现金流,储蓄,现金流,适合工资发放后做月预算,看清支出结构,适合和应急金、净资产工具一起用,结果说明,常见问题,calcwisehub" />
-<link rel="canonical" href="https://calcwisehub.com/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/en/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="es" href="https://calcwisehub.com/es/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="fr" href="https://calcwisehub.com/fr/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="de" href="https://calcwisehub.com/de/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="pt" href="https://calcwisehub.com/pt/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="ru" href="https://calcwisehub.com/ru/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="ja" href="https://calcwisehub.com/ja/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="ko" href="https://calcwisehub.com/ko/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="ar" href="https://calcwisehub.com/ar/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="hi" href="https://calcwisehub.com/hi/calculators/monthly-budget/" />
-    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/en/calculators/monthly-budget/" />
+    <title>Monthly Budget Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub</title>
+    <meta name="description" content="Monthly Budget Calculator: Put income and key spending buckets on one page to reveal leftover cash and savings potential. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta name="keywords" content="Monthly Budget Calculator" />
+    
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://calcwisehub.com/calculators/monthly-budget/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/monthly-budget/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/calculators/monthly-budget/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/calculators/monthly-budget/" />
 
-    <meta name="robots" content="index,follow" />
-    <meta property="og:title" content="月度预算计算器" />
-    <meta property="og:description" content="月度预算计算器 - 把收入和主要支出分类放进同一页，快速看清剩余结余和储蓄空间。 适合工资发放后做月预算；看清支出结构；适合和应急金、净资产工具一起用。 支持在线测算、结果对比、图表说明与常见问题查看。" />
+    <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Monthly Budget Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
+    <meta property="og:description" content="Monthly Budget Calculator: Put income and key spending buckets on one page to reveal leftover cash and savings potential. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
     <meta property="og:url" content="https://calcwisehub.com/calculators/monthly-budget/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Monthly Budget Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
+    <meta name="twitter:description" content="Monthly Budget Calculator: Put income and key spending buckets on one page to reveal leftover cash and savings potential. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
-    <link rel="icon" href="/assets/favicon.svg?v=20260323a" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20260323a" />
-    <script src="/assets/site.js?v=20261201-seo3" defer></script>
-    <script src="/assets/calculators.js?v=20260323a" defer></script>
-    <script src="/assets/calculators-extra.js?v=20260323a" defer></script>
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcwisehub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://calcwisehub.com/calculators/"},{"@type":"ListItem","position":3,"name":"Monthly Budget Calculator","item":"https://calcwisehub.com/calculators/monthly-budget/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Monthly Budget Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/monthly-budget/","description":"Monthly Budget Calculator: Put income and key spending buckets on one page to reveal leftover cash and savings potential. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a budget need to be ultra-detailed?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Getting the biggest categories right is often more effective than tracking every tiny purchase in detail."}},{"@type":"Question","name":"Should I pay off high-APR credit card debt before building a full emergency fund?","acceptedAnswer":{"@type":"Answer","text":"A common framework is keeping a starter 1-month cash buffer first, aggressively clearing 18%–24% APR revolving card balances next, then expanding emergency reserves to 6 months."}},{"@type":"Question","name":"What Debt-to-Income (DTI) ratio is considered financially healthy?","acceptedAnswer":{"@type":"Answer","text":"Keeping total monthly debt payments below 36% of gross income (and housing below 28%) preserves healthy cash flow; above 43%, mortgage qualification tightens sharply."}}]}]</script>
+    <script src="/assets/site.js?v=20261223" defer></script>
+    <script src="/assets/calculators.js?v=20261223" defer></script>
   </head>
   <body>
-    <div data-site-header></div>
-    <main class="calc-page">
-      <section class="page-hero">
-        <div class="container">
-          <div class="breadcrumb"><a href="/">首页</a><span>/</span><a href="/calculators/">计算器合集</a><span>/</span><span data-calc-title>月度预算计算器</span></div>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>Live Engine</span>
+              </span>
+              <span>Financial & Business Decision Calculators</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/">Overview</a><a class="nav__link" href="/calculators/">All Calculators</a><a class="nav__link" href="/guide/">Methodology</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/calculators/monthly-budget/" class="is-active" hreflang="en">EN</a>
+                <a href="/zh/calculators/monthly-budget/" class="" hreflang="zh-CN">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-stack">
+        
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/calculators/">Calculators</a>
+        <span>/</span>
+        <span>Monthly Budget Calculator</span>
+      </nav>
+
+      <section class="kpi-strip" data-kpi-strip>
+        
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Monthly Balance</span>
+          <span class="dot pulse" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-box__value is-accent">$2,120.00</div>
+        <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Total Spending</span>
+          
+        </div>
+        <div class="kpi-box__value ">$4,280.00</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Savings Rate</span>
+          
+        </div>
+        <div class="kpi-box__value ">33.13%</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>Housing Share</span>
+          
+        </div>
+        <div class="kpi-box__value ">32.81%</div>
+        
+      </div>
+    
+      </section>
+
+      <div class="ad-slot" data-ad-slot="monthly-budget-top"></div>
+
+      <div class="calc-workspace">
+        <div class="calc-main-col">
+          <section class="calc-header-card glass-card">
+            <div class="calc-title-block">
+              <div class="calc-meta-row">
+                <span class="badge">Savings / Cash Flow</span>
+                <span class="badge badge--neutral">Currency: USD</span>
+              </div>
+              <h1>Monthly Budget Calculator</h1>
+              <p>Put income and key spending buckets on one page to reveal leftover cash and savings potential.</p>
+            </div>
+            <div class="calc-highlights">
+              <span class="highlight-chip">Useful right after payday</span><span class="highlight-chip">Shows spending structure clearly</span><span class="highlight-chip">Pairs well with emergency-fund and net-worth tools</span>
+            </div>
+
+            <form class="form-panel" data-calculator-form="monthly-budget" novalidate>
+              <div class="form-grid" data-fields>
+                
+        <div class="field ">
+          <label for="income">Monthly Income</label>
+          <input id="income" name="income" type="number"  value="6400" />
+        </div>
+      
+        <div class="field ">
+          <label for="housing">Housing Cost</label>
+          <input id="housing" name="housing" type="number"  value="2100" />
+        </div>
+      
+        <div class="field ">
+          <label for="food">Food Cost</label>
+          <input id="food" name="food" type="number"  value="750" />
+        </div>
+      
+        <div class="field ">
+          <label for="transport">Transport Cost</label>
+          <input id="transport" name="transport" type="number"  value="480" />
+        </div>
+      
+        <div class="field field--full">
+          <label for="other">Other Spending</label>
+          <input id="other" name="other" type="number"  value="950" />
+        </div>
+      
+              </div>
+              
+                <div class="preset-bar">
+                  <span class="preset-bar__label">Quick Scenarios:</span>
+                  <div class="pill-row" data-preset-row>
+                    <button type="button" class="pill " data-preset-index="0">Lean Buffer</button><button type="button" class="pill is-active" data-preset-index="1">Baseline</button><button type="button" class="pill " data-preset-index="2">High Load</button>
+                  </div>
+                </div>
+              
+              <div class="action-bar">
+                <div class="action-group">
+                  <button type="submit" class="glass-btn primary">Recalculate</button>
+                  <button type="button" class="glass-btn" data-calc-action="csv">Export CSV</button>
+                  <button type="button" class="glass-btn" data-calc-action="copy">Copy Share Link</button>
+                  <button type="button" class="glass-btn" data-calc-action="reset">Reset</button>
+                </div>
+                <span class="live-hint" data-live-feedback>
+                  <span class="dot pulse" aria-hidden="true"></span>
+                  <span>Auto-updates as you type</span>
+                </span>
+              </div>
+            </form>
+          </section>
+
+          <section class="section-block glass-card" data-charts-section>
+            <div class="section-header">
+              <div>
+                <span class="badge">Visual Projection</span>
+                <h2>Trajectory &amp; Breakdown Charts</h2>
+              </div>
+            </div>
+            <div data-charts><div class="charts-grid">
+        <article class="chart-box">
+          <div>
+            <h3>Income and spending structure</h3>
+            <p>Once the biggest spending buckets are visible, the budget becomes easier to improve.</p>
+          </div>
+          <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Income</span>
+      
+        <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>Spending</span>
+      </div>
+          <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="Income and spending structure">
+            <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            
+          <path d="M0.0,12.0 L186.7,12.0 L373.3,12.0 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
+          <path d="M0.0,12.0 L186.7,12.0 L373.3,12.0 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          <path d="M0.0,61.0 L186.7,61.0 L373.3,61.0 L560.0,61.0 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
+          <path d="M0.0,61.0 L186.7,61.0 L373.3,61.0 L560.0,61.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          </svg>
+          <div class="chart-axis-row">
+            <span>Q1</span>
+            <span>Q2</span>
+            <span>Q4</span>
+          </div>
+        </article>
+      </div></div>
+          </section>
+
+          <div class="ad-slot" data-ad-slot="monthly-budget-mid"></div>
+
+          <div data-comparisons>
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Spending category table</h2>
+            <p>See how much each category takes out of income.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Category</th><th>Amount</th><th>Share of Income</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Housing</td><td>$2,100.00</td><td>32.81%</td></tr><tr><td>Food</td><td>$750.00</td><td>11.72%</td></tr><tr><td>Transport</td><td>$480.00</td><td>7.50%</td></tr><tr><td>Other</td><td>$950.00</td><td>14.84%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Sensitivity by Monthly Income</h2>
+            <p>Hold other inputs constant to see how shifting this single driver changes the outcome.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Monthly Income</th><th>Monthly Balance</th><th>Total Spending</th><th>Savings Rate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5,440</td><td>$1,160.00</td><td>$4,280.00</td><td>21.32%</td></tr><tr><td>6,400</td><td>$2,120.00</td><td>$4,280.00</td><td>33.13%</td></tr><tr><td>7,360</td><td>$3,080.00</td><td>$4,280.00</td><td>41.85%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Scenario &amp; Sensitivity Matrix</span>
+            <h2>Sensitivity by Housing Cost</h2>
+            <p>Hold other inputs constant to see how shifting this single driver changes the outcome.</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>Housing Cost</th><th>Monthly Balance</th><th>Total Spending</th><th>Savings Rate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1,785</td><td>$2,435.00</td><td>$3,965.00</td><td>38.05%</td></tr><tr><td>2,100</td><td>$2,120.00</td><td>$4,280.00</td><td>33.13%</td></tr><tr><td>2,415</td><td>$1,805.00</td><td>$4,595.00</td><td>28.20%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+          <div data-insights-article>
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--green">Formula &amp; Decision Context</span>
+            <h2>Mathematical Basis &amp; Practical Interpretation</h2>
+          </div>
+        </div>
+        <div class="formula-callout"><strong class="mono">Core Formula: </strong><span>Net Monthly Surplus = Monthly Take-Home Income − (Housing + Food + Transport + Other); Savings Rate = Surplus ÷ Income × 100%.</span></div>
+        <div class="insight-grid">
+          <div class="insight-box"><strong>Executive Takeaway</strong><p>The point of a budget is not perfect frugality. It is knowing where the money actually goes.</p></div><div class="insight-box"><strong>Primary decision use</strong><p>Great for users who want to know why savings are stuck and which spending bucket deserves attention first.</p></div><div class="insight-box"><strong>Key sensitivity driver</strong><p>Income and spending change month by month, so budgeting tools are naturally revisited often.</p></div>
+        </div>
+        <div class="article-stack">
+          
+            <article class="article-subcard">
+              <h3>Why budgeting should go beyond what is left over</h3>
+              <p>A useful budget is not just checking what remains at the end of the month. It is seeing in advance which categories consume the most cash flow.</p>
+              
+            </article>
+          
+            <article class="article-subcard">
+              <h3>Step-by-step verification checklist</h3>
+              
+              <ul><li>Identify the largest spending category first.</li><li>Then decide whether its frequency or amount can be optimized.</li><li>Finally direct the leftover balance toward an emergency fund and long-term goals.</li></ul>
+            </article>
+          
         </div>
       </section>
-      <section class="container calc-shell">
-        <div class="calc-main">
-          <section class="calc-hero-stack content-card">
-            <article class="calc-hero-stack__content">
-              <div class="calc-hero-card__meta">
-                <span class="badge" data-calc-category>储蓄 / 现金流</span>
-                <span class="tag" data-region-context></span>
-              </div>
-              <h1 data-calc-title>月度预算计算器</h1>
-              <p data-calc-subtitle>把收入和主要支出分类放进同一页，快速看清剩余结余和储蓄空间。</p>
-              <div class="calc-hero-card__quick" data-calc-quick><div class="mini-stat"><strong>适合工资发放后做月预算</strong><span>适合收藏和反复试算</span></div><div class="mini-stat"><strong>看清支出结构</strong><span>适合收藏和反复试算</span></div><div class="mini-stat"><strong>适合和应急金、净资产工具一起用</strong><span>适合收藏和反复试算</span></div></div>
-            </article>
-            <div class="calc-form-panel">
-              <div class="form-panel__head">
-                <span class="badge">直接输入参数开始测算</span>
-                <h2>核心结果</h2>
-                <p data-form-prompt></p>
-              </div>
-              <form class="calc-form" data-calculator-form="monthly-budget">
-                <div class="form-grid" data-fields></div>
-                <div data-hero-presets></div>
-                <div class="button-row">
-                  <button type="submit" data-submit-label>立即测算</button>
-                  <span class="live-feedback" data-live-feedback></span>
-                </div>
-              </form>
-            </div>
-          </section>
-          <section data-result-overview></section>
-          <section data-comparisons></section>
-          <section data-decision-guide></section>
-          <section data-scenarios></section>
-          <section class="article-grid" data-charts></section>
-          <section class="article-grid" data-article></section>
-          <section class="article-grid" data-faq></section>
-          <section data-related-tools></section>
+    </div>
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">Frequently Asked Questions</span>
+            <h2>Common Questions &amp; Edge Cases</h2>
+          </div>
         </div>
-        <aside class="calc-sidebar">
-          <div class="result sticky-card result-panel">
-            <h2 data-result-heading>核心结果</h2>
-            <div class="result__grid" data-result-grid></div>
-            <p data-result-note></p>
-            <div data-result-actions></div>
-            <div class="disclaimer" data-disclaimer>结果用于测算与比较，不构成投资、税务、贷款或法律建议。请以实际机构规则和最新数据为准。</div>
-            <div data-ad-slot="monthly-budget-sidebar"></div>
+        <div class="faq-list">
+          
+            <details class="faq-item" open>
+              <summary>Does a budget need to be ultra-detailed?</summary>
+              <p>Not necessarily. Getting the biggest categories right is often more effective than tracking every tiny purchase in detail.</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>Should I pay off high-APR credit card debt before building a full emergency fund?</summary>
+              <p>A common framework is keeping a starter 1-month cash buffer first, aggressively clearing 18%–24% APR revolving card balances next, then expanding emergency reserves to 6 months.</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>What Debt-to-Income (DTI) ratio is considered financially healthy?</summary>
+              <p>Keeping total monthly debt payments below 36% of gross income (and housing below 28%) preserves healthy cash flow; above 43%, mortgage qualification tightens sharply.</p>
+            </details>
+          
+        </div>
+      </section>
+    
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--neutral">Next Decision Step</span>
+            <h2>Continue Modelling With Related Calculators</h2>
+          </div>
+        </div>
+        <div class="calc-grid">
+          
+              <a class="calc-card" href="/calculators/credit-card-minimum/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Consumer</span>
+                  </div>
+                  <h3>Credit Card Minimum Payment Calculator</h3>
+                  <p>Estimate how long a credit-card balance takes to clear and how much interest it costs when you pay only the minimum.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/credit-card-interest/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Consumer</span>
+                  </div>
+                  <h3>Credit Card Interest Calculator</h3>
+                  <p>Estimate how a credit-card balance grows when it rolls forward at a high annual interest rate.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/credit-card-installment/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Consumer</span>
+                  </div>
+                  <h3>Credit Card Installment Calculator</h3>
+                  <p>Estimate monthly payment, total fees, and full installment cost to judge whether a credit-card installment is worth it.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/calculators/debt-ratio/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Cash-Flow Risk</span>
+                  </div>
+                  <h3>Debt-to-Income Calculator</h3>
+                  <p>Quickly assess whether your debt burden sits in a safe, elevated, or risky range.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+        </div>
+      </section>
+    
+        </div>
+
+        <aside class="calc-side-col">
+          <div class="side-summary-card glass-card">
+            <h2>
+              <span>Live Summary</span>
+              <span class="status-pill"><span class="dot pulse"></span>LIVE</span>
+            </h2>
+            <div class="side-kpi-list" data-side-kpis>
+              
+      <div class="side-kpi-item">
+        <small>Monthly Balance</small>
+        <strong>$2,120.00</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>Total Spending</small>
+        <strong>$4,280.00</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>Savings Rate</small>
+        <strong>33.13%</strong>
+      </div>
+    
+            </div>
+            <p class="side-note" data-side-note>The point of a budget is not perfect frugality. It is knowing where the money actually goes.</p>
+            <div class="disclaimer-box">
+              Disclaimer: Outputs are mathematical estimates for planning and scenario comparison only, not official tax, lending, or investment advice.
+            </div>
+            <div class="ad-slot" data-ad-slot="monthly-budget-sidebar"></div>
           </div>
         </aside>
-      </section>
-    </main>
-    <div class="mobile-summary" data-mobile-summary></div>
-    <div data-site-footer></div>
+      </div>
+    
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>Transparent Formulas · Sensitivity Matrices · Client-Side Privacy</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                 precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Calculator Pillars</h3>
+              <div class="site-footer__links">
+                <a href="/calculators/loan/">Mortgage & Loan Calculator</a>
+                <a href="/calculators/prepayment/">Mortgage Prepayment Calculator</a>
+                <a href="/calculators/sip-compound/">Compound Interest & SIP</a>
+                <a href="/calculators/401k/">401(k) & Employer Match</a>
+                <a href="/calculators/profit-margin/">Profit Margin & Markup</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>Methodology & Governance</h3>
+              <div class="site-footer__links">
+                <a href="/guide/">Formula Methodology</a>
+                <a href="/about/">About CalcwiseHub</a>
+                <a href="/privacy/">Privacy & Cookies</a>
+                <a href="/terms/">Terms of Use</a>
+                <a href="/disclaimer/">Financial Disclaimer</a>
+                <a href="/contact/">Contact & Feedback</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
+            <span>
+              Partners: 
+              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
+              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
+              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>We use local storage to save your theme preference and privacy-safe analytics to improve calculator accuracy.</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>Got it</button>
+      </div>
+    </div>
   </body>
 </html>

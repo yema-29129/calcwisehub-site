@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>通胀影响计算器（含公式与敏感度对比表）- CalcwiseHub</title>
+    <meta name="description" content="通胀影响计算器：让用户直观看到一笔钱未来还能买到多少，适合储蓄、教育和退休规划。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="keywords" content="通胀影响计算器" />
+    <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://calcwisehub.com/zh/calculators/inflation/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/inflation/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/calculators/inflation/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/calculators/inflation/" />
+
+    <meta property="og:site_name" content="CalcwiseHub" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="通胀影响计算器（含公式与敏感度对比表）- CalcwiseHub" />
+    <meta property="og:description" content="通胀影响计算器：让用户直观看到一笔钱未来还能买到多少，适合储蓄、教育和退休规划。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta property="og:url" content="https://calcwisehub.com/zh/calculators/inflation/" />
+    <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="通胀影响计算器（含公式与敏感度对比表）- CalcwiseHub" />
+    <meta name="twitter:description" content="通胀影响计算器：让用户直观看到一笔钱未来还能买到多少，适合储蓄、教育和退休规划。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcwisehub.com/zh/"},{"@type":"ListItem","position":2,"name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/"},{"@type":"ListItem","position":3,"name":"通胀影响计算器","item":"https://calcwisehub.com/zh/calculators/inflation/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"通胀影响计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/inflation/","description":"通胀影响计算器：让用户直观看到一笔钱未来还能买到多少，适合储蓄、教育和退休规划。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"未来等值金额是什么意思？","acceptedAnswer":{"@type":"Answer","text":"表示如果未来保持同样购买力，你大约需要多少钱。"}},{"@type":"Question","name":"长期复利测算填多少年化收益率比较客观？","acceptedAnswer":{"@type":"Answer","text":"建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。"}},{"@type":"Question","name":"基金费率或税费相差 0.5% 影响大吗？","acceptedAnswer":{"@type":"Answer","text":"在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。"}}]}]</script>
+    <script src="/assets/site.js?v=20261223" defer></script>
+    <script src="/assets/calculators.js?v=20261223" defer></script>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/zh/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>实时演算</span>
+              </span>
+              <span>财务与商业决策计算工作台</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/zh/">工作台首页</a><a class="nav__link" href="/zh/calculators/">全部计算器</a><a class="nav__link" href="/zh/guide/">公式与方法论</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/calculators/inflation/" class="" hreflang="en">EN</a>
+                <a href="/zh/calculators/inflation/" class="is-active" hreflang="zh-CN">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="切换深浅主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-stack">
+        
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a>
+        <span>/</span>
+        <a href="/zh/calculators/">全部计算器</a>
+        <span>/</span>
+        <span>通胀影响计算器</span>
+      </nav>
+
+      <section class="kpi-strip" data-kpi-strip>
+        
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>未来等值金额</span>
+          <span class="dot pulse" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-box__value is-accent">¥128,008.45</div>
+        <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>折算当前价值</span>
+          
+        </div>
+        <div class="kpi-box__value ">¥78,119.84</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>购买力损耗</span>
+          
+        </div>
+        <div class="kpi-box__value ">¥28,008.45</div>
+        
+      </div>
+    
+      <div class="kpi-box">
+        <div class="kpi-box__label">
+          <span>通胀率</span>
+          
+        </div>
+        <div class="kpi-box__value ">2.50%</div>
+        
+      </div>
+    
+      </section>
+
+      <div class="ad-slot" data-ad-slot="inflation-top"></div>
+
+      <div class="calc-workspace">
+        <div class="calc-main-col">
+          <section class="calc-header-card glass-card">
+            <div class="calc-title-block">
+              <div class="calc-meta-row">
+                <span class="badge">购买力</span>
+                <span class="badge badge--neutral">默认币种：CNY</span>
+              </div>
+              <h1>通胀影响计算器</h1>
+              <p>让用户直观看到一笔钱未来还能买到多少，适合储蓄、教育和退休规划。</p>
+            </div>
+            <div class="calc-highlights">
+              <span class="highlight-chip">适合家庭预算和退休规划</span><span class="highlight-chip">让抽象通胀变得具体</span><span class="highlight-chip">适合作为内容引导工具</span>
+            </div>
+
+            <form class="form-panel" data-calculator-form="inflation" novalidate>
+              <div class="form-grid" data-fields>
+                
+        <div class="field ">
+          <label for="amount">当前金额</label>
+          <input id="amount" name="amount" type="number"  value="100000" />
+        </div>
+      
+        <div class="field ">
+          <label for="inflation-rate">通胀率 (%)</label>
+          <input id="inflation-rate" name="inflation-rate" type="number" step="0.01" value="2.5" />
+        </div>
+      
+        <div class="field field--full">
+          <label for="years">年限</label>
+          <input id="years" name="years" type="number"  value="10" />
+        </div>
+      
+              </div>
+              
+                <div class="preset-bar">
+                  <span class="preset-bar__label">快捷情景预设：</span>
+                  <div class="pill-row" data-preset-row>
+                    <button type="button" class="pill " data-preset-index="0">稳健起步</button><button type="button" class="pill is-active" data-preset-index="1">标准计划</button><button type="button" class="pill " data-preset-index="2">加速投入 (+25%)</button>
+                  </div>
+                </div>
+              
+              <div class="action-bar">
+                <div class="action-group">
+                  <button type="submit" class="glass-btn primary">重新计算</button>
+                  <button type="button" class="glass-btn" data-calc-action="csv">导出对比 CSV</button>
+                  <button type="button" class="glass-btn" data-calc-action="copy">复制带参数链接</button>
+                  <button type="button" class="glass-btn" data-calc-action="reset">重置默认值</button>
+                </div>
+                <span class="live-hint" data-live-feedback>
+                  <span class="dot pulse" aria-hidden="true"></span>
+                  <span>输入变更实时同步刷新</span>
+                </span>
+              </div>
+            </form>
+          </section>
+
+          <section class="section-block glass-card" data-charts-section>
+            <div class="section-header">
+              <div>
+                <span class="badge">可视化趋势</span>
+                <h2>周期变化与结构对比图</h2>
+              </div>
+            </div>
+            <div data-charts><div class="charts-grid">
+        <article class="chart-box">
+          <div>
+            <h3>金额与购买力变化</h3>
+            <p>帮助用户理解为什么同样的钱会越来越不经花。</p>
+          </div>
+          <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>未来金额需求</span>
+      
+        <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>当前购买力</span>
+      </div>
+          <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="金额与购买力变化">
+            <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            
+          <path d="M0.0,159.4 L29.5,157.9 L58.9,155.6 L88.4,152.5 L117.9,148.6 L147.4,144.0 L176.8,138.8 L206.3,132.8 L235.8,126.2 L265.3,118.9 L294.7,111.0 L324.2,102.5 L353.7,93.3 L383.2,83.5 L412.6,73.1 L442.1,62.1 L471.6,50.4 L501.1,38.2 L530.5,25.4 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
+          <path d="M0.0,159.4 L29.5,157.9 L58.9,155.6 L88.4,152.5 L117.9,148.6 L147.4,144.0 L176.8,138.8 L206.3,132.8 L235.8,126.2 L265.3,118.9 L294.7,111.0 L324.2,102.5 L353.7,93.3 L383.2,83.5 L412.6,73.1 L442.1,62.1 L471.6,50.4 L501.1,38.2 L530.5,25.4 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          <path d="M0.0,159.5 L29.5,158.4 L58.9,156.5 L88.4,154.1 L117.9,151.1 L147.4,147.5 L176.8,143.4 L206.3,138.8 L235.8,133.6 L265.3,127.9 L294.7,121.7 L324.2,115.1 L353.7,107.9 L383.2,100.2 L412.6,92.1 L442.1,83.5 L471.6,74.4 L501.1,64.9 L530.5,54.8 L560.0,44.4 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
+          <path d="M0.0,159.5 L29.5,158.4 L58.9,156.5 L88.4,154.1 L117.9,151.1 L147.4,147.5 L176.8,143.4 L206.3,138.8 L235.8,133.6 L265.3,127.9 L294.7,121.7 L324.2,115.1 L353.7,107.9 L383.2,100.2 L412.6,92.1 L442.1,83.5 L471.6,74.4 L501.1,64.9 L530.5,54.8 L560.0,44.4" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        
+          </svg>
+          <div class="chart-axis-row">
+            <span>第1年</span>
+            <span>第10年</span>
+            <span>第20年</span>
+          </div>
+        </article>
+      </div></div>
+          </section>
+
+          <div class="ad-slot" data-ad-slot="inflation-mid"></div>
+
+          <div data-comparisons>
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>不同通胀率对比</h2>
+            <p>通胀率每差一点，长期结果可能差很多。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>通胀率</th><th>未来等值金额</th><th>折算当前价值</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2.00%</td><td>¥121,899.44</td><td>¥82,034.83</td></tr><tr><td>3.00%</td><td>¥134,391.64</td><td>¥74,409.39</td></tr><tr><td>5.00%</td><td>¥162,889.46</td><td>¥61,391.33</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>年限敏感度对比</h2>
+            <p>保持其余输入不变，观察单一核心变量上下浮动时的结果差异。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>年限</th><th>未来等值金额</th><th>折算当前价值</th><th>购买力损耗</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5</td><td>¥113,140.82</td><td>¥88,385.43</td><td>¥13,140.82</td></tr><tr><td>10</td><td>¥128,008.45</td><td>¥78,119.84</td><td>¥28,008.45</td></tr><tr><td>15</td><td>¥144,829.82</td><td>¥69,046.56</td><td>¥44,829.82</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+      <div class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">敏感度与情景矩阵</span>
+            <h2>通胀率 (%)敏感度对比</h2>
+            <p>保持其余输入不变，观察单一核心变量上下浮动时的结果差异。</p>
+          </div>
+        </div>
+        <div class="table-shell">
+          <table class="data-table">
+            <thead>
+              <tr><th>通胀率 (%)</th><th>未来等值金额</th><th>折算当前价值</th><th>购买力损耗</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1.50</td><td>¥116,054.08</td><td>¥86,166.72</td><td>¥16,054.08</td></tr><tr><td>2.50</td><td>¥128,008.45</td><td>¥78,119.84</td><td>¥28,008.45</td></tr><tr><td>3.50</td><td>¥141,059.88</td><td>¥70,891.88</td><td>¥41,059.88</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+          <div data-insights-article>
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--green">公式方法论与解读</span>
+            <h2>计算原理与实操判断要点</h2>
+          </div>
+        </div>
+        <div class="formula-callout"><strong class="mono">核心公式：</strong><span>未来同购买力所需金额 = 当前金额 × (1 + 通胀率)^n；当前金额在 n 年后的实际购买力折现 = 当前金额 ÷ (1 + 通胀率)^n。</span></div>
+        <div class="insight-grid">
+          <div class="insight-box"><strong>核心结论速读</strong><p>很多财务目标失败，不是因为没存钱，而是因为低估了时间和通胀。</p></div><div class="insight-box"><strong>最适合哪类用户</strong><p>适合做教育金、养老、家庭预算和长期目标规划。</p></div><div class="insight-box"><strong>它为什么容易转化</strong><p>因为它能把一个抽象经济概念，直接翻译成用户每天都能理解的生活成本变化。</p></div>
+        </div>
+        <div class="article-stack">
+          
+            <article class="article-subcard">
+              <h3>为什么长期财务规划必须先做通胀购买力折算</h3>
+              <p>通胀、购买力、生活成本、退休准备都是高关注主题。只要内容写得足够清楚，它不仅是一个计算器，也是一个理解财务常识的入口页。</p>
+              
+            </article>
+          
+        </div>
+      </section>
+    </div>
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge">常见问题解答</span>
+            <h2>使用前最常遇到的关键疑问</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          
+            <details class="faq-item" open>
+              <summary>未来等值金额是什么意思？</summary>
+              <p>表示如果未来保持同样购买力，你大约需要多少钱。</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>长期复利测算填多少年化收益率比较客观？</summary>
+              <p>建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。</p>
+            </details>
+          
+            <details class="faq-item" >
+              <summary>基金费率或税费相差 0.5% 影响大吗？</summary>
+              <p>在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。</p>
+            </details>
+          
+        </div>
+      </section>
+    
+
+          
+      <section class="section-block glass-card">
+        <div class="section-header">
+          <div>
+            <span class="badge badge--neutral">关联测算工具</span>
+            <h2>搭配使用，交叉验证你的财务方案</h2>
+          </div>
+        </div>
+        <div class="calc-grid">
+          
+              <a class="calc-card" href="/zh/calculators/sip-compound/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">长期投资 / 定投</span>
+                  </div>
+                  <h3>定投复利计算器</h3>
+                  <p>把本金投入、复利收益、增长斜率与长期终值放在同一视图里清晰拆解。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/401k/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">投资理财</span>
+                  </div>
+                  <h3>401(k) 退休账户计算器</h3>
+                  <p>估算 401(k) 供款、雇主匹配和长期复利增长，适合美国职场退休规划。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/roth-ira/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">投资理财</span>
+                  </div>
+                  <h3>Roth IRA 计算器</h3>
+                  <p>估算 Roth IRA 长期供款和税后复利增长，适合英语国家用户做个人退休储蓄规划。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+              <a class="calc-card" href="/zh/calculators/fire-retirement/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">投资理财</span>
+                  </div>
+                  <h3>FIRE 退休计算器</h3>
+                  <p>估算达到财务独立所需资产、当前差距以及按当前储蓄速度还需要多少年。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+            
+        </div>
+      </section>
+    
+        </div>
+
+        <aside class="calc-side-col">
+          <div class="side-summary-card glass-card">
+            <h2>
+              <span>实时测算摘要</span>
+              <span class="status-pill"><span class="dot pulse"></span>实时</span>
+            </h2>
+            <div class="side-kpi-list" data-side-kpis>
+              
+      <div class="side-kpi-item">
+        <small>未来等值金额</small>
+        <strong>¥128,008.45</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>折算当前价值</small>
+        <strong>¥78,119.84</strong>
+      </div>
+    
+      <div class="side-kpi-item">
+        <small>购买力损耗</small>
+        <strong>¥28,008.45</strong>
+      </div>
+    
+            </div>
+            <p class="side-note" data-side-note>很多财务目标失败，不是因为没存钱，而是因为低估了时间和通胀。</p>
+            <div class="disclaimer-box">
+              免责声明：测算结果基于标准财务数学模型，仅供个人规划与方案对比参考，不构成税务、信贷审批或投资建议。
+            </div>
+            <div class="ad-slot" data-ad-slot="inflation-sidebar"></div>
+          </div>
+        </aside>
+      </div>
+    
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/zh/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>透明公式 · 情景敏感度矩阵 · 本地隐私计算</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                提供房贷摊销、提前还贷、定投复利、FIRE 退休、信用卡真实年化成本及商业毛利净利率测算。所有输入均在浏览器本地即时运算，不上传个人财务隐私。
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>核心专栏</h3>
+              <div class="site-footer__links">
+                <a href="/zh/calculators/loan/">贷款与房贷摊销计算器</a>
+                <a href="/zh/calculators/prepayment/">提前还款划算度对比</a>
+                <a href="/zh/calculators/sip-compound/">定投复利增长模型</a>
+                <a href="/zh/calculators/401k/">401(k) 与退休金匹配</a>
+                <a href="/zh/calculators/profit-margin/">商业利润率与加价率</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>方法论与站点合规</h3>
+              <div class="site-footer__links">
+                <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/about/">关于 CalcwiseHub</a>
+                <a href="/zh/privacy/">隐私与 Cookie 政策</a>
+                <a href="/zh/terms/">服务使用条款</a>
+                <a href="/zh/disclaimer/">财务免责声明</a>
+                <a href="/zh/contact/">联系与纠错反馈</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
+            <span>
+              合作伙伴：
+              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
+              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">天马黑珍珠社群</a> ·
+              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>本站使用本地存储记忆深浅主题偏好，并使用匿名分析优化计算器体验。</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>知道了</button>
+      </div>
+    </div>
+  </body>
+</html>
