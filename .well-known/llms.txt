@@ -1,0 +1,62 @@
+# CalcwiseHub
+
+CalcwiseHub offers 36 deterministic financial and business calculators for households, investors and small businesses. The [English edition](https://calcwisehub.com/) uses USD examples and the [Chinese edition](https://calcwisehub.com/zh/) uses CNY examples. Calculations run client-side in the browser. Shared links may contain inputs. The public feed contains only example data. Last verified: 2026-12-23.
+
+Read the [methodology](https://calcwisehub.com/guide/) or [中文计算公式与方法](https://calcwisehub.com/zh/guide/) for timing conventions and assumptions. Cite each calculator's canonical page and state the inputs used. Examples are illustrative and provide no personal financial or tax advice.
+
+## Mortgage & Real Estate
+
+- [Loan Amortization & Monthly Payment Calculator](https://calcwisehub.com/calculators/loan/): Calculate the level payment M = P × r / (1 − (1 + r)^−n) and lifetime interest n × M − P.
+- [Early Mortgage Payoff Calculator (Extra Payments)](https://calcwisehub.com/calculators/prepayment/): Subtract a lump sum from outstanding principal, then compare a lower monthly payment with the payoff time at the original payment.
+- [Home Affordability Calculator by Income & DTI](https://calcwisehub.com/calculators/mortgage-affordability/): Use gross monthly income × target DTI − other debt as a payment ceiling to estimate loan size and home price.
+- [Rent vs Buy Break-Even Calculator](https://calcwisehub.com/calculators/rent-vs-buy/): Subtract ending equity from the down payment plus mortgage payments and divide by months to estimate break-even rent.
+- [Home Down Payment & Loan-to-Value Calculator](https://calcwisehub.com/calculators/down-payment/): Multiply price by the down payment rate and divide the remaining loan by price to find LTV and estimate the mortgage payment.
+- [Fixed-Rate Level Payment Mortgage Calculator](https://calcwisehub.com/calculators/mortgage-amortized/): Split each fixed payment into interest on the opening balance and principal equal to payment minus interest.
+- [Equal-Principal Declining Payment Loan Calculator](https://calcwisehub.com/calculators/mortgage-principal/): Add fixed principal P/n to interest on the remaining balance to compare first and last payments and the monthly decline.
+- [Mortgage Rate Change & Refinance Payment Calculator](https://calcwisehub.com/calculators/mortgage-rate-change/): Subtract the old payment from the new one and multiply the difference by remaining months to check the interest change.
+- [Piggyback & Split Mortgage Calculator (80-10-10)](https://calcwisehub.com/calculators/combination-loan/): Add two separately amortized monthly payments to estimate combined cost and total interest at different rates.
+
+## Investing & Retirement
+
+- [Monthly Compound Interest & Contribution Calculator](https://calcwisehub.com/calculators/sip-compound/): Compound the opening balance plus each new deposit at the periodic rate to compare contributions, gains and ending value.
+- [401(k) Growth & Employer Match Calculator](https://calcwisehub.com/calculators/401k/): Compound monthly deferrals × (1 + match rate) with the starting balance to separate employee deposits, employer match and gains.
+- [Roth IRA Tax-Free Growth Calculator](https://calcwisehub.com/calculators/roth-ira/): Grow the balance plus each annual contribution at the assumed return and subtract total contributions to estimate gains.
+- [FIRE Early Retirement & 4% Rule Calculator](https://calcwisehub.com/calculators/fire-retirement/): Divide annual spending by the withdrawal rate to find a portfolio target and project years to reach it.
+- [Retirement Nest Egg & Savings Gap Calculator](https://calcwisehub.com/calculators/retirement/): Compare projected savings with the present value of inflation-adjusted retirement spending to find any funding gap.
+- [ETF Return & Expense Ratio Fee Drag Calculator](https://calcwisehub.com/calculators/etf-return/): Subtract the expense ratio from gross annual return before monthly compounding to measure the impact on gains and final value.
+- [DRIP Dividend Reinvestment Growth Calculator](https://calcwisehub.com/calculators/dividend-reinvestment/): Divide annual dividends by share price to find additional shares and project portfolio value after price growth.
+- [Dividend Yield & Annual Income Calculator](https://calcwisehub.com/calculators/dividend-yield/): Divide dividends per share by price for yield and multiply dividends per share by shares held for annual income.
+- [CAGR Compound Annual Growth Rate Calculator](https://calcwisehub.com/calculators/cagr/): Compare total return with annualized growth using CAGR = (ending value / initial value)^(1 / years) − 1.
+- [IRR Internal Rate of Return & NPV Calculator](https://calcwisehub.com/calculators/irr/): Find the annual discount rate that makes NPV = 0 for equally spaced cash flows and compare total inflows with the initial outlay.
+- [XIRR Irregular Cash Flow Return Calculator](https://calcwisehub.com/calculators/xirr/): Solve NPV = 0 using days since the first cash flow divided by 365 to annualize returns on irregular dates.
+- [Inflation & Future Purchasing Power Calculator](https://calcwisehub.com/calculators/inflation/): Multiply or divide today's amount by (1 + inflation rate)^years to compare future cost and real purchasing power.
+
+## Credit, Debt & Cash Flow
+
+- [Credit Card Minimum Payment Payoff Calculator](https://calcwisehub.com/calculators/credit-card-minimum/): Apply interest to the outstanding balance, subtract the larger of the percentage payment and the floor, and track payoff time and interest.
+- [Credit Card Monthly Interest & APR Calculator](https://calcwisehub.com/calculators/credit-card-interest/): Compare balance × APR / 12 with balance × APR / 365 × 30 and project cumulative interest on an unpaid balance.
+- [Credit Card Installment Fee & True Cost Calculator](https://calcwisehub.com/calculators/credit-card-installment/): Add principal per installment to the flat monthly fee and include any upfront fee in the total cost and fee ratio.
+- [Debt-to-Income (DTI) Ratio Calculator](https://calcwisehub.com/calculators/debt-ratio/): Divide monthly debt obligations by gross monthly income to estimate DTI and check income left after debt payments.
+- [Emergency Fund Runway & Target Calculator](https://calcwisehub.com/calculators/emergency-fund/): Multiply essential monthly spending by months of coverage to find a reserve target and estimate the time to close the gap.
+- [Monthly Budget & Savings Rate Calculator](https://calcwisehub.com/calculators/monthly-budget/): Subtract housing, food, transport and other costs from income and divide the surplus by income to calculate the savings rate.
+- [Personal Net Worth & Debt-to-Asset Calculator](https://calcwisehub.com/calculators/net-worth/): Subtract liabilities from total assets for net worth and divide debt by assets to assess leverage.
+- [Savings Goal Monthly Deposit Calculator](https://calcwisehub.com/calculators/savings-goal/): Divide the gap after growth of existing savings by the future value of unit monthly deposits to find the required deposit.
+
+## Paycheck, Tax & Business Margin
+
+- [Hourly Paycheck & Net Take-Home Pay Calculator](https://calcwisehub.com/calculators/paycheck/): Multiply hourly pay by hours per week and weeks per month, then deduct estimated withholding to compare gross and net pay.
+- [Monthly Salary Tax & Net Income Estimator](https://calcwisehub.com/calculators/income-tax/): Annualize monthly taxable pay after deductions and divide modeled annual tax by 12 to estimate monthly take-home pay.
+- [Profit Margin & Markup Percentage Calculator](https://calcwisehub.com/calculators/profit-margin/): Divide revenue minus cost by revenue for profit margin or by cost for markup.
+- [Gross Margin & Unit COGS Profit Calculator](https://calcwisehub.com/calculators/gross-margin/): Subtract unit cost from selling price and divide the resulting gross profit by price to assess gross margin.
+- [Sales Tax & Out-the-Door Price Calculator](https://calcwisehub.com/calculators/sales-tax/): Multiply the pre-tax price by the combined tax rate and add the tax to get the final price.
+- [VAT Calculator (Add or Remove VAT Inclusive Price)](https://calcwisehub.com/calculators/vat/): Multiply net price by (1 + VAT rate) or divide gross price by that factor to separate VAT from the invoice amount.
+- [Currency Exchange Rate & FX Conversion Calculator](https://calcwisehub.com/calculators/exchange-rate/): Multiply the source amount by a user-supplied exchange rate to compare proceeds across quotes.
+
+## Agent resources
+
+- [Full methodology, examples, sensitivity tables and FAQs](https://calcwisehub.com/llms-full.txt)
+- [Read-only bilingual JSON feed](https://calcwisehub.com/feed.json)
+- [OpenAPI 3.1 specification](https://calcwisehub.com/openapi.json)
+- [Agent manifest](https://calcwisehub.com/.well-known/ai-plugin.json)
+- [AI / Agent Guide](https://calcwisehub.com/for-agents/)
+- [AI 与智能体指南](https://calcwisehub.com/zh/for-agents/)

@@ -4,9 +4,8 @@
 (function () {
   const SITE = {
     name: "CalcwiseHub",
-    googleAnalyticsId: "G-6HV8RX1ERQ",
+    ...window.__cwAnalytics,
     adsenseClient: "", // Fill e.g. "ca-pub-XXXXXXXXXXXXXXXX" after AdSense approval
-    baiduId: "df4ca5e3a970fc53ae2bc1bff79ee581",
   };
 
   const isZh =
@@ -32,6 +31,17 @@
     regionSettings,
     localizedPath,
   };
+
+  // Only send UI context. Scenario links can contain personal financial values.
+  const analyticsPage = {
+    page_location: window.location.origin + window.location.pathname,
+    page_referrer: document.referrer.split(/[?#]/)[0],
+  };
+  function trackEvent(name, params = {}) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", name, { ...params, language: currentLang, ...analyticsPage });
+  }
+  window.__trackEvent = trackEvent;
 
   // Global Toast Pill (云脉规范 4.5)
   let toastTimer = null;
@@ -77,6 +87,7 @@
       btn.setAttribute("title", label);
     });
     if (announce) {
+      trackEvent("theme_toggle", { theme });
       showToast(
         theme === "dark"
           ? (isZh ? "已切换为深色毛玻璃主题" : "Dark frosted-glass theme enabled")
@@ -280,7 +291,9 @@
 
     root.querySelectorAll("[data-wb-tab]").forEach((tab) => {
       tab.addEventListener("click", () => {
-        activeMode = tab.getAttribute("data-wb-tab");
+        const nextMode = tab.getAttribute("data-wb-tab");
+        if (nextMode !== activeMode) trackEvent("workbench_tab_switch", { mode: nextMode });
+        activeMode = nextMode;
         root.querySelectorAll("[data-wb-tab]").forEach((t) => t.classList.toggle("is-active", t === tab));
         renderModeFields(activeMode);
         computeWorkbench();
@@ -373,18 +386,20 @@
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
-      window.gtag("config", SITE.googleAnalyticsId);
+      window.gtag("config", SITE.googleAnalyticsId, analyticsPage);
     }
 
     if (isZh && SITE.baiduId) {
       window._hmt = window._hmt || [];
+      window._hmt.push(["_setAutoPageview", false]);
+      window._hmt.push(["_trackPageview", window.location.pathname]);
       const hm = document.createElement("script");
       hm.async = true;
       hm.src = `https://hm.baidu.com/hm.js?${SITE.baiduId}`;
       document.head.appendChild(hm);
     }
 
-    if (SITE.adsenseClient) {
+    if (SITE.adsenseClient && !document.querySelector(".agent-guide")) {
       const adScript = document.createElement("script");
       adScript.async = true;
       adScript.crossOrigin = "anonymous";
@@ -399,6 +414,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme(getActiveTheme(), false);
     document.addEventListener("click", (e) => {
+      const language = e.target.closest(".lang-switch a:not(.is-active)");
+      if (language) trackEvent("language_switch", { target_language: language.hreflang });
       const toggle = e.target.closest("[data-theme-toggle]");
       if (toggle) {
         applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);

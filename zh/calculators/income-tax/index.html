@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>个税计算器（含公式与敏感度对比表）- CalcwiseHub</title>
-    <meta name="description" content="个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
-    <meta name="keywords" content="个税计算器" />
+    <title>个人所得税与税后到手月薪计算器</title>
+    <meta name="description" content="输入税前月薪、个人承担的五险一金与专项附加扣除，按简化累进税率估算个人所得税。对照应纳税所得额、预估税额和预计到手工资，比较调薪前后差异。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/income-tax/" />
@@ -16,20 +15,21 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="个税计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta property="og:description" content="个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta property="og:title" content="个人所得税与税后到手月薪计算器" />
+    <meta property="og:description" content="输入税前月薪、个人承担的五险一金与专项附加扣除，按简化累进税率估算个人所得税。对照应纳税所得额、预估税额和预计到手工资，比较调薪前后差异。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/income-tax/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="个税计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta name="twitter:description" content="个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="twitter:title" content="个人所得税与税后到手月薪计算器" />
+    <meta name="twitter:description" content="输入税前月薪、个人承担的五险一金与专项附加扣除，按简化累进税率估算个人所得税。对照应纳税所得额、预估税额和预计到手工资，比较调薪前后差异。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
     <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcwisehub.com/zh/"},{"@type":"ListItem","position":2,"name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/"},{"@type":"ListItem","position":3,"name":"个税计算器","item":"https://calcwisehub.com/zh/calculators/income-tax/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"个税计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/income-tax/","description":"个税计算器：快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么税后结果只是估算？","acceptedAnswer":{"@type":"Answer","text":"因为各国税务制度、社保缴纳基数、专项扣除和个人情况可能不同。这个结果适合做初步判断，不等于最终薪资单。"}},{"@type":"Question","name":"跨国求职时还能用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。它特别适合用来做相对比较，但正式决定前仍建议核对当地税务和雇主福利规则。"}},{"@type":"Question","name":"毛利率（Margin）和加价率（Markup）有什么区别？","acceptedAnswer":{"@type":"Answer","text":"利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。"}},{"@type":"Question","name":"谈薪或接单报价时为什么要先折算有效税负？","acceptedAnswer":{"@type":"Answer","text":"累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。"}}]}]</script>
-    <script src="/assets/site.js?v=20261223" defer></script>
-    <script src="/assets/calculators.js?v=20261223" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"个人所得税与税后到手月薪计算器","item":"https://calcwisehub.com/zh/calculators/income-tax/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"个人所得税与税后到手月薪计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/income-tax/","description":"输入税前月薪、个人承担的五险一金与专项附加扣除，按简化累进税率估算个人所得税。对照应纳税所得额、预估税额和预计到手工资，比较调薪前后差异。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么税后结果只是估算？","acceptedAnswer":{"@type":"Answer","text":"因为各国税务制度、社保缴纳基数、专项扣除和个人情况可能不同。这个结果适合做初步判断，不等于最终薪资单。"}},{"@type":"Question","name":"跨国求职时还能用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。它特别适合用来做相对比较，但正式决定前仍建议核对当地税务和雇主福利规则。"}},{"@type":"Question","name":"毛利率（Margin）和加价率（Markup）有什么区别？","acceptedAnswer":{"@type":"Answer","text":"利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。"}},{"@type":"Question","name":"谈薪或接单报价时为什么要先折算有效税负？","acceptedAnswer":{"@type":"Answer","text":"累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <script src="/assets/calculators.js?v=20261223.2" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </header>
 
       <main class="page-stack">
-        
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/zh/">首页</a>
         <span>/</span>
@@ -88,7 +88,7 @@
       </nav>
 
       <section class="kpi-strip" data-kpi-strip>
-        
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>税后月收入</span>
@@ -97,34 +97,34 @@
         <div class="kpi-box__value is-accent">¥16,110.00</div>
         <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>预估月税额</span>
-          
+
         </div>
         <div class="kpi-box__value ">¥890.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>综合扣除后应税额</span>
-          
+
         </div>
         <div class="kpi-box__value ">¥11,000.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>税负比例</span>
-          
+
         </div>
         <div class="kpi-box__value ">4.45%</div>
-        
+
       </div>
-    
+
       </section>
 
       <div class="ad-slot" data-ad-slot="income-tax-top"></div>
@@ -137,40 +137,41 @@
                 <span class="badge">税务 / 薪资</span>
                 <span class="badge badge--neutral">默认币种：CNY</span>
               </div>
-              <h1>个税计算器</h1>
+              <h1>固定月薪扣除个税和五险一金后到手多少？</h1>
               <p>快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。</p>
             </div>
+            <aside class="answer-first-box"><p>税前月薪2万元，减去社保¥3,000、基本减除费用5000元和专项附加扣除¥1,000。假设全年收入稳定，按年计算个税再除以12，月均税额¥890.00，月均到手¥16,110.00。</p> <div class="answer-first-meta"><span>最后核验：2026-12-23</span> <a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">国家税务总局</a></div></aside>
             <div class="calc-highlights">
               <span class="highlight-chip">自动按地区匹配税务说明</span><span class="highlight-chip">适合谈薪与预算规划</span><span class="highlight-chip">看清税后收入而不是只看税前</span>
             </div>
 
             <form class="form-panel" data-calculator-form="income-tax" novalidate>
               <div class="form-grid" data-fields>
-                
+
         <div class="field ">
           <label for="monthly-income">税前月收入</label>
           <input id="monthly-income" name="monthly-income" type="number"  value="20000" />
         </div>
-      
+
         <div class="field ">
           <label for="social-insurance">社保/福利扣除</label>
           <input id="social-insurance" name="social-insurance" type="number"  value="3000" />
         </div>
-      
+
         <div class="field field--full">
           <label for="special-deduction">专项附加扣除</label>
           <input id="special-deduction" name="special-deduction" type="number"  value="1000" />
         </div>
-      
+
               </div>
-              
+
                 <div class="preset-bar">
                   <span class="preset-bar__label">快捷情景预设：</span>
                   <div class="pill-row" data-preset-row>
                     <button type="button" class="pill " data-preset-index="0">低水位 (-15%)</button><button type="button" class="pill is-active" data-preset-index="1">标准测算</button><button type="button" class="pill " data-preset-index="2">增长情景 (+20%)</button>
                   </div>
                 </div>
-              
+
               <div class="action-bar">
                 <div class="action-group">
                   <button type="submit" class="glass-btn primary">重新计算</button>
@@ -201,18 +202,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>税前收入</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>税后收入</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="税前与税后收入对比">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,158.5 L50.9,154.6 L101.8,148.6 L152.7,140.6 L203.6,130.7 L254.5,118.9 L305.5,105.4 L356.4,90.1 L407.3,73.1 L458.2,54.4 L509.1,34.0 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,158.5 L50.9,154.6 L101.8,148.6 L152.7,140.6 L203.6,130.7 L254.5,118.9 L305.5,105.4 L356.4,90.1 L407.3,73.1 L458.2,54.4 L509.1,34.0 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,158.8 L50.9,155.7 L101.8,150.8 L152.7,144.4 L203.6,136.4 L254.5,126.9 L305.5,116.0 L356.4,103.7 L407.3,90.0 L458.2,74.9 L509.1,58.5 L560.0,40.8 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,158.8 L50.9,155.7 L101.8,150.8 L152.7,144.4 L203.6,136.4 L254.5,126.9 L305.5,116.0 L356.4,103.7 L407.3,90.0 L458.2,74.9 L509.1,58.5 L560.0,40.8" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>第1年</span>
@@ -220,7 +221,7 @@
             <span>第12年</span>
           </div>
         </article>
-      
+
         <article class="chart-box">
           <div>
             <h3>提薪后的到手增幅</h3>
@@ -228,18 +229,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>税前增长</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>税后增长</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="提薪后的到手增幅">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,157.9 L62.2,152.5 L124.4,144.0 L186.7,132.8 L248.9,118.9 L311.1,102.5 L373.3,83.5 L435.6,62.1 L497.8,38.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,157.9 L62.2,152.5 L124.4,144.0 L186.7,132.8 L248.9,118.9 L311.1,102.5 L373.3,83.5 L435.6,62.1 L497.8,38.2 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,158.4 L62.2,154.3 L124.4,148.0 L186.7,139.6 L248.9,129.1 L311.1,116.8 L373.3,102.5 L435.6,86.4 L497.8,68.4 L560.0,48.7 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,158.4 L62.2,154.3 L124.4,148.0 L186.7,139.6 L248.9,129.1 L311.1,116.8 L373.3,102.5 L435.6,86.4 L497.8,68.4 L560.0,48.7" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>第1年</span>
@@ -272,7 +273,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -292,7 +293,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -322,29 +323,29 @@
             <h2>计算原理与实操判断要点</h2>
           </div>
         </div>
-        <div class="formula-callout"><strong class="mono">核心公式：</strong><span>应纳税所得额 = max(税前收入 − 社保福利扣除 − 免征额及专项附加扣除, 0)，套用超额累进税率表计算预估税额与税后实发工资。</span></div>
+        <div class="formula-callout"><strong class="mono">核心公式：</strong><span>年应纳税所得额 A = 12 × max(月薪 − 社保等扣款 − 专项附加扣除 − 5000, 0)。月均税额 = max(A × 对应税率 − 速算扣除数, 0) ÷ 12。按全年收入稳定估算，实际各月预扣金额可能不同。</span></div>
         <div class="insight-grid">
           <div class="insight-box"><strong>核心结论速读</strong><p>按中国大陆综合所得月度免征额（5,000 元）与累进税率表估算。</p></div><div class="insight-box"><strong>适合哪些场景</strong><p>谈 offer、做年预算、比较不同城市薪资时都很有用。</p></div><div class="insight-box"><strong>最容易忽略的点</strong><p>很多人只看税前涨薪，却没有意识到税后实际提升可能比想象中小。</p></div>
         </div>
         <div class="article-stack">
-          
+
             <article class="article-subcard">
               <h3>为什么税后收入比税前数字更重要</h3>
               <p>真正决定生活质量和储蓄能力的，不是合同上的税前数字，而是每个月实际到账的金额。个税计算器最大的价值，是把“看起来很高”的收入，拆成真实可以支配的现金流。</p><p>考虑到 中国 的税务环境与福利扣除习惯会不同，页面默认使用更贴近该地区的说明与币种。</p>
-              
+
             </article>
-          
+
             <article class="article-subcard">
               <h3>如何把结果用在现实决策里</h3>
-              
+
               <ul><li>比较两个 offer 时，优先看税后差额。</li><li>做月预算时，用税后收入减去固定支出。</li><li>如果跨地区工作，注意币种、社保和扣除口径差异。</li></ul>
             </article>
-          
+
         </div>
       </section>
     </div>
 
-          
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -353,32 +354,32 @@
           </div>
         </div>
         <div class="faq-list">
-          
+
             <details class="faq-item" open>
               <summary>为什么税后结果只是估算？</summary>
               <p>因为各国税务制度、社保缴纳基数、专项扣除和个人情况可能不同。这个结果适合做初步判断，不等于最终薪资单。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>跨国求职时还能用吗？</summary>
               <p>可以。它特别适合用来做相对比较，但正式决定前仍建议核对当地税务和雇主福利规则。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>毛利率（Margin）和加价率（Markup）有什么区别？</summary>
               <p>利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>谈薪或接单报价时为什么要先折算有效税负？</summary>
               <p>累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。</p>
             </details>
-          
+
         </div>
       </section>
-    
 
-          
+
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -387,13 +388,13 @@
           </div>
         </div>
         <div class="calc-grid">
-          
+
               <a class="calc-card" href="/zh/calculators/paycheck/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">税务</span>
                   </div>
-                  <h3>工资到手计算器</h3>
+                  <h3>时薪与排班月到手工资计算器</h3>
                   <p>根据时薪、每周工时和扣税比例快速估算工资到手金额。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -401,52 +402,52 @@
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/zh/calculators/profit-margin/">
+
+              <a class="calc-card" href="/zh/calculators/monthly-budget/">
                 <div>
                   <div class="calc-card__top">
-                    <span class="badge">经营 / 成本</span>
+                    <span class="badge">储蓄 / 现金流</span>
                   </div>
-                  <h3>利润率计算器</h3>
-                  <p>快速计算收入、成本、利润和利润率，适合报价和经营分析。</p>
+                  <h3>月度收支预算与储蓄率计算器</h3>
+                  <p>把收入和主要支出分类放进同一页，快速看清剩余结余和储蓄空间。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/zh/calculators/gross-margin/">
+
+              <a class="calc-card" href="/zh/calculators/401k/">
                 <div>
                   <div class="calc-card__top">
-                    <span class="badge">经营 / 成本</span>
+                    <span class="badge">投资理财</span>
                   </div>
-                  <h3>毛利率计算器</h3>
-                  <p>计算售价、进货成本、毛利润和毛利率，适合电商、零售和服务定价。</p>
+                  <h3>401(k)退休账户与雇主匹配复利计算器</h3>
+                  <p>估算 401(k) 供款、雇主匹配和长期复利增长，适合美国职场退休规划。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/zh/calculators/sales-tax/">
+
+              <a class="calc-card" href="/zh/calculators/retirement/">
                 <div>
                   <div class="calc-card__top">
-                    <span class="badge">税务</span>
+                    <span class="badge">养老规划</span>
                   </div>
-                  <h3>销售税计算器</h3>
-                  <p>输入税前金额和税率，快速算出销售税和税后总价。</p>
+                  <h3>退休养老金目标与储蓄缺口计算器</h3>
+                  <p>把退休这件大事拆成目标资金、现有资产、月度投入和未来缺口四个维度。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
         </div>
       </section>
-    
+
         </div>
 
         <aside class="calc-side-col">
@@ -456,22 +457,27 @@
               <span class="status-pill"><span class="dot pulse"></span>实时</span>
             </h2>
             <div class="side-kpi-list" data-side-kpis>
-              
+
       <div class="side-kpi-item">
         <small>税后月收入</small>
         <strong>¥16,110.00</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>预估月税额</small>
         <strong>¥890.00</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>综合扣除后应税额</small>
         <strong>¥11,000.00</strong>
       </div>
-    
+
+      <div class="side-kpi-item">
+        <small>税负比例</small>
+        <strong>4.45%</strong>
+      </div>
+
             </div>
             <p class="side-note" data-side-note>按中国大陆综合所得月度免征额（5,000 元）与累进税率表估算。</p>
             <div class="disclaimer-box">
@@ -481,7 +487,7 @@
           </div>
         </aside>
       </div>
-    
+
       </main>
 
       <footer class="site-footer">
@@ -503,11 +509,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款与房贷摊销计算器</a>
-                <a href="/zh/calculators/prepayment/">提前还款划算度对比</a>
-                <a href="/zh/calculators/sip-compound/">定投复利增长模型</a>
-                <a href="/zh/calculators/401k/">401(k) 与退休金匹配</a>
-                <a href="/zh/calculators/profit-margin/">商业利润率与加价率</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与滚动计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
               </div>
             </div>
 
@@ -515,6 +517,7 @@
               <h3>方法论与站点合规</h3>
               <div class="site-footer__links">
                 <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/for-agents/">AI 与智能体指南</a>
                 <a href="/zh/about/">关于 CalcwiseHub</a>
                 <a href="/zh/privacy/">隐私与 Cookie 政策</a>
                 <a href="/zh/terms/">服务使用条款</a>

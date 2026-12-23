@@ -1,3 +1,107 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /404.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /404.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /404.html
+
+User-agent: Yeti
+Allow: /
+Disallow: /404.html
+
+User-agent: Yandex
+Allow: /
+Disallow: /404.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /404.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /404.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /404.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /404.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /404.html
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /404.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /404.html
+
+User-agent: DeepSeekBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /404.html
+
+User-agent: Bytespider
+Allow: /
+Disallow: /404.html
+
+User-agent: TencentBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /404.html
+
+User-agent: Sogou inst spider
+Allow: /
+Disallow: /404.html
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /404.html
+
+User-agent: 360Spider
+Allow: /
+Disallow: /404.html
+
+User-agent: HaoSouSpider
+Allow: /
+Disallow: /404.html
+
+User-agent: Sosospider
+Allow: /
+Disallow: /404.html
+
 User-agent: *
 Allow: /
 Disallow: /404.html

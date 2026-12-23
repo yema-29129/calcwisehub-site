@@ -123,8 +123,8 @@
   }
 
   function solveXirr(cashflows, dates) {
-    const base = new Date(`${dates[0]}T00:00:00`).getTime();
-    const dayDiffs = dates.map((d) => (new Date(`${d}T00:00:00`).getTime() - base) / 86400000);
+    const base = new Date(`${dates[0]}T00:00:00Z`).getTime();
+    const dayDiffs = dates.map((d) => (new Date(`${d}T00:00:00Z`).getTime() - base) / 86400000);
     let rate = 0.12;
     for (let i = 0; i < 60; i += 1) {
       let npv = 0;
@@ -230,7 +230,7 @@
   }
 
   function todayIso() {
-    return isoDate(new Date("2026-07-01T00:00:00Z"));
+    return "2026-07-01";
   }
 
   function addDays(dateString, days) {
@@ -260,7 +260,7 @@
     }
     return {
       standardDeduction: 1250,
-      note: tPair("按美式月度标准抵扣额与联邦渐进税档做税后实发参考。", "Modeled around standard US monthly deduction ($15,000/yr equivalent) and progressive federal tax bands.")
+      note: tPair("按美式月度标准抵扣额与联邦渐进税档做税后实发参考。", "Illustrative US scenario with a $1,250 monthly deduction and simplified rates. Check current IRS guidance before filing.")
     };
   }
 
@@ -336,20 +336,20 @@
     "zh": "等额本息月供公式：M = P × [r(1 + r)^n] / [(1 + r)^n − 1]，其中 P 为贷款本金，r 为月利率（年利率 ÷ 12），n 为总还款期数（年数 × 12）。"
   },
   "prepayment": {
-    "en": "Interest Saved = Remaining Scheduled Interest − Revised Amortization Interest after applying lump-sum principal reduction ΔP.",
-    "zh": "节省总利息 = 原剩余期数应还总利息 − 扣除提前偿还本金 ΔP 后重算的剩余期数总利息。"
+    "en": "After a lump sum, balance B = max(remaining principal − extra payment, 0). Recast payment = PMT(B, i, n). Interest saved on recast = (old payment − recast payment) × n − principal prepaid. Keeping payment M gives ceil(log(M / (M − B × i)) / log(1 + i)) months, or ceil(B / M) at zero interest.",
+    "zh": "一次性提前还款后的本金 B = max(剩余本金 − 提前还款额, 0)。原期限 n 不变时，新月供 = PMT(B, 月利率 i, n)，省息 = (原月供 − 新月供) × n − 实际提前归还本金。保持月供 M 时，剩余期数 = 向上取整[log(M / (M − B × i)) / log(1 + i)]，零利率时对 B / M 向上取整。"
   },
   "mortgage-affordability": {
     "en": "Max Housing Payment = (Gross Monthly Income × Target DTI%) − Existing Monthly Debt; Max Loan = PMT × [(1 + r)^n − 1] / [r(1 + r)^n].",
     "zh": "最高可承受月供 = 月税前收入 × 目标 DTI 上限 − 现有月债务支出；再按房贷利率与年限反推最大贷款本金及加上首付后的总房价。"
   },
   "rent-vs-buy": {
-    "en": "Net Buying Cost = Down Payment + Cumulative Mortgage Outflow − Projected Home Equity; compared against Cumulative Rent over the holding horizon.",
-    "zh": "买房净持有成本 = 首付与累计月供支出 − 期末房产预估净值；与同期累计租房支出对比得出盈亏平衡点。"
+    "en": "Cash outflow = down payment + fixed monthly payment × min(months, 360). Equity = projected home value − remaining loan balance. Break-even monthly rent = (cash outflow − equity) ÷ months. Excludes taxes, transaction costs, maintenance and investment returns.",
+    "zh": "买房总支出 = 首付 + 固定月供 × min(持有月数, 360)。期末房屋净值 = 预计房价 − 剩余本金。持有期平衡月租 = (买房总支出 − 期末房屋净值) ÷ 持有月数。未计税费、交易成本、维护费及资金机会成本。"
   },
   "down-payment": {
-    "en": "Down Payment = Home Price × Down Payment %; Financed Principal = Home Price − Down Payment.",
-    "zh": "首付金额 = 房屋总价 × 首付比例；贷款本金 = 房屋总价 − 首付金额，并按标准摊销公式推算月供。"
+    "en": "Down payment = price × down payment rate. Principal = price − down payment. Loan-to-value (LTV) = principal ÷ price. Payment uses the fixed-rate amortization formula.",
+    "zh": "首付金额 = 房屋总价 × 首付比例。贷款本金 = 房屋总价 − 首付金额。贷款成数（LTV）= 贷款本金 ÷ 房屋总价。月供按等额本息公式计算。"
   },
   "mortgage-amortized": {
     "en": "Fixed Monthly Payment M = P × [r(1 + r)^n] / [(1 + r)^n − 1]; early payments carry a higher interest share while principal repayment accelerates later.",
@@ -416,16 +416,16 @@
     "zh": "未来同购买力所需金额 = 当前金额 × (1 + 通胀率)^n；当前金额在 n 年后的实际购买力折现 = 当前金额 ÷ (1 + 通胀率)^n。"
   },
   "credit-card-minimum": {
-    "en": "Each month: Interest_t = Balance_{t-1} × (APR ÷ 12); Payment_t = max(Balance_{t-1} × MinRate%, Floor); Balance_t = Balance_{t-1} + Interest_t − Payment_t.",
-    "zh": "逐月滚动迭代：当月利息 = 上期余额 × (年化利率 ÷ 12)，最低还款额 = max(余额 × 最低比例, 最低门槛)，直算至余额清零所需总月数与累计利息。"
+    "en": "For opening balance B, interest I = B × APR ÷ 12 and payment = min(B + I, max(B × minimum rate, 10)). Repeat B ← B + I − payment until paid. A payment no larger than interest cannot clear the balance. Projections stop at 1,200 months.",
+    "zh": "期初余额 B，当月利息 I = B × 年利率 ÷ 12，还款额 = min(B + I, max(B × 最低还款比例, 10 元))。逐月以 B + I − 还款额更新余额，直至还清。还款不超过利息时无法还清，模拟上限为 1200 个月。"
   },
   "credit-card-interest": {
-    "en": "Compounded Balance = B_0 × (1 + APR / 12)^m; Total Revolving Interest = Compounded Balance − B_0.",
-    "zh": "滚动欠款本息和 = 初始欠款 × (1 + 年利率 / 12)^滚动月数；累计利息成本 = 期末欠款 − 初始欠款。"
+    "en": "Monthly periodic rate = APR ÷ 12. First-month interest = Balance × APR ÷ 12. Daily periodic rate = APR ÷ 365. For a constant balance without daily compounding, 30-day interest = Balance × (APR ÷ 365) × 30 days. With no payments or purchases, monthly compounding gives B₀ × [(1 + APR ÷ 12)^m − 1] in total interest.",
+    "zh": "月利率 = 年利率 ÷ 12，首月利息 = 欠款 × 年利率 ÷ 12。日利率 = 年利率 ÷ 365，余额不变且不按日复利时，30 天利息 = 欠款 × (年利率 ÷ 365) × 30。无还款、无新增消费时，按月复利累计利息 = 初始欠款 × [(1 + 年利率 ÷ 12)^月数 − 1]。"
   },
   "credit-card-installment": {
-    "en": "Monthly Payment = (Principal ÷ n) + (Principal × Monthly Fee%); Flat fees cost roughly ~1.8×–1.9× their nominal rate in true APR terms because principal declines monthly.",
-    "zh": "每月应还 = (分期本金 ÷ 期数) + (分期本金 × 月手续费率)；注意每期按全额本金计费时，真实有效年化（APR）约为名义年费率的 1.8～1.9 倍。"
+    "en": "Monthly payment = principal ÷ months + principal × monthly fee rate. Total fees = principal × monthly fee rate × months + upfront fee. Cost ratio = total fees ÷ principal, without annualizing.",
+    "zh": "每期应还 = 分期本金 ÷ 期数 + 分期本金 × 月手续费率。总手续费 = 分期本金 × 月手续费率 × 期数 + 一次性费用。成本占比 = 总手续费 ÷ 本金，未做年化折算。"
   },
   "debt-ratio": {
     "en": "DTI (%) = (Total Monthly Debt Obligations ÷ Gross Monthly Income) × 100. Most mortgage lenders prefer DTI ≤ 36%–43%.",
@@ -444,16 +444,16 @@
     "zh": "个人净资产 = 总资产（现金 + 投资组合 + 房产市值 + 其他资产）− 总负债；资产负债率 = 总负债 ÷ 总资产 × 100%。"
   },
   "savings-goal": {
-    "en": "Required Monthly Deposit solves FV_target = S_0(1 + r/12)^n + PMT × [((1 + r/12)^n − 1) / (r/12)].",
-    "zh": "在扣除现有储蓄复利增值后，按目标年限与年化利率反推每月需固定存入的金额 PMT。"
+    "en": "Let i = annual rate ÷ 12 and n = months. Gap = max(target − current savings × (1 + i)^n, 0). Monthly deposit at the start of each month = gap × i ÷ [((1 + i)^n − 1) × (1 + i)], or gap ÷ n at zero interest.",
+    "zh": "设月利率 i = 年利率 ÷ 12，期数为 n 个月。缺口 = max(目标金额 − 现有储蓄 × (1 + i)^n, 0)。月初存款额 = 缺口 × i ÷ [((1 + i)^n − 1) × (1 + i)]，零利率时为缺口 ÷ n。"
   },
   "paycheck": {
     "en": "Monthly Gross = Hourly Rate × Hours/Week × Weeks/Month; Net Pay = Monthly Gross × (1 − Effective Tax & Withholding %).",
     "zh": "月税前工资 = 时薪 × 每周工时 × 每月折算周数（4.33 周）；预估月到手 = 月税前工资 × (1 − 综合预扣税费率)。"
   },
   "income-tax": {
-    "en": "Taxable Income = max(Gross Pay − Pre-Tax Benefits − Standard & Extra Deductions, 0); Net Pay = Gross Pay − Benefits − Progressive Bracket Tax.",
-    "zh": "应纳税所得额 = max(税前收入 − 社保福利扣除 − 免征额及专项附加扣除, 0)，套用超额累进税率表计算预估税额与税后实发工资。"
+    "en": "Annual taxable pay A = 12 × max(monthly pay − pre-tax deductions − 1,250, 0). Monthly tax = max(A × illustrative rate − offset, 0) ÷ 12. The example bands are for comparisons only and do not reproduce IRS withholding tables.",
+    "zh": "年应纳税所得额 A = 12 × max(月薪 − 社保等扣款 − 专项附加扣除 − 5000, 0)。月均税额 = max(A × 对应税率 − 速算扣除数, 0) ÷ 12。按全年收入稳定估算，实际各月预扣金额可能不同。"
   },
   "profit-margin": {
     "en": "Net Profit = Revenue − Total Cost; Profit Margin (%) = (Profit ÷ Revenue) × 100; Markup (%) = (Profit ÷ Total Cost) × 100.",
@@ -609,11 +609,12 @@
     const termBase = original - newBalance * r;
     const months = newBalance <= 0 ? 0 : r === 0 ? Math.ceil(newBalance / original) : termBase <= 0 ? 0 : Math.ceil(Math.log(original / termBase) / Math.log(1 + r));
     const savedPerMonth = original - reduced;
+    const interestSaved = savedPerMonth * values["remaining-years"] * 12 - (values["remaining-balance"] - newBalance);
     return {
-      kpis: [[tPair("原月供", "Original Payment"), money(original)], [tPair("减少月供后", "New Lower Payment"), money(reduced)], [tPair("保持月供剩余期数", "Months if Payment Unchanged"), `${months}${tPair("月", " months")}`], [tPair("每月减少支出", "Monthly Relief"), money(savedPerMonth)]],
+      kpis: [[tPair("原月供", "Original Payment"), money(original)], [tPair("减少月供后", "New Lower Payment"), money(reduced)], [tPair("保持月供剩余期数", "Months if Payment Unchanged"), `${months}${tPair("月", " months")}`], [tPair("每月减少支出", "Monthly Relief"), money(savedPerMonth)], [tPair("减少月供方案省息", "Interest Saved on Recast"), money(interestSaved)]],
       note: tPair("提前还款不是只看能不能省钱，还要看你更需要现金流弹性还是更快无债一身轻。", "Prepayment is not just about saving money. It is also about whether you value lower monthly pressure or faster debt freedom."),
       charts: [
-        { title: tPair("两种策略对比", "Two prepayment strategies"), desc: tPair("一张图看清减少月供与缩短期限的差异。", "A single chart makes the two strategies easy to compare."), legends: [tPair("降低月供", "Lower payment"), tPair("缩短期限", "Shorter term")], series: [createSeries(reduced * values["remaining-years"] * 12, values["remaining-years"]), createSeries(original * (months / 12 || 1), values["remaining-years"])] },
+        { title: tPair("两种策略对比", "Two prepayment strategies"), desc: tPair("一张图看清减少月供与缩短期限的差异。", "A single chart makes the two strategies easy to compare."), legends: [tPair("降低月供", "Lower payment"), tPair("缩短期限", "Shorter term")], series: [createSeries(reduced * values["remaining-years"] * 12, values["remaining-years"]), createSeries(original * months, values["remaining-years"])] },
       ],
       insights: [[tPair("Feature", "Feature"), tPair("同时输出降低月供方案和缩短期限方案，让用户不需要自己换算。", "Outputs both a lower-payment option and a shorter-term option so the user does not have to do manual comparison.")], [tPair("Benefit", "Benefit"), tPair("用户更容易结合家庭支出和未来计划，选择更适合自己的提前还款策略。", "Users can choose a strategy that fits household cash flow and future plans much more easily.")]],
       table: { title: tPair("提前还款结果速览", "Prepayment overview"), desc: tPair("先看最核心的决策信息。", "Start with the information that matters most."), headers: [tPair("方案", "Option"), tPair("结果", "Outcome"), tPair("更适合谁", "Best for")], rows: [[tPair("降低月供", "Lower payment"), money(reduced), tPair("更看重每月现金流的人", "People who value monthly cash flexibility")], [tPair("缩短期限", "Shorter term"), `${months}${tPair("月", " months")}`, tPair("更想尽快还清的人", "People who want faster debt payoff")]] },
@@ -685,19 +686,24 @@
     const loanAmount = values["home-price"] - downPayment;
     const mortgagePayment = monthlyPayment(loanAmount, values["mortgage-rate"], 30);
     const totalRent = values["monthly-rent"] * values.years * 12;
-    const totalMortgagePaid = mortgagePayment * values.years * 12;
+    const paidMonths = Math.min(values.years * 12, 360);
+    const totalMortgagePaid = mortgagePayment * paidMonths;
     const totalBuyCashOutflow = totalMortgagePaid + downPayment;
     const homeValue = values["home-price"] * (1 + values["home-growth"] / 100) ** values.years;
-    const buyNetPosition = homeValue - loanAmount + (downPayment - totalMortgagePaid * 0.2);
+    const rate = values["mortgage-rate"] / 1200;
+    const remaining = rate === 0 ? loanAmount * (360 - paidMonths) / 360
+      : mortgagePayment * (1 - (1 + rate) ** (paidMonths - 360)) / rate;
+    const buyNetPosition = homeValue - remaining;
+    const breakEvenRent = (totalBuyCashOutflow - buyNetPosition) / (values.years * 12);
     return {
-      kpis: [[tPair("累计租房支出", "Total Rent Paid"), money(totalRent)], [tPair("买房总现金流（含首付）", "Total Buying Cash Outflow (Including Down Payment)"), money(totalBuyCashOutflow)], [tPair("累计月供支出（不含首付）", "Total Mortgage Payments (Excluding Down Payment)"), money(totalMortgagePaid)], [tPair("预计房屋价值", "Estimated Home Value"), money(homeValue)]],
+      kpis: [[tPair("累计租房支出", "Total Rent Paid"), money(totalRent)], [tPair("买房总现金流（含首付）", "Total Buying Cash Outflow (Including Down Payment)"), money(totalBuyCashOutflow)], [tPair("累计月供支出（不含首付）", "Total Mortgage Payments (Excluding Down Payment)"), money(totalMortgagePaid)], [tPair("预计房屋价值", "Estimated Home Value"), money(homeValue)], [tPair("持有期平衡月租", "Break-Even Monthly Rent"), values.years > 0 ? money(breakEvenRent) : "—"]],
       note: tPair("页面现在同时给你两种买房口径：一是“累计月供支出（不含首付）”，二是“买房总现金流（含首付）”。这样你不用自己再把首付加回去。", "This page now shows both buying views: financed mortgage payments only, and total buying cash outflow including the down payment, so you do not have to add the down payment back manually."),
       charts: [
         { title: tPair("租房支出 vs 买房支出", "Rent spend vs. buying spend"), desc: tPair("比较同一段时间内两种路径的现金流占用。", "Compare the cash outflow of both choices over the same period."), legends: [tPair("租房", "Renting"), tPair("买房（含首付）", "Buying (including down payment)")], series: [createSeries(totalRent, values.years), createSeries(totalBuyCashOutflow, values.years)] },
-        { title: tPair("资产沉淀变化", "Asset position path"), desc: tPair("看买房后可能形成的资产积累。", "See the potential asset accumulation created by home ownership."), legends: [tPair("房屋价值", "Home value"), tPair("净沉淀估算", "Estimated net position")], series: [createSeries(homeValue, values.years), createSeries(Math.max(buyNetPosition, 0), values.years)] },
+        { title: tPair("资产沉淀变化", "Asset position path"), desc: tPair("看买房后可能形成的资产积累。", "See the potential asset accumulation created by home ownership."), legends: [tPair("房屋价值", "Home value"), tPair("净沉淀估算", "Estimated net position")], series: [createSeries(homeValue, values.years), createSeries(buyNetPosition, values.years)] },
       ],
       insights: createSimpleInsights("它能把“租更轻松”与“买更像长期资产”同时量化出来。", "It quantifies both the flexibility of renting and the asset-building angle of buying.", "买房前用户往往会反复改租金、首付和房价涨幅，是很典型的高留存工具。", "Before buying, users repeatedly change rent, down payment, and appreciation assumptions, which makes this a naturally sticky tool."),
-      table: { title: tPair("两种路径速览", "Quick path comparison"), desc: tPair("把讨论里最常出现的关键数字直接列出来。", "Put the most discussed decision numbers into one table."), headers: [tPair("项目", "Item"), tPair("租房路径", "Renting"), tPair("买房路径", "Buying")], rows: [[tPair("月度压力", "Monthly pressure"), money(values["monthly-rent"]), money(mortgagePayment)], [tPair("前期现金支出", "Upfront cash"), money(0), money(downPayment)], [tPair("累计月供支出（不含首付）", "Mortgage Payments (Excluding Down Payment)"), money(totalRent), money(totalMortgagePaid)], [tPair("比较期总现金流（含首付）", "Cash Outflow in Period (Including Down Payment)"), money(totalRent), money(totalBuyCashOutflow)], [tPair("期末资产位置", "End-of-period asset position"), tPair("无房产沉淀", "No housing asset"), money(Math.max(buyNetPosition, 0))]] },
+      table: { title: tPair("两种路径速览", "Quick path comparison"), desc: tPair("把讨论里最常出现的关键数字直接列出来。", "Put the most discussed decision numbers into one table."), headers: [tPair("项目", "Item"), tPair("租房路径", "Renting"), tPair("买房路径", "Buying")], rows: [[tPair("月度压力", "Monthly pressure"), money(values["monthly-rent"]), money(mortgagePayment)], [tPair("前期现金支出", "Upfront cash"), money(0), money(downPayment)], [tPair("累计月供支出（不含首付）", "Mortgage Payments (Excluding Down Payment)"), money(totalRent), money(totalMortgagePaid)], [tPair("比较期总现金流（含首付）", "Cash Outflow in Period (Including Down Payment)"), money(totalRent), money(totalBuyCashOutflow)], [tPair("期末资产位置", "End-of-period asset position"), tPair("无房产沉淀", "No housing asset"), money(buyNetPosition)]] },
       article: createSimpleArticle("为什么租房和买房要一起算", "Why renting and buying should be compared side by side", "很多人单看月供会觉得买得起，单看租金会觉得租更省，但真正的判断需要把首付、资产沉淀和灵活性一起放进同一个模型。", "Looking only at the mortgage can make buying seem easy, and looking only at rent can make renting feel cheaper. The better decision comes from comparing down payment, asset buildup, and flexibility in one model.", ["先看前期现金支出自己能否承受。", "再看未来几年是否需要更高灵活性。", "最后比较资产沉淀是否符合你的长期计划。"], ["Check whether the upfront cash requirement is realistic.", "Then ask how much flexibility you may need over the next few years.", "Finally compare whether the asset build-up fits your longer-term plan."], "买房一定比租房划算吗？", "Is buying always better than renting?", "不一定。短期流动性和生活变动较大的阶段，租房往往更灵活。", "No. In periods with high uncertainty or expected life changes, renting can be the more flexible choice."),
     };
   },
@@ -718,7 +724,7 @@
     const loanAmount = values["home-price"] - downPayment;
     const payment = monthlyPayment(loanAmount, values["annual-rate"], values.years);
     return {
-      kpis: [[tPair("首付款", "Down Payment"), money(downPayment)], [tPair("贷款本金", "Mortgage Principal"), money(loanAmount)], [tPair("预计月供", "Estimated Payment"), money(payment)], [tPair("首付占比", "Down Ratio"), pct(values["down-ratio"])]],
+      kpis: [[tPair("首付款", "Down Payment"), money(downPayment)], [tPair("贷款本金", "Mortgage Principal"), money(loanAmount)], [tPair("预计月供", "Estimated Payment"), money(payment)], [tPair("首付占比", "Down Ratio"), pct(values["down-ratio"])], [tPair("贷款成数", "Loan-to-Value (LTV)"), values["home-price"] > 0 ? pct(loanAmount / values["home-price"] * 100) : "—"]],
       note: tPair("首付不是单独一个数字，它会同时影响贷款规模、月供压力和买房后的现金缓冲。", "The down payment is not just one number. It shapes the mortgage size, monthly pressure, and the cash buffer you keep after buying."),
       charts: [
         { title: tPair("首付与贷款金额结构", "Down payment versus mortgage amount"), desc: tPair("一眼看清总房价里有多少来自首付、有多少来自贷款。", "See how the home price splits between your cash down payment and the financed amount."), legends: [tPair("首付", "Down payment"), tPair("贷款", "Mortgage")], series: [[downPayment, downPayment, downPayment, downPayment], [loanAmount, loanAmount, loanAmount, loanAmount]], labels: createQuarterLabels(4) },
@@ -1356,7 +1362,7 @@
     const future = values.amount * (1 + values["inflation-rate"] / 100) ** values.years;
     const present = values.amount / (1 + values["inflation-rate"] / 100) ** values.years;
     return {
-      kpis: [[tPair("未来等值金额", "Future Equivalent Amount"), money(future)], [tPair("折算当前价值", "Present Value Equivalent"), money(present)], [tPair("购买力损耗", "Purchasing Power Loss"), money(future - values.amount)], [tPair("通胀率", "Inflation Rate"), pct(values["inflation-rate"])]],
+      kpis: [[tPair("未来等值金额", "Future Equivalent Amount"), money(future)], [tPair("折算当前价值", "Present Value Equivalent"), money(present)], [tPair("未来需补足金额", "Extra Amount Needed"), money(future - values.amount)], [tPair("通胀率", "Inflation Rate"), pct(values["inflation-rate"])]],
       note: tPair("很多财务目标失败，不是因为没存钱，而是因为低估了时间和通胀。", "Many plans fail not because people save nothing, but because they underestimate time and inflation."),
       charts: [{ title: tPair("金额与购买力变化", "Nominal amount vs. purchasing power"), desc: tPair("帮助用户理解为什么同样的钱会越来越不经花。", "Explains why the same amount feels smaller over time."), legends: [tPair("未来金额需求", "Future required amount"), tPair("当前购买力", "Current purchasing power")], series: [createSeries(future, values.years), createSeries(values.amount, values.years)] }],
       insights: [[tPair("最适合哪类用户", "Best for"), tPair("适合做教育金、养老、家庭预算和长期目标规划。", "Useful for education funds, retirement, household budgeting, and long-term planning.")], [tPair("它为什么容易转化", "Why it converts well"), tPair("因为它能把一个抽象经济概念，直接翻译成用户每天都能理解的生活成本变化。", "It converts well because it turns an abstract economic concept into a concrete everyday cost story.")]],
@@ -1380,19 +1386,27 @@
     let balance = values.balance;
     let months = 0;
     let totalInterest = 0;
-    while (balance > 1 && months < 240) {
-      const payment = Math.max(balance * values["minimum-rate"] / 100, 10);
+    const minimum = (b) => Math.min(b * (1 + monthlyRate), Math.max(b * values["minimum-rate"] / 100, 10));
+    const cannotPayOff = balance > 0 && minimum(balance) <= balance * monthlyRate;
+    const remainingSeries = [balance];
+    const interestSeries = [0];
+    while (!cannotPayOff && balance > 0 && months < 1200) {
       const interest = balance * monthlyRate;
       totalInterest += interest;
-      balance = Math.max(balance + interest - payment, 0);
+      balance = Math.max(balance * (1 + monthlyRate) - minimum(balance), 0);
+      remainingSeries.push(balance);
+      interestSeries.push(totalInterest);
       months += 1;
     }
+    const payoff = cannotPayOff ? tPair("无法还清", "No payoff") : balance > 0 ? ">1200" : String(months);
+    const cost = balance > 0 ? "—" : money(totalInterest);
     return {
-      kpis: [[tPair("预计还清月数", "Months to Pay Off"), `${months}`], [tPair("累计利息", "Total Interest"), money(totalInterest)], [tPair("首月最低还款额", "Minimum Payment in Month 1"), money(Math.max(values.balance * values["minimum-rate"] / 100, 10))], [tPair("起始欠款", "Starting Balance"), money(values.balance)]],
-      note: tPair("最低还款能缓一口气，但也往往意味着更长时间被高利率绑定。", "Minimum payments can buy short-term breathing room, but they often mean being tied to high-interest debt for much longer."),
-      charts: [{ title: tPair("最低还款的拖延成本", "The delay cost of minimum payments"), desc: tPair("时间拉长后，利息会逐渐吃掉原本可用的结余。", "As time extends, interest gradually consumes what could have been free cash flow."), legends: [tPair("还款月数", "Months to payoff"), tPair("累计利息", "Total interest")], valueType: "number", series: [[months, months, months, months], [totalInterest / Math.max(values.balance, 1), totalInterest / Math.max(values.balance, 1), totalInterest / Math.max(values.balance, 1), totalInterest / Math.max(values.balance, 1)]], labels: createQuarterLabels(4) }],
+      kpis: [[tPair("预计还清月数", "Months to Pay Off"), payoff], [tPair("累计利息", "Total Interest"), cost], [tPair("首月最低还款额", "Minimum Payment in Month 1"), money(minimum(values.balance))], [tPair("起始欠款", "Starting Balance"), money(values.balance)]],
+      note: cannotPayOff ? tPair("当期还款额不足以减少本金。", "The payment cannot reduce principal at this rate.")
+        : tPair("假定不再消费，每月最低还款门槛为 10 元，末期最多还清欠款本息。", "Assumes no further spending and a $10 minimum floor, capped at the amount due."),
+      charts: [{ title: tPair("余额与累计利息", "Balance and cumulative interest"), desc: tPair("逐月比较剩余本金和已计利息。", "Compare the outstanding balance and accrued interest each month."), legends: [tPair("余额", "Balance"), tPair("累计利息", "Total interest")], series: [remainingSeries, interestSeries], labels: remainingSeries.map((_, i) => String(i)) }],
       insights: createSimpleInsights("最适合让用户直观看到“先缓一缓”到底会贵多少。", "Best used to show how expensive “I will just pay the minimum for now” can become.", "用户会不断调整最低还款比例和余额，去比较哪种处理方式更能减压。", "Users often change the balance and minimum rate to compare which repayment approach relieves pressure better."),
-      table: { title: tPair("关键结果表", "Key results"), desc: tPair("把时间和利息两个核心成本直接列出来。", "Puts the time cost and interest cost into one clear view."), headers: [tPair("指标", "Metric"), tPair("结果", "Result"), tPair("说明", "Meaning")], rows: [[tPair("预计月数", "Estimated months"), `${months}`, tPair("代表会被高利率拖多久", "How long the debt may keep dragging on")], [tPair("累计利息", "Total interest"), money(totalInterest), tPair("最低还款的真正代价", "The real cost of minimum payments")], [tPair("起始最低还款", "Initial minimum"), money(Math.max(values.balance * values["minimum-rate"] / 100, 10)), tPair("第一个月最少要还多少", "The lowest payment due in month one")]] },
+      table: { title: tPair("关键结果表", "Key results"), desc: tPair("把时间和利息两个核心成本直接列出来。", "Puts the time cost and interest cost into one clear view."), headers: [tPair("指标", "Metric"), tPair("结果", "Result"), tPair("说明", "Meaning")], rows: [[tPair("预计月数", "Estimated months"), payoff, tPair("代表会被高利率拖多久", "How long the debt may keep dragging on")], [tPair("累计利息", "Total interest"), cost, tPair("最低还款的真正代价", "The real cost of minimum payments")], [tPair("起始最低还款", "Initial minimum"), money(minimum(values.balance)), tPair("第一个月最少要还多少", "The lowest payment due in month one")]] },
       article: createSimpleArticle("为什么最低还款更适合当应急方案", "Why minimum payments are better treated as an emergency option", "最低还款的价值在于帮你短期腾出现金流，不在于它是划算的长期策略。", "The value of minimum payments is short-term cash-flow relief, not long-term efficiency.", ["如果只是短期压力，可以用来缓冲。", "一旦压力过去，应尽快提高还款额。", "优先避免长期滚动。"], ["If the pressure is temporary, minimum payments can act as a short buffer.", "Once the pressure passes, raise the payment as soon as possible.", "Prioritize avoiding long-term revolving debt."], "最低还款会影响信用吗？", "Do minimum payments affect credit?", "具体影响取决于规则和记录，但长期高负债通常不会是理想状态。", "The exact impact depends on reporting rules, but persistently high revolving debt is rarely ideal."),
     };
   },
@@ -1411,12 +1425,17 @@
     const monthlyRate = values["annual-rate"] / 100 / 12;
     const futureBalance = values.balance * (1 + monthlyRate) ** values.months;
     const interest = futureBalance - values.balance;
+    // Remove binary floating-point noise at half-cent boundaries before currency formatting.
+    const firstMonth = Number((values.balance * values["annual-rate"] / 1200).toPrecision(15));
+    const thirtyDays = values.balance * (values["annual-rate"] / 100 / 365) * 30;
     return {
-      kpis: [[tPair("滚动后欠款（含原欠款+利息）", "Balance After Carrying (Balance + Interest)"), money(futureBalance)], [tPair("累计利息", "Interest Charged"), money(interest)], [tPair("月利率", "Monthly Rate"), pct(values["annual-rate"] / 12)], [tPair("原始欠款", "Starting Balance"), money(values.balance)]],
-      note: tPair("信用卡利息最可怕的地方，不是高，而是它很容易在“先拖一拖”里慢慢滚大。", "The danger of credit-card interest is not just that it is high, but that it quietly grows while people keep saying they will handle it later."),
+      kpis: [[tPair("期末欠款本息", "Ending Balance"), money(futureBalance)], [tPair("累计利息", "Interest Charged"), money(interest)], [tPair("月利率", "Monthly Rate"), pct(values["annual-rate"] / 12)], [tPair("原始欠款", "Starting Balance"), money(values.balance)],
+        [tPair("首月利息（按月计息）", "First Month (APR ÷ 12)"), money(firstMonth)],
+        [tPair("30 天利息（按日单利）", "30 Days (APR ÷ 365)"), money(thirtyDays)]],
+      note: tPair("期末欠款按月复利计算。30 天利息仅供对照，实际金额还取决于每天的余额和免息期。", "The ending balance uses monthly compounding. The 30-day figure is a separate estimate. Daily balances and grace periods can change the charge."),
       charts: [{ title: tPair("欠款滚动变化", "Balance growth over time"), desc: tPair("延迟还款会怎样，图上会看得很直观。", "The chart makes the cost of delaying repayment very visible."), legends: [tPair("欠款余额", "Balance"), tPair("原始欠款", "Starting balance")], series: [Array.from({ length: values.months }, (_, index) => values.balance * (1 + monthlyRate) ** (index + 1)), Array.from({ length: values.months }, () => values.balance)] }],
       insights: createSimpleInsights("它最适合提醒用户，信用卡滚动利息会怎样吞掉未来几个月的现金流。", "It is especially useful as a wake-up call for how revolving interest can consume future cash flow.", "用户常常会反复改月数和利率，评估拖延还款到底有多贵。", "Users often change the months and rate assumptions to see how expensive delay really becomes."),
-      table: { title: tPair("时间越长成本越高", "Longer carry, higher cost"), desc: tPair("拖欠时间和利息成本的关系非常直接。", "The relationship between carried time and interest cost is very direct."), headers: [tPair("滚动月数", "Months"), tPair("滚动后欠款（含原欠款+利息）", "Ending balance (balance + interest)"), tPair("累计利息", "Interest")], rows: [3, 6, 12].map((months) => { const balance = values.balance * (1 + monthlyRate) ** months; return [`${months}`, money(balance), money(balance - values.balance)]; }) },
+      table: { title: tPair("时间越长成本越高", "Longer carry, higher cost"), desc: tPair("拖欠时间和利息成本的关系非常直接。", "The relationship between carried time and interest cost is very direct."), headers: [tPair("滚动月数", "Months"), tPair("滚动后欠款（含原欠款+利息）", "Ending balance (balance + interest)"), tPair("累计利息", "Interest")], rows: [1, 3, 6, 12].map((months) => { const balance = values.balance * (1 + monthlyRate) ** months; return [`${months}`, money(balance), money(balance - values.balance)]; }) },
       article: createSimpleArticle("为什么信用卡利息需要尽早算清楚", "Why credit-card interest should be calculated early", "信用卡的痛点不在于今天多付一点，而在于它很容易把未来几个月的预算空间提前吃掉。", "The real pain of credit-card interest is not paying a little more today. It is how quickly it consumes the budget room of the next several months.", ["先看 3 个月和 12 个月会差多少。", "如果利息已经明显偏高，优先加快偿还。", "必要时和最低还款策略一起比较。"], ["Compare the 3-month and 12-month outcomes first.", "If the interest burden is already high, prioritize faster repayment.", "Compare it alongside the minimum-payment scenario if needed."], "只还最低还款会怎样？", "What happens if I only make the minimum payment?", "通常会显著拉长还款时间，并带来更高总利息。", "It usually lengthens the payoff period significantly and increases the total interest cost."),
     };
   },
@@ -1546,7 +1565,7 @@
   features: [
     { id: "cash", type: "number", label: { zh: "现金与存款", en: "Cash and Deposits" }, default: () => 150000 },
     { id: "investments", type: "number", label: { zh: "投资资产", en: "Investments" }, default: () => 260000 },
-    { id: "property", type: "number", label: { zh: "房产净值", en: "Property Equity" }, default: () => 500000 },
+    { id: "property", type: "number", label: { zh: "房产市值", en: "Property Market Value" }, default: () => 500000 },
     { id: "other-assets", type: "number", label: { zh: "其他资产", en: "Other Assets" }, default: () => 50000 },
     { id: "debt", type: "number", label: { zh: "总负债", en: "Total Debt" }, default: () => 300000 },
   ],
@@ -1558,7 +1577,7 @@
       note: tPair("净资产比单看收入更能反映你现在所处的位置，因为它把过去的积累和当前的负担都算进来了。", "Net worth often reveals your real financial position more clearly than income alone because it includes both accumulated assets and current obligations."),
       charts: [{ title: tPair("资产与负债结构", "Asset and debt structure"), desc: tPair("看清财富是由哪几部分构成的。", "See which components make up your financial position."), legends: [tPair("总资产", "Total assets"), tPair("总负债", "Total debt")], series: [[totalAssets, totalAssets, totalAssets, totalAssets], [values.debt, values.debt, values.debt, values.debt]], labels: createQuarterLabels(4) }],
       insights: createSimpleInsights("特别适合做年度复盘，判断自己到底是在变得更富，还是只是收入看起来不错。", "Great for annual reviews and for asking whether wealth is truly growing, not just income.", "资产价格、房贷和投资会变化，用户会不断回来更新自己的净资产位置。", "As property values, debt, and investments change, users return to update their net-worth picture."),
-      table: { title: tPair("净资产结构表", "Net-worth breakdown"), desc: tPair("最有用的是看结构，而不是只看一个总数。", "The structure is often more useful than the total alone."), headers: [tPair("项目", "Item"), tPair("金额", "Amount"), tPair("说明", "Meaning")], rows: [[tPair("现金与存款", "Cash"), money(values.cash), tPair("流动性最高", "Most liquid")], [tPair("投资资产", "Investments"), money(values.investments), tPair("决定增长性", "Drives growth")], [tPair("房产净值", "Property equity"), money(values.property), tPair("代表住房资产沉淀", "Represents housing equity")], [tPair("总负债", "Debt"), money(values.debt), tPair("决定净资产被扣掉多少", "Subtracts from net worth")]] },
+      table: { title: tPair("净资产结构表", "Net-worth breakdown"), desc: tPair("最有用的是看结构，而不是只看一个总数。", "The structure is often more useful than the total alone."), headers: [tPair("项目", "Item"), tPair("金额", "Amount"), tPair("说明", "Meaning")], rows: [[tPair("现金与存款", "Cash"), money(values.cash), tPair("流动性最高", "Most liquid")], [tPair("投资资产", "Investments"), money(values.investments), tPair("决定增长性", "Drives growth")], [tPair("房产市值", "Property market value"), money(values.property), tPair("未扣除房贷", "Before mortgage debt")], [tPair("其他资产", "Other assets"), money(values["other-assets"]), tPair("其他计入总资产的项目", "Included in total assets")], [tPair("总负债", "Debt"), money(values.debt), tPair("决定净资产被扣掉多少", "Subtracts from net worth")]] },
       article: createSimpleArticle("为什么净资产比月收入更值得长期跟踪", "Why net worth deserves long-term tracking", "收入只能告诉你一个月赚了多少，净资产才会告诉你你到底留下了什么。", "Income shows how much you earned this month. Net worth shows what you actually kept and built over time.", ["每年固定做一次净资产盘点。", "把资产和负债分开记录。", "重点关注净资产是否稳定增长。"], ["Run a net-worth review at least once a year.", "Track assets and liabilities separately.", "Focus on whether net worth is growing steadily over time."], "净资产是负数是不是很糟？", "Is a negative net worth always terrible?", "不一定。买房初期、创业早期都可能出现负数，关键是趋势是否在改善。", "Not always. It is common early in a mortgage or a new business. What matters most is whether the trend is improving."),
     };
   },
@@ -1659,6 +1678,7 @@
           [tPair("综合扣除后应税额", "Taxable Income"), money(taxable)],
           [tPair("税负比例", "Tax Burden"), pct((monthlyTax / Math.max(values["monthly-income"], 1)) * 100)],
         ],
+        taxModel: { standardDeduction: taxConfig.standardDeduction, bands: rates },
         note: taxConfig.note,
         charts: [
           { title: tPair("税前与税后收入对比", "Gross vs. net pay"), desc: tPair("直观看懂收入被税费和扣除影响后的变化。", "See clearly how deductions and taxes affect take-home pay."), legends: [tPair("税前收入", "Gross"), tPair("税后收入", "Net")], series: [createSeries(values["monthly-income"] * 12, 6), createSeries(takeHome * 12, 6)] },
@@ -1705,7 +1725,7 @@
       const profit = values.revenue - values.cost;
       const margin = profit / Math.max(values.revenue, 1) * 100;
       return financeResult(this, values, {
-        kpis: [[tPair("利润", "Profit"), money(profit)], [tPair("利润率", "Profit Margin"), pct(margin)], [tPair("收入", "Revenue"), money(values.revenue)], [tPair("成本", "Cost"), money(values.cost)]],
+        kpis: [[tPair("利润", "Profit"), money(profit)], [tPair("利润率", "Profit Margin"), pct(margin)], [tPair("收入", "Revenue"), money(values.revenue)], [tPair("成本", "Cost"), money(values.cost)], [tPair("成本加价率", "Markup"), values.cost > 0 ? pct(profit / values.cost * 100) : "—"]],
         note: tPair("利润率最适合做报价前后的快速判断，先看利润有没有留下来。", "Profit margin is useful before and after pricing decisions: first see whether enough profit remains."),
         chartA: values.revenue,
         chartB: values.cost,
@@ -1780,18 +1800,23 @@
   subtitle: { zh: "快速拆分税前金额、税额和含税总价，适合报价、开票和成本核算。", en: "Split the pre-tax amount, VAT amount, and tax-inclusive total for quoting and invoicing." },
   quick: { zh: ["适合报价和开票", "税前税后结果一页看清", "适合个体户和商家"], en: ["Useful for quotes and invoices", "Shows before-tax and after-tax values clearly", "Helpful for businesses and freelancers"] },
   features: [
-    { id: "base-amount", type: "number", label: { zh: "未税金额", en: "Pre-tax Amount" }, default: () => 10000 },
+    { id: "base-amount", type: "number", label: { zh: "报价金额", en: "Quoted Amount" }, default: () => 10000 },
+    { id: "price-basis", type: "select", label: { zh: "报价口径", en: "Price Basis" }, default: "net", options: [
+      { value: "net", label: { zh: "不含税价，加税", en: "Net price · add VAT" } },
+      { value: "gross", label: { zh: "含税价，反算", en: "Gross price · remove VAT" } },
+    ] },
     { id: "vat-rate", type: "number", step: "0.01", label: { zh: "税率 (%)", en: "VAT Rate (%)" }, default: () => 13 },
   ],
   compute(values) {
-    const vat = values["base-amount"] * values["vat-rate"] / 100;
-    const total = values["base-amount"] + vat;
+    const net = values["price-basis"] === "gross" ? values["base-amount"] / (1 + values["vat-rate"] / 100) : values["base-amount"];
+    const vat = net * values["vat-rate"] / 100;
+    const total = net + vat;
     return {
-      kpis: [[tPair("未税金额", "Pre-tax Amount"), money(values["base-amount"])], [tPair("增值税", "VAT Amount"), money(vat)], [tPair("含税金额", "Tax-inclusive Total"), money(total)], [tPair("税率", "VAT Rate"), pct(values["vat-rate"])]],
+      kpis: [[tPair("未税金额", "Pre-tax Amount"), money(net)], [tPair("增值税", "VAT Amount"), money(vat)], [tPair("含税金额", "Tax-inclusive Total"), money(total)], [tPair("税率", "VAT Rate"), pct(values["vat-rate"])]],
       note: tPair("做报价时把税额拆清楚，往往比只报一个总价更容易避免误会。", "Separating the tax component often prevents confusion better than quoting only one total price."),
-      charts: [{ title: tPair("税前与税额结构", "Pre-tax amount and VAT structure"), desc: tPair("一眼看清总价里有多少属于税额。", "See at a glance how much of the total comes from tax."), legends: [tPair("未税金额", "Pre-tax"), tPair("税额", "VAT")], series: [[values["base-amount"], values["base-amount"], values["base-amount"], values["base-amount"]], [vat, vat, vat, vat]], labels: createQuarterLabels(4) }],
+      charts: [{ title: tPair("税前与税额结构", "Pre-tax amount and VAT structure"), desc: tPair("一眼看清总价里有多少属于税额。", "See at a glance how much of the total comes from tax."), legends: [tPair("未税金额", "Pre-tax"), tPair("税额", "VAT")], series: [[net, net, net, net], [vat, vat, vat, vat]], labels: createQuarterLabels(4) }],
       insights: createSimpleInsights("适合做开票、报价、合同金额拆分和税负预估。", "Useful for invoicing, quoting, contract pricing, and tax estimation.", "每当税率、报价或成本变化时，用户都会回来重算。", "Whenever rates, quotes, or costs change, users have a reason to recalculate."),
-      table: { title: tPair("税额拆分结果", "VAT breakdown"), desc: tPair("报价和沟通时最常用的三个数字。", "The three numbers most often used in quoting and communication."), headers: [tPair("项目", "Item"), tPair("金额", "Amount"), tPair("说明", "Meaning")], rows: [[tPair("未税金额", "Pre-tax amount"), money(values["base-amount"]), tPair("商品或服务本身价格", "The underlying price of the good or service")], [tPair("增值税", "VAT amount"), money(vat), tPair("需要额外计入的税费", "The tax amount to add")], [tPair("含税金额", "Tax-inclusive total"), money(total), tPair("最终对外展示或结算金额", "The final quoted or settled amount")]] },
+      table: { title: tPair("税额拆分结果", "VAT breakdown"), desc: tPair("报价和沟通时最常用的三个数字。", "The three numbers most often used in quoting and communication."), headers: [tPair("项目", "Item"), tPair("金额", "Amount"), tPair("说明", "Meaning")], rows: [[tPair("未税金额", "Pre-tax amount"), money(net), tPair("商品或服务本身价格", "The underlying price of the good or service")], [tPair("增值税", "VAT amount"), money(vat), tPair("需要额外计入的税费", "The tax amount to add")], [tPair("含税金额", "Tax-inclusive total"), money(total), tPair("最终对外展示或结算金额", "The final quoted or settled amount")]] },
       article: createSimpleArticle("为什么报价时最好把增值税拆出来", "Why VAT should be separated in pricing", "如果客户或合作方不知道总价里税额占了多少，后续沟通很容易出现认知偏差。", "If a client or partner does not know how much of the total is tax, pricing discussions often become more confusing later.", ["先确认报价是未税还是含税。", "再确认适用税率。", "最后把税额和总价一起列出来。"], ["Confirm whether the quote is pre-tax or tax-inclusive first.", "Then confirm the applicable rate.", "Finally list both the tax amount and the total price."], "不同税率下都能用吗？", "Can I use it for different VAT rates?", "可以，只要填入当前适用税率即可。", "Yes. Just enter the applicable VAT rate for your case."),
     };
   },
@@ -2010,6 +2035,33 @@
 
   function relatedSlugsFor(slug) {
     const custom = {
+      "mortgage-amortized": ["mortgage-principal", "prepayment", "mortgage-rate-change", "loan"],
+      "mortgage-principal": ["mortgage-amortized", "prepayment", "combination-loan", "down-payment"],
+      "mortgage-rate-change": ["prepayment", "mortgage-amortized", "combination-loan", "mortgage-principal"],
+      "combination-loan": ["down-payment", "mortgage-amortized", "mortgage-rate-change", "mortgage-affordability"],
+      "rent-vs-buy": ["mortgage-affordability", "down-payment", "mortgage-amortized", "monthly-budget"],
+      "down-payment": ["mortgage-affordability", "mortgage-amortized", "combination-loan", "savings-goal"],
+      "credit-card-interest": ["credit-card-minimum", "credit-card-installment", "debt-ratio", "monthly-budget"],
+      "credit-card-installment": ["credit-card-interest", "credit-card-minimum", "loan", "monthly-budget"],
+      "debt-ratio": ["mortgage-affordability", "monthly-budget", "loan", "net-worth"],
+      "monthly-budget": ["emergency-fund", "savings-goal", "net-worth", "debt-ratio"],
+      "net-worth": ["monthly-budget", "debt-ratio", "emergency-fund", "retirement"],
+      "emergency-fund": ["monthly-budget", "savings-goal", "paycheck", "debt-ratio"],
+      "savings-goal": ["emergency-fund", "sip-compound", "monthly-budget", "down-payment"],
+      "income-tax": ["paycheck", "monthly-budget", "401k", "retirement"],
+      "gross-margin": ["profit-margin", "vat", "sales-tax", "exchange-rate"],
+      "exchange-rate": ["vat", "sales-tax", "gross-margin", "profit-margin"],
+      "sales-tax": ["vat", "exchange-rate", "gross-margin", "monthly-budget"],
+      "vat": ["sales-tax", "gross-margin", "profit-margin", "exchange-rate"],
+      "irr": ["xirr", "cagr", "sip-compound", "etf-return"],
+      "xirr": ["irr", "cagr", "dividend-reinvestment", "etf-return"],
+      "cagr": ["irr", "xirr", "etf-return", "inflation"],
+      "dividend-yield": ["dividend-reinvestment", "etf-return", "cagr", "xirr"],
+      "dividend-reinvestment": ["dividend-yield", "etf-return", "sip-compound", "cagr"],
+      "etf-return": ["sip-compound", "dividend-reinvestment", "cagr", "xirr"],
+      "fire-retirement": ["retirement", "inflation", "401k", "net-worth"],
+      "retirement": ["fire-retirement", "inflation", "401k", "roth-ira"],
+      "inflation": ["retirement", "savings-goal", "cagr", "fire-retirement"],
       "loan": ["prepayment", "mortgage-affordability", "rent-vs-buy", "down-payment"],
       "prepayment": ["loan", "mortgage-rate-change", "mortgage-principal", "sip-compound"],
       "mortgage-affordability": ["down-payment", "debt-ratio", "rent-vs-buy", "loan"],
@@ -2027,6 +2079,21 @@
 
   function buildFaqList(slug, config, article) {
     const family = familyForSlug(slug);
+    if (slug === "credit-card-interest") {
+      return [
+        [
+          tPair("信用卡每月利息怎么算？", "How do I calculate monthly interest on my credit card?"),
+          tPair("把年利率除以 12 得到月利率，再乘以欠款余额。例如欠款 12000 元，年利率 18%，首月利息为 180 元。若不还款也不新增消费，下个月的计息本金会包含这笔利息。",
+            "The monthly periodic rate is APR ÷ 12. Use Balance × APR ÷ 12 for the first month. A $5,000 balance at 21.99% APR costs $91.63 rounded to cents. The projection compounds monthly with no new charges or payments."),
+        ],
+        [
+          tPair("如何按年利率换算信用卡每天的利息？", "How to calculate credit card interest charges from APR?"),
+          tPair("按全年 365 天计息，日利率为年利率 ÷ 365。假设余额不变且不按日复利，12000 元 × (18% ÷ 365) × 30 天约为 177.53 元。账单天数、还款时间、免息期和发卡行计息规则都会影响实际费用。",
+            "With a daily periodic rate of APR ÷ 365, use Balance × (APR ÷ 365) × 30 days for an unchanged balance without daily compounding. At 21.99% on $5,000 that is $90.37. Check the issuer’s day count, daily balances, compounding and grace period."),
+        ],
+        ...(article?.faq || []),
+      ];
+    }
     const extras = {
       mortgage: [
         [
@@ -2161,7 +2228,7 @@
   }
 
   function renderSideKpisHtml(kpis) {
-    return kpis.slice(0, 3).map((item) => `
+    return kpis.map((item) => `
       <div class="side-kpi-item">
         <small>${escapeHtml(item[0])}</small>
         <strong>${escapeHtml(item[1])}</strong>
@@ -2269,7 +2336,7 @@
     `;
   }
 
-  function renderRelatedHtml(slug, localPathFn) {
+  function renderRelatedHtml(slug, localPathFn, titleFor) {
     const rel = relatedSlugsFor(slug);
     return `
       <section class="section-block glass-card">
@@ -2288,7 +2355,7 @@
                   <div class="calc-card__top">
                     <span class="badge">${escapeHtml(localizedPairText(c.category))}</span>
                   </div>
-                  <h3>${escapeHtml(localizedPairText(c.name))}</h3>
+                  <h3>${escapeHtml(titleFor?.(rSlug) || localizedPairText(c.name))}</h3>
                   <p>${escapeHtml(localizedPairText(c.subtitle))}</p>
                 </div>
                 <div class="calc-card__foot">
@@ -2317,8 +2384,8 @@
     return { config, values, result, tables, presets, faqs, ratioPercent };
   }
 
-  function renderFullCalculatorMainHtml(slug, localPathFn, overrideValues = null) {
-    const snap = evaluateCalculatorSnapshot(slug, overrideValues);
+  function renderFullCalculatorMainHtml(slug, localPathFn, overrideValues = null, page = {}) {
+    const snap = page.snapshot || evaluateCalculatorSnapshot(slug, overrideValues);
     if (!snap) return "";
     const { config, values, result, tables, presets, faqs, ratioPercent } = snap;
     const name = localizedPairText(config.name);
@@ -2350,9 +2417,10 @@
                 <span class="badge">${escapeHtml(category)}</span>
                 <span class="badge badge--neutral">${escapeHtml(tPair(`默认币种：${currCode}`, `Currency: ${currCode}`))}</span>
               </div>
-              <h1>${escapeHtml(name)}</h1>
+              <h1>${escapeHtml(page.h1 || name)}</h1>
               <p>${escapeHtml(subtitle)}</p>
             </div>
+            ${page.answer || ""}
             <div class="calc-highlights">
               ${highlights.map((h) => `<span class="highlight-chip">${escapeHtml(h)}</span>`).join("")}
             </div>
@@ -2402,7 +2470,7 @@
 
           ${renderFaqHtml(faqs)}
 
-          ${renderRelatedHtml(slug, localPathFn)}
+          ${renderRelatedHtml(slug, localPathFn, page.titleFor)}
         </div>
 
         <aside class="calc-side-col">
@@ -2425,14 +2493,14 @@
     `;
   }
 
-  function renderCatalogCardsHtml(localPathFn) {
+  function renderCatalogCardsHtml(localPathFn, titleFor) {
     return CATALOG_GROUPS.map((group) => {
       const items = group.slugs.map((slug) => ({ slug, cfg: calculatorConfigs[slug] })).filter((x) => x.cfg);
       return items.map(({ slug, cfg }) => {
-        const name = localizedPairText(cfg.name);
+        const name = titleFor?.(slug) || localizedPairText(cfg.name);
         const sub = localizedPairText(cfg.subtitle);
         const cat = isZh() ? group.zh : group.en;
-        const keywords = `${name} ${sub} ${cat} ${slug}`.toLowerCase();
+        const keywords = `${name} ${localizedPairText(cfg.name)} ${sub} ${cat} ${slug}`.toLowerCase();
         return `
           <a class="calc-card" href="${localPathFn(`/calculators/${slug}/`)}" data-cat="${escapeAttr(group.id)}" data-search="${escapeAttr(keywords)}">
             <div>
@@ -2530,9 +2598,10 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       refreshOutputs(true);
+      GLOBAL.__trackEvent?.("calculator_submit", { calculator: slug });
     });
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", async (e) => {
       const presetBtn = e.target.closest("[data-preset-index]");
       if (presetBtn) {
         const idx = Number(presetBtn.getAttribute("data-preset-index"));
@@ -2561,9 +2630,15 @@
         GLOBAL.__showToast?.(tPair("已恢复默认测算参数", "Reset to baseline parameters"));
       } else if (action === "copy") {
         refreshOutputs(true);
-        navigator.clipboard?.writeText(window.location.href);
-        GLOBAL.__showToast?.(tPair("已复制当前带参数测算链接", "Shareable calculation link copied"));
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          GLOBAL.__trackEvent?.("share_link_copy", { calculator: slug });
+          GLOBAL.__showToast?.(tPair("已复制当前带参数测算链接", "Shareable calculation link copied"));
+        } catch {
+          GLOBAL.__showToast?.(tPair("无法访问剪贴板，请手动复制地址栏链接", "Copy the link from your address bar. Clipboard access is unavailable."));
+        }
       } else if (action === "csv") {
+        refreshOutputs(false);
         const tbl = currentSnap.tables[0];
         if (!tbl) return;
         const csvRows = [tbl.headers, ...tbl.rows].map((row) =>
@@ -2575,6 +2650,7 @@
         link.download = `calcwisehub-${slug}.csv`;
         link.click();
         URL.revokeObjectURL(link.href);
+        GLOBAL.__trackEvent?.("csv_export", { calculator: slug });
         GLOBAL.__showToast?.(tPair("已导出 CSV 对比数据表", "Exported scenario comparison CSV"));
       }
     });

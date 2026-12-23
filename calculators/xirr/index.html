@@ -3,10 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>XIRR Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub</title>
-    <meta name="description" content="XIRR Calculator: Useful when investment cash flows happen on irregular dates, such as staggered buys, dividends, and exits. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
-    <meta name="keywords" content="XIRR Calculator" />
-    
+    <title>XIRR Irregular Cash Flow Return Calculator</title>
+    <meta name="description" content="Calculate XIRR from investment, dividend and sale dates. Use the actual days between cash flows to estimate annualized return and compare net gains." />
+
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/calculators/xirr/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/xirr/" />
@@ -16,20 +15,21 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="XIRR Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
-    <meta property="og:description" content="XIRR Calculator: Useful when investment cash flows happen on irregular dates, such as staggered buys, dividends, and exits. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta property="og:title" content="XIRR Irregular Cash Flow Return Calculator" />
+    <meta property="og:description" content="Calculate XIRR from investment, dividend and sale dates. Use the actual days between cash flows to estimate annualized return and compare net gains." />
     <meta property="og:url" content="https://calcwisehub.com/calculators/xirr/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="XIRR Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
-    <meta name="twitter:description" content="XIRR Calculator: Useful when investment cash flows happen on irregular dates, such as staggered buys, dividends, and exits. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta name="twitter:title" content="XIRR Irregular Cash Flow Return Calculator" />
+    <meta name="twitter:description" content="Calculate XIRR from investment, dividend and sale dates. Use the actual days between cash flows to estimate annualized return and compare net gains." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
     <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcwisehub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://calcwisehub.com/calculators/"},{"@type":"ListItem","position":3,"name":"XIRR Calculator","item":"https://calcwisehub.com/calculators/xirr/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XIRR Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/xirr/","description":"XIRR Calculator: Useful when investment cash flows happen on irregular dates, such as staggered buys, dividends, and exits. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between IRR and XIRR?","acceptedAnswer":{"@type":"Answer","text":"XIRR discounts cash flows using their real dates, while IRR assumes regular spacing."}},{"@type":"Question","name":"What annual return assumption is realistic for long-term projections?","acceptedAnswer":{"@type":"Answer","text":"Test a conservative 5%–6% case alongside a 7%–8% historical equity baseline, and cross-check with a 2.5%–3% inflation assumption to view real purchasing power."}},{"@type":"Question","name":"Does a 0.50% difference in fees or tax drag matter over 20+ years?","acceptedAnswer":{"@type":"Answer","text":"Over a 20- to 30-year horizon, a 0.50% annual fee drag can erode 8% to 12% of ending wealth because lost fees stop compounding."}}]}]</script>
-    <script src="/assets/site.js?v=20261223" defer></script>
-    <script src="/assets/calculators.js?v=20261223" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","item":"https://calcwisehub.com/","position":1},{"@type":"ListItem","name":"Calculators","item":"https://calcwisehub.com/calculators/","position":2},{"@type":"ListItem","name":"XIRR Irregular Cash Flow Return Calculator","item":"https://calcwisehub.com/calculators/xirr/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XIRR Irregular Cash Flow Return Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/xirr/","description":"Calculate XIRR from investment, dividend and sale dates. Use the actual days between cash flows to estimate annualized return and compare net gains.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["In-browser calculation","Formula and baseline example","Sensitivity tables","CSV export","Shareable scenarios"],"dateModified":"2026-12-23","inLanguage":"en-US"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between IRR and XIRR?","acceptedAnswer":{"@type":"Answer","text":"XIRR discounts cash flows using their real dates, while IRR assumes regular spacing."}},{"@type":"Question","name":"What annual return assumption is realistic for long-term projections?","acceptedAnswer":{"@type":"Answer","text":"Test a conservative 5%–6% case alongside a 7%–8% historical equity baseline, and cross-check with a 2.5%–3% inflation assumption to view real purchasing power."}},{"@type":"Question","name":"Does a 0.50% difference in fees or tax drag matter over 20+ years?","acceptedAnswer":{"@type":"Answer","text":"Over a 20- to 30-year horizon, a 0.50% annual fee drag can erode 8% to 12% of ending wealth because lost fees stop compounding."}}],"dateModified":"2026-12-23","inLanguage":"en-US"}]</script>
+    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <script src="/assets/calculators.js?v=20261223.2" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </header>
 
       <main class="page-stack">
-        
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
@@ -88,7 +88,7 @@
       </nav>
 
       <section class="kpi-strip" data-kpi-strip>
-        
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>XIRR</span>
@@ -97,34 +97,34 @@
         <div class="kpi-box__value is-accent">15.85%</div>
         <div class="bar-track"><div class="bar-fill" style="width:16%"></div></div>
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Holding Days</span>
-          
+
         </div>
         <div class="kpi-box__value ">546 days</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Total Cash In</span>
-          
+
         </div>
         <div class="kpi-box__value ">$31,000.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Net Gain (Cash In - Investment)</span>
-          
+
         </div>
         <div class="kpi-box__value ">$6,000.00</div>
-        
+
       </div>
-    
+
       </section>
 
       <div class="ad-slot" data-ad-slot="xirr-top"></div>
@@ -137,55 +137,56 @@
                 <span class="badge">Investing</span>
                 <span class="badge badge--neutral">Currency: USD</span>
               </div>
-              <h1>XIRR Calculator</h1>
+              <h1>Calculate Annualized Returns From Irregular Cash Flows</h1>
               <p>Useful when investment cash flows happen on irregular dates, such as staggered buys, dividends, and exits.</p>
             </div>
+            <aside class="answer-first-box"><p>Investing $25,000 on 2025-01-15, receiving $1,200 on 2025-09-15 and selling for $29,800 on 2026-07-15 gives an annualized XIRR of 15.85%. Discount each cash flow using elapsed days divided by 365 as the exponent, then find the rate that makes net present value zero.</p> <div class="answer-first-meta"><span>Last verified: 2026-12-23</span> <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a></div></aside>
             <div class="calc-highlights">
               <span class="highlight-chip">Fits real-world transaction timing</span><span class="highlight-chip">Date-based discounting is more realistic</span><span class="highlight-chip">Useful for funds and private investments</span>
             </div>
 
             <form class="form-panel" data-calculator-form="xirr" novalidate>
               <div class="form-grid" data-fields>
-                
+
         <div class="field ">
           <label for="invest-date">Investment Date</label>
           <input id="invest-date" name="invest-date" type="date"  value="2025-01-15" />
         </div>
-      
+
         <div class="field ">
           <label for="invest-amount">Investment Amount</label>
           <input id="invest-amount" name="invest-amount" type="number"  value="25000" />
         </div>
-      
+
         <div class="field ">
           <label for="dividend-date">Interim Cash-In Date</label>
           <input id="dividend-date" name="dividend-date" type="date"  value="2025-09-15" />
         </div>
-      
+
         <div class="field ">
           <label for="dividend-amount">Interim Cash-In Amount</label>
           <input id="dividend-amount" name="dividend-amount" type="number"  value="1200" />
         </div>
-      
+
         <div class="field ">
           <label for="exit-date">Exit Date</label>
           <input id="exit-date" name="exit-date" type="date"  value="2026-07-15" />
         </div>
-      
+
         <div class="field ">
           <label for="exit-amount">Exit Amount</label>
           <input id="exit-amount" name="exit-amount" type="number"  value="29800" />
         </div>
-      
+
               </div>
-              
+
                 <div class="preset-bar">
                   <span class="preset-bar__label">Quick Scenarios:</span>
                   <div class="pill-row" data-preset-row>
                     <button type="button" class="pill " data-preset-index="0">Conservative</button><button type="button" class="pill is-active" data-preset-index="1">Baseline Plan</button><button type="button" class="pill " data-preset-index="2">Accelerated (+25%)</button>
                   </div>
                 </div>
-              
+
               <div class="action-bar">
                 <div class="action-group">
                   <button type="submit" class="glass-btn primary">Recalculate</button>
@@ -216,18 +217,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Cash flows</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>Cumulative cash in</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="Investment timeline">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,40.6 L280.0,154.3 L560.0,17.7 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,40.6 L280.0,154.3 L560.0,17.7" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,160.0 L280.0,154.3 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,160.0 L280.0,154.3 L560.0,12.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>Invest</span>
@@ -260,7 +261,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -280,7 +281,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -315,24 +316,24 @@
           <div class="insight-box"><strong>Executive Takeaway</strong><p>When cash flows do not happen neatly on annual boundaries, XIRR gives a truer annualized result than a simple CAGR.</p></div><div class="insight-box"><strong>Primary decision use</strong><p>It is a better fit than plain IRR for real investment histories with subscriptions, redemptions, dividends, and exits.</p></div><div class="insight-box"><strong>Key sensitivity driver</strong><p>People often revisit it as payment dates or exit assumptions change, which matches real portfolio reviews.</p></div>
         </div>
         <div class="article-stack">
-          
+
             <article class="article-subcard">
               <h3>Why XIRR is closer to real investment performance</h3>
               <p>Real investments rarely begin and end on neat annual boundaries. As soon as dates become irregular, XIRR is usually the more useful metric.</p>
-              
+
             </article>
-          
+
             <article class="article-subcard">
               <h3>Step-by-step verification checklist</h3>
-              
+
               <ul><li>Start by listing the real dates of every cash outflow and inflow.</li><li>Then make sure the amounts include dividends and repayments.</li><li>Finally compare the XIRR against your target return.</li></ul>
             </article>
-          
+
         </div>
       </section>
     </div>
 
-          
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -341,27 +342,27 @@
           </div>
         </div>
         <div class="faq-list">
-          
+
             <details class="faq-item" open>
               <summary>What is the difference between IRR and XIRR?</summary>
               <p>XIRR discounts cash flows using their real dates, while IRR assumes regular spacing.</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>What annual return assumption is realistic for long-term projections?</summary>
               <p>Test a conservative 5%–6% case alongside a 7%–8% historical equity baseline, and cross-check with a 2.5%–3% inflation assumption to view real purchasing power.</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>Does a 0.50% difference in fees or tax drag matter over 20+ years?</summary>
               <p>Over a 20- to 30-year horizon, a 0.50% annual fee drag can erode 8% to 12% of ending wealth because lost fees stop compounding.</p>
             </details>
-          
+
         </div>
       </section>
-    
 
-          
+
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -370,66 +371,66 @@
           </div>
         </div>
         <div class="calc-grid">
-          
-              <a class="calc-card" href="/calculators/sip-compound/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">Long-Term Investing / SIP</span>
-                  </div>
-                  <h3>SIP Compound Calculator</h3>
-                  <p>See contributions, gains, compounding speed, and long-term outcomes in a single focused page.</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>Formula + Sensitivity Matrix</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
-              <a class="calc-card" href="/calculators/401k/">
+
+              <a class="calc-card" href="/calculators/irr/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Investing</span>
                   </div>
-                  <h3>401(k) Calculator</h3>
-                  <p>Estimate 401(k) contributions, employer match, and long-term compounding for retirement planning.</p>
+                  <h3>IRR Internal Rate of Return &amp; NPV Calculator</h3>
+                  <p>Estimate internal rate of return from an upfront investment and future cash flows.</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>Formula + Sensitivity Matrix</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/calculators/roth-ira/">
+
+              <a class="calc-card" href="/calculators/cagr/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Investment Analysis</span>
+                  </div>
+                  <h3>CAGR Compound Annual Growth Rate Calculator</h3>
+                  <p>Compare very different investment journeys using a single annualized metric.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
+              <a class="calc-card" href="/calculators/dividend-reinvestment/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Investing</span>
                   </div>
-                  <h3>Roth IRA Calculator</h3>
-                  <p>Estimate Roth IRA contributions and tax-free long-term growth for retirement planning.</p>
+                  <h3>DRIP Dividend Reinvestment Growth Calculator</h3>
+                  <p>Estimate how reinvesting dividends changes share count, portfolio value, and income growth over time.</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>Formula + Sensitivity Matrix</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/calculators/fire-retirement/">
+
+              <a class="calc-card" href="/calculators/etf-return/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Investing</span>
                   </div>
-                  <h3>FIRE Calculator</h3>
-                  <p>Estimate the assets required for financial independence, the current gap, and how many years remain at your current savings pace.</p>
+                  <h3>ETF Return &amp; Expense Ratio Fee Drag Calculator</h3>
+                  <p>Estimate long-term ETF growth from an initial investment, recurring contributions, return assumptions, and fees.</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>Formula + Sensitivity Matrix</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
         </div>
       </section>
-    
+
         </div>
 
         <aside class="calc-side-col">
@@ -439,22 +440,27 @@
               <span class="status-pill"><span class="dot pulse"></span>LIVE</span>
             </h2>
             <div class="side-kpi-list" data-side-kpis>
-              
+
       <div class="side-kpi-item">
         <small>XIRR</small>
         <strong>15.85%</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>Holding Days</small>
         <strong>546 days</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>Total Cash In</small>
         <strong>$31,000.00</strong>
       </div>
-    
+
+      <div class="side-kpi-item">
+        <small>Net Gain (Cash In - Investment)</small>
+        <strong>$6,000.00</strong>
+      </div>
+
             </div>
             <p class="side-note" data-side-note>When cash flows do not happen neatly on annual boundaries, XIRR gives a truer annualized result than a simple CAGR.</p>
             <div class="disclaimer-box">
@@ -464,7 +470,7 @@
           </div>
         </aside>
       </div>
-    
+
       </main>
 
       <footer class="site-footer">
@@ -479,18 +485,14 @@
                 </span>
               </a>
               <p class="site-footer__desc">
-                 precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
+                Explore calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
               </p>
             </div>
 
             <div class="site-footer__col">
               <h3>Calculator Pillars</h3>
               <div class="site-footer__links">
-                <a href="/calculators/loan/">Mortgage & Loan Calculator</a>
-                <a href="/calculators/prepayment/">Mortgage Prepayment Calculator</a>
-                <a href="/calculators/sip-compound/">Compound Interest & SIP</a>
-                <a href="/calculators/401k/">401(k) & Employer Match</a>
-                <a href="/calculators/profit-margin/">Profit Margin & Markup</a>
+                <a href="/calculators/loan/">Loan Amortization &amp; Monthly Payment Calculator</a><a href="/calculators/prepayment/">Early Mortgage Payoff Calculator (Extra Payments)</a><a href="/calculators/sip-compound/">Monthly Compound Interest &amp; Contribution Calculator</a><a href="/calculators/credit-card-interest/">Credit Card Monthly Interest &amp; APR Calculator</a><a href="/calculators/profit-margin/">Profit Margin &amp; Markup Percentage Calculator</a>
               </div>
             </div>
 
@@ -498,6 +500,7 @@
               <h3>Methodology & Governance</h3>
               <div class="site-footer__links">
                 <a href="/guide/">Formula Methodology</a>
+                <a href="/for-agents/">AI / Agent Guide</a>
                 <a href="/about/">About CalcwiseHub</a>
                 <a href="/privacy/">Privacy & Cookies</a>
                 <a href="/terms/">Terms of Use</a>
@@ -510,7 +513,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
             <span>
-              Partners: 
+              Partners:
               <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
               <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
               <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>

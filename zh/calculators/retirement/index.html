@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>退休计算器（含公式与敏感度对比表）- CalcwiseHub</title>
-    <meta name="description" content="退休计算器：把退休这件大事拆成目标资金、现有资产、月度投入和未来缺口四个维度。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
-    <meta name="keywords" content="退休计算器" />
+    <title>退休养老金目标与储蓄缺口计算器</title>
+    <meta name="description" content="退休后想维持现在的生活水平，需要准备多少养老金？考虑通胀、退休年龄与退休前后的收益率，对照所需资产和预计储蓄，算出退休资金缺口。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/retirement/" />
@@ -16,20 +15,21 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="退休计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta property="og:description" content="退休计算器：把退休这件大事拆成目标资金、现有资产、月度投入和未来缺口四个维度。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta property="og:title" content="退休养老金目标与储蓄缺口计算器" />
+    <meta property="og:description" content="退休后想维持现在的生活水平，需要准备多少养老金？考虑通胀、退休年龄与退休前后的收益率，对照所需资产和预计储蓄，算出退休资金缺口。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/retirement/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="退休计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta name="twitter:description" content="退休计算器：把退休这件大事拆成目标资金、现有资产、月度投入和未来缺口四个维度。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="twitter:title" content="退休养老金目标与储蓄缺口计算器" />
+    <meta name="twitter:description" content="退休后想维持现在的生活水平，需要准备多少养老金？考虑通胀、退休年龄与退休前后的收益率，对照所需资产和预计储蓄，算出退休资金缺口。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
     <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcwisehub.com/zh/"},{"@type":"ListItem","position":2,"name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/"},{"@type":"ListItem","position":3,"name":"退休计算器","item":"https://calcwisehub.com/zh/calculators/retirement/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"退休计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/retirement/","description":"退休计算器：把退休这件大事拆成目标资金、现有资产、月度投入和未来缺口四个维度。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"退休后收益率应该填多少？","acceptedAnswer":{"@type":"Answer","text":"建议更保守一些，因为退休后更重视稳定性和现金流，而不是高波动高收益。"}},{"@type":"Question","name":"支出应该按现在的还是未来的？","acceptedAnswer":{"@type":"Answer","text":"可以先填当前月支出，系统会结合通胀做退休时点的估算。"}},{"@type":"Question","name":"长期复利测算填多少年化收益率比较客观？","acceptedAnswer":{"@type":"Answer","text":"建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。"}},{"@type":"Question","name":"基金费率或税费相差 0.5% 影响大吗？","acceptedAnswer":{"@type":"Answer","text":"在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。"}}]}]</script>
-    <script src="/assets/site.js?v=20261223" defer></script>
-    <script src="/assets/calculators.js?v=20261223" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"退休养老金目标与储蓄缺口计算器","item":"https://calcwisehub.com/zh/calculators/retirement/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"退休养老金目标与储蓄缺口计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/retirement/","description":"退休后想维持现在的生活水平，需要准备多少养老金？考虑通胀、退休年龄与退休前后的收益率，对照所需资产和预计储蓄，算出退休资金缺口。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"退休后收益率应该填多少？","acceptedAnswer":{"@type":"Answer","text":"建议更保守一些，因为退休后更重视稳定性和现金流，而不是高波动高收益。"}},{"@type":"Question","name":"支出应该按现在的还是未来的？","acceptedAnswer":{"@type":"Answer","text":"可以先填当前月支出，系统会结合通胀做退休时点的估算。"}},{"@type":"Question","name":"长期复利测算填多少年化收益率比较客观？","acceptedAnswer":{"@type":"Answer","text":"建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。"}},{"@type":"Question","name":"基金费率或税费相差 0.5% 影响大吗？","acceptedAnswer":{"@type":"Answer","text":"在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <script src="/assets/calculators.js?v=20261223.2" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </header>
 
       <main class="page-stack">
-        
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/zh/">首页</a>
         <span>/</span>
@@ -88,7 +88,7 @@
       </nav>
 
       <section class="kpi-strip" data-kpi-strip>
-        
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>退休所需资产</span>
@@ -97,34 +97,34 @@
         <div class="kpi-box__value is-accent">¥4,738,402.34</div>
         <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>预计退休时资产</span>
-          
+
         </div>
         <div class="kpi-box__value ">¥5,242,665.51</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>资金缺口</span>
-          
+
         </div>
         <div class="kpi-box__value ">¥0.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>距退休年数</span>
-          
+
         </div>
         <div class="kpi-box__value ">30</div>
-        
+
       </div>
-    
+
       </section>
 
       <div class="ad-slot" data-ad-slot="retirement-top"></div>
@@ -137,70 +137,71 @@
                 <span class="badge">养老规划</span>
                 <span class="badge badge--neutral">默认币种：CNY</span>
               </div>
-              <h1>退休计算器</h1>
+              <h1>考虑通胀后，养老金还差多少钱？</h1>
               <p>把退休这件大事拆成目标资金、现有资产、月度投入和未来缺口四个维度。</p>
             </div>
+            <aside class="answer-first-box"><p>现在30岁，每月开支¥8,000，假设年通胀率2.5%，到60岁退休时需准备约¥4,738,402.34。先按通胀调整月支出，再用退休后3%年收益率扣除通胀后的实际回报，折算25年的生活费。</p> <div class="answer-first-meta"><span>最后核验：2026-12-23</span> <a href="https://www.investor.org.cn/" target="_blank" rel="noopener noreferrer">中国投资者网</a></div></aside>
             <div class="calc-highlights">
               <span class="highlight-chip">适合 FIRE 与传统退休规划</span><span class="highlight-chip">自动关联地区币种</span><span class="highlight-chip">把长期目标具体化</span>
             </div>
 
             <form class="form-panel" data-calculator-form="retirement" novalidate>
               <div class="form-grid" data-fields>
-                
+
         <div class="field ">
           <label for="current-age">当前年龄</label>
           <input id="current-age" name="current-age" type="number"  value="30" />
         </div>
-      
+
         <div class="field ">
           <label for="retire-age">计划退休年龄</label>
           <input id="retire-age" name="retire-age" type="number"  value="60" />
         </div>
-      
+
         <div class="field ">
           <label for="monthly-expense">当前月支出</label>
           <input id="monthly-expense" name="monthly-expense" type="number"  value="8000" />
         </div>
-      
+
         <div class="field ">
           <label for="inflation-rate">通胀率 (%)</label>
           <input id="inflation-rate" name="inflation-rate" type="number" step="0.01" value="2.5" />
         </div>
-      
+
         <div class="field ">
           <label for="retirement-years">退休生活年限</label>
           <input id="retirement-years" name="retirement-years" type="number"  value="25" />
         </div>
-      
+
         <div class="field ">
           <label for="post-return-rate">退休后收益率 (%)</label>
           <input id="post-return-rate" name="post-return-rate" type="number" step="0.01" value="3" />
         </div>
-      
+
         <div class="field ">
           <label for="current-savings">当前储蓄</label>
           <input id="current-savings" name="current-savings" type="number"  value="200000" />
         </div>
-      
+
         <div class="field ">
           <label for="monthly-invest">每月新增储蓄</label>
           <input id="monthly-invest" name="monthly-invest" type="number"  value="4000" />
         </div>
-      
+
         <div class="field field--full">
           <label for="pre-return-rate">退休前收益率 (%)</label>
           <input id="pre-return-rate" name="pre-return-rate" type="number" step="0.01" value="6" />
         </div>
-      
+
               </div>
-              
+
                 <div class="preset-bar">
                   <span class="preset-bar__label">快捷情景预设：</span>
                   <div class="pill-row" data-preset-row>
                     <button type="button" class="pill " data-preset-index="0">稳健起步</button><button type="button" class="pill is-active" data-preset-index="1">标准计划</button><button type="button" class="pill " data-preset-index="2">加速投入 (+25%)</button>
                   </div>
                 </div>
-              
+
               <div class="action-bar">
                 <div class="action-group">
                   <button type="submit" class="glass-btn primary">重新计算</button>
@@ -231,18 +232,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>预计资产</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>目标资产</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="资产积累路径">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,159.6 L24.3,158.7 L48.7,157.1 L73.0,155.1 L97.4,152.7 L121.7,149.7 L146.1,146.3 L170.4,142.5 L194.8,138.2 L219.1,133.5 L243.5,128.4 L267.8,122.9 L292.2,117.0 L316.5,110.6 L340.9,103.9 L365.2,96.8 L389.6,89.3 L413.9,81.4 L438.3,73.2 L462.6,64.5 L487.0,55.5 L511.3,46.1 L535.7,36.4 L560.0,26.2 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,159.6 L24.3,158.7 L48.7,157.1 L73.0,155.1 L97.4,152.7 L121.7,149.7 L146.1,146.3 L170.4,142.5 L194.8,138.2 L219.1,133.5 L243.5,128.4 L267.8,122.9 L292.2,117.0 L316.5,110.6 L340.9,103.9 L365.2,96.8 L389.6,89.3 L413.9,81.4 L438.3,73.2 L462.6,64.5 L487.0,55.5 L511.3,46.1 L535.7,36.4 L560.0,26.2" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>第1年</span>
@@ -250,7 +251,7 @@
             <span>第24年</span>
           </div>
         </article>
-      
+
         <article class="chart-box">
           <div>
             <h3>退休缺口变化</h3>
@@ -258,18 +259,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>缺口</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>理想轨迹</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="退休缺口变化">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,159.8 L24.3,159.1 L48.7,158.1 L73.0,156.8 L97.4,155.1 L121.7,153.2 L146.1,150.9 L170.4,148.4 L194.8,145.5 L219.1,142.4 L243.5,139.0 L267.8,135.4 L292.2,131.4 L316.5,127.2 L340.9,122.8 L365.2,118.1 L389.6,113.1 L413.9,107.8 L438.3,102.4 L462.6,96.6 L487.0,90.6 L511.3,84.4 L535.7,77.9 L560.0,71.2 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,159.8 L24.3,159.1 L48.7,158.1 L73.0,156.8 L97.4,155.1 L121.7,153.2 L146.1,150.9 L170.4,148.4 L194.8,145.5 L219.1,142.4 L243.5,139.0 L267.8,135.4 L292.2,131.4 L316.5,127.2 L340.9,122.8 L365.2,118.1 L389.6,113.1 L413.9,107.8 L438.3,102.4 L462.6,96.6 L487.0,90.6 L511.3,84.4 L535.7,77.9 L560.0,71.2" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>第1年</span>
@@ -302,7 +303,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -322,7 +323,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -357,24 +358,24 @@
           <div class="insight-box"><strong>核心结论速读</strong><p>退休不是一个模糊的未来词，而是一个可以被量化、被拆解、被提前准备的财务目标。</p></div><div class="insight-box"><strong>最能打动用户的点</strong><p>它不是告诉用户“你要存很多钱”，而是告诉用户“还差多少、每个月该做什么”。</p></div><div class="insight-box"><strong>适合留存的原因</strong><p>退休规划是长期反复调整的主题，用户会因为收入变化、市场变化、家庭变化而反复回来重算。</p></div>
         </div>
         <div class="article-stack">
-          
+
             <article class="article-subcard">
               <h3>退休计算器为什么能提高用户留存</h3>
               <p>退休规划不是一次性动作，而是持续更新的个人项目。用户每次收入变化、资产变化、家庭结构变化，都会重新计算。对站点来说，这种工具天然具备更高的留存价值。</p>
-              
+
             </article>
-          
+
             <article class="article-subcard">
               <h3>如何把结果转化为行动</h3>
-              
+
               <ul><li>如果缺口较大，先调整每月储蓄额。</li><li>如果差距仍大，再考虑延长工作年限或降低退休支出。</li><li>定期复盘参数，而不是只算一次。</li></ul>
             </article>
-          
+
         </div>
       </section>
     </div>
 
-          
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -383,32 +384,32 @@
           </div>
         </div>
         <div class="faq-list">
-          
+
             <details class="faq-item" open>
               <summary>退休后收益率应该填多少？</summary>
               <p>建议更保守一些，因为退休后更重视稳定性和现金流，而不是高波动高收益。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>支出应该按现在的还是未来的？</summary>
               <p>可以先填当前月支出，系统会结合通胀做退休时点的估算。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>长期复利测算填多少年化收益率比较客观？</summary>
               <p>建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>基金费率或税费相差 0.5% 影响大吗？</summary>
               <p>在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。</p>
             </details>
-          
+
         </div>
       </section>
-    
 
-          
+
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -417,55 +418,13 @@
           </div>
         </div>
         <div class="calc-grid">
-          
-              <a class="calc-card" href="/zh/calculators/sip-compound/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">长期投资 / 定投</span>
-                  </div>
-                  <h3>定投复利计算器</h3>
-                  <p>把本金投入、复利收益、增长斜率与长期终值放在同一视图里清晰拆解。</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>含公式与敏感度对比表</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
-              <a class="calc-card" href="/zh/calculators/401k/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">投资理财</span>
-                  </div>
-                  <h3>401(k) 退休账户计算器</h3>
-                  <p>估算 401(k) 供款、雇主匹配和长期复利增长，适合美国职场退休规划。</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>含公式与敏感度对比表</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
-              <a class="calc-card" href="/zh/calculators/roth-ira/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">投资理财</span>
-                  </div>
-                  <h3>Roth IRA 计算器</h3>
-                  <p>估算 Roth IRA 长期供款和税后复利增长，适合英语国家用户做个人退休储蓄规划。</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>含公式与敏感度对比表</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
+
               <a class="calc-card" href="/zh/calculators/fire-retirement/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">投资理财</span>
                   </div>
-                  <h3>FIRE 退休计算器</h3>
+                  <h3>FIRE财务自由与4%法则退休计算器</h3>
                   <p>估算达到财务独立所需资产、当前差距以及按当前储蓄速度还需要多少年。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -473,10 +432,52 @@
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
+              <a class="calc-card" href="/zh/calculators/inflation/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">购买力</span>
+                  </div>
+                  <h3>通货膨胀与未来现金购买力折算计算器</h3>
+                  <p>让用户直观看到一笔钱未来还能买到多少，适合储蓄、教育和退休规划。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
+              <a class="calc-card" href="/zh/calculators/401k/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">投资理财</span>
+                  </div>
+                  <h3>401(k)退休账户与雇主匹配复利计算器</h3>
+                  <p>估算 401(k) 供款、雇主匹配和长期复利增长，适合美国职场退休规划。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
+              <a class="calc-card" href="/zh/calculators/roth-ira/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">投资理财</span>
+                  </div>
+                  <h3>Roth IRA免税退休金增长计算器</h3>
+                  <p>估算 Roth IRA 长期供款和税后复利增长，适合英语国家用户做个人退休储蓄规划。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
         </div>
       </section>
-    
+
         </div>
 
         <aside class="calc-side-col">
@@ -486,22 +487,27 @@
               <span class="status-pill"><span class="dot pulse"></span>实时</span>
             </h2>
             <div class="side-kpi-list" data-side-kpis>
-              
+
       <div class="side-kpi-item">
         <small>退休所需资产</small>
         <strong>¥4,738,402.34</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>预计退休时资产</small>
         <strong>¥5,242,665.51</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>资金缺口</small>
         <strong>¥0.00</strong>
       </div>
-    
+
+      <div class="side-kpi-item">
+        <small>距退休年数</small>
+        <strong>30</strong>
+      </div>
+
             </div>
             <p class="side-note" data-side-note>退休不是一个模糊的未来词，而是一个可以被量化、被拆解、被提前准备的财务目标。</p>
             <div class="disclaimer-box">
@@ -511,7 +517,7 @@
           </div>
         </aside>
       </div>
-    
+
       </main>
 
       <footer class="site-footer">
@@ -533,11 +539,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款与房贷摊销计算器</a>
-                <a href="/zh/calculators/prepayment/">提前还款划算度对比</a>
-                <a href="/zh/calculators/sip-compound/">定投复利增长模型</a>
-                <a href="/zh/calculators/401k/">401(k) 与退休金匹配</a>
-                <a href="/zh/calculators/profit-margin/">商业利润率与加价率</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与滚动计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
               </div>
             </div>
 
@@ -545,6 +547,7 @@
               <h3>方法论与站点合规</h3>
               <div class="site-footer__links">
                 <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/for-agents/">AI 与智能体指南</a>
                 <a href="/zh/about/">关于 CalcwiseHub</a>
                 <a href="/zh/privacy/">隐私与 Cookie 政策</a>
                 <a href="/zh/terms/">服务使用条款</a>

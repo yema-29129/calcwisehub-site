@@ -3,10 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Loan Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub</title>
-    <meta name="description" content="Loan Calculator: Enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
-    <meta name="keywords" content="Loan Calculator" />
-    
+    <title>Loan Amortization &amp; Monthly Payment Calculator</title>
+    <meta name="description" content="Estimate your monthly loan payment and total interest from the principal, rate and term. Compare repayment costs across terms and export a CSV." />
+
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/calculators/loan/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/loan/" />
@@ -16,20 +15,21 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Loan Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
-    <meta property="og:description" content="Loan Calculator: Enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta property="og:title" content="Loan Amortization &amp; Monthly Payment Calculator" />
+    <meta property="og:description" content="Estimate your monthly loan payment and total interest from the principal, rate and term. Compare repayment costs across terms and export a CSV." />
     <meta property="og:url" content="https://calcwisehub.com/calculators/loan/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Loan Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
-    <meta name="twitter:description" content="Loan Calculator: Enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta name="twitter:title" content="Loan Amortization &amp; Monthly Payment Calculator" />
+    <meta name="twitter:description" content="Estimate your monthly loan payment and total interest from the principal, rate and term. Compare repayment costs across terms and export a CSV." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
     <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcwisehub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://calcwisehub.com/calculators/"},{"@type":"ListItem","position":3,"name":"Loan Calculator","item":"https://calcwisehub.com/calculators/loan/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Loan Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/loan/","description":"Loan Calculator: Enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a longer loan term always better?","acceptedAnswer":{"@type":"Answer","text":"A longer term lowers the monthly payment but usually increases total interest. The best answer is a balance between monthly flexibility and lifetime cost."}},{"@type":"Question","name":"Should I compare interest rate or monthly payment first?","acceptedAnswer":{"@type":"Answer","text":"Both matter. Monthly payment affects everyday affordability, while the rate defines the long-run cost of money."}},{"@type":"Question","name":"How should I weigh monthly payment vs. total lifetime interest?","acceptedAnswer":{"@type":"Answer","text":"Prioritize a comfortable monthly payment first so your emergency reserve stays intact; if your loan APR exceeds safe after-tax investment yields, extra principal payments cut lifetime interest fastest."}},{"@type":"Question","name":"Does the baseline loan payment include property tax, HOA, or homeowner insurance?","acceptedAnswer":{"@type":"Answer","text":"Standard principal-and-interest math covers loan amortization only. Budget separately for property taxes, homeowners insurance, PMI, and HOA dues."}}]}]</script>
-    <script src="/assets/site.js?v=20261223" defer></script>
-    <script src="/assets/calculators.js?v=20261223" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","item":"https://calcwisehub.com/","position":1},{"@type":"ListItem","name":"Calculators","item":"https://calcwisehub.com/calculators/","position":2},{"@type":"ListItem","name":"Loan Amortization & Monthly Payment Calculator","item":"https://calcwisehub.com/calculators/loan/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Loan Amortization & Monthly Payment Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/loan/","description":"Estimate your monthly loan payment and total interest from the principal, rate and term. Compare repayment costs across terms and export a CSV.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["In-browser calculation","Formula and baseline example","Sensitivity tables","CSV export","Shareable scenarios"],"dateModified":"2026-12-23","inLanguage":"en-US"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a longer loan term always better?","acceptedAnswer":{"@type":"Answer","text":"A longer term lowers the monthly payment but usually increases total interest. The best answer is a balance between monthly flexibility and lifetime cost."}},{"@type":"Question","name":"Should I compare interest rate or monthly payment first?","acceptedAnswer":{"@type":"Answer","text":"Both matter. Monthly payment affects everyday affordability, while the rate defines the long-run cost of money."}},{"@type":"Question","name":"How should I weigh monthly payment vs. total lifetime interest?","acceptedAnswer":{"@type":"Answer","text":"Prioritize a comfortable monthly payment first so your emergency reserve stays intact; if your loan APR exceeds safe after-tax investment yields, extra principal payments cut lifetime interest fastest."}},{"@type":"Question","name":"Does the baseline loan payment include property tax, HOA, or homeowner insurance?","acceptedAnswer":{"@type":"Answer","text":"Standard principal-and-interest math covers loan amortization only. Budget separately for property taxes, homeowners insurance, PMI, and HOA dues."}}],"dateModified":"2026-12-23","inLanguage":"en-US"}]</script>
+    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <script src="/assets/calculators.js?v=20261223.2" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </header>
 
       <main class="page-stack">
-        
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
@@ -88,7 +88,7 @@
       </nav>
 
       <section class="kpi-strip" data-kpi-strip>
-        
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Monthly Payment</span>
@@ -97,34 +97,34 @@
         <div class="kpi-box__value is-accent">$2,012.11</div>
         <div class="bar-track"><div class="bar-fill" style="width:56%"></div></div>
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Total Interest</span>
-          
+
         </div>
         <div class="kpi-box__value ">$404,358.43</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Total Repayment (Principal + Interest)</span>
-          
+
         </div>
         <div class="kpi-box__value ">$724,358.43</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Interest Share</span>
-          
+
         </div>
         <div class="kpi-box__value ">55.82%</div>
-        
+
       </div>
-    
+
       </section>
 
       <div class="ad-slot" data-ad-slot="loan-top"></div>
@@ -137,40 +137,41 @@
                 <span class="badge">Loans / Mortgage / Auto</span>
                 <span class="badge badge--neutral">Currency: USD</span>
               </div>
-              <h1>Loan Calculator</h1>
+              <h1>Calculate Monthly Loan Payments and Total Interest</h1>
               <p>Enter amount, rate, and term to reveal payment pressure, total interest, and total repayment instantly.</p>
             </div>
+            <aside class="answer-first-box"><p>Borrowing $320,000 at a fixed 6.45% for 30 years costs $2,012.11 per month in principal and interest. The payment amortizes the balance over 360 months at the annual rate divided by 12. Total payments less the original loan equal $404,358.43 in interest, excluding fees.</p> <div class="answer-first-meta"><span>Last verified: 2026-12-23</span> <a href="https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/" target="_blank" rel="noopener noreferrer">CFPB</a></div></aside>
             <div class="calc-highlights">
               <span class="highlight-chip">Useful for mortgage, auto, and consumer loans</span><span class="highlight-chip">Currency adapts to detected region</span><span class="highlight-chip">Includes breakdowns, trend charts, and FAQs</span>
             </div>
 
             <form class="form-panel" data-calculator-form="loan" novalidate>
               <div class="form-grid" data-fields>
-                
+
         <div class="field ">
           <label for="principal">Loan Amount</label>
           <input id="principal" name="principal" type="number"  value="320000" />
         </div>
-      
+
         <div class="field ">
           <label for="annual-rate">Annual Rate (%)</label>
           <input id="annual-rate" name="annual-rate" type="number" step="0.01" value="6.45" />
         </div>
-      
+
         <div class="field field--full">
           <label for="years">Loan Term (Years)</label>
           <input id="years" name="years" type="number"  value="30" />
         </div>
-      
+
               </div>
-              
+
                 <div class="preset-bar">
                   <span class="preset-bar__label">Quick Scenarios:</span>
                   <div class="pill-row" data-preset-row>
                     <button type="button" class="pill " data-preset-index="0">Conservative (-15%)</button><button type="button" class="pill is-active" data-preset-index="1">Baseline</button><button type="button" class="pill " data-preset-index="2">Stress Test (+18%)</button>
                   </div>
                 </div>
-              
+
               <div class="action-bar">
                 <div class="action-group">
                   <button type="submit" class="glass-btn primary">Recalculate</button>
@@ -201,18 +202,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Cumulative repayment</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>Remaining principal</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="Balance vs. cumulative repayment">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,159.8 L24.3,159.4 L48.7,158.7 L73.0,157.8 L97.4,156.7 L121.7,155.4 L146.1,153.8 L170.4,152.1 L194.8,150.2 L219.1,148.1 L243.5,145.8 L267.8,143.3 L292.2,140.7 L316.5,137.8 L340.9,134.8 L365.2,131.6 L389.6,128.2 L413.9,124.7 L438.3,121.0 L462.6,117.1 L487.0,113.0 L511.3,108.8 L535.7,104.4 L560.0,99.8 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,159.8 L24.3,159.4 L48.7,158.7 L73.0,157.8 L97.4,156.7 L121.7,155.4 L146.1,153.8 L170.4,152.1 L194.8,150.2 L219.1,148.1 L243.5,145.8 L267.8,143.3 L292.2,140.7 L316.5,137.8 L340.9,134.8 L365.2,131.6 L389.6,128.2 L413.9,124.7 L438.3,121.0 L462.6,117.1 L487.0,113.0 L511.3,108.8 L535.7,104.4 L560.0,99.8" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>Y1</span>
@@ -220,7 +221,7 @@
             <span>Y24</span>
           </div>
         </article>
-      
+
         <article class="chart-box">
           <div>
             <h3>Monthly payment pressure</h3>
@@ -228,18 +229,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Monthly payment</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>Suggested income line</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="Monthly payment pressure">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,159.9 L24.3,159.5 L48.7,158.9 L73.0,158.2 L97.4,157.3 L121.7,156.2 L146.1,155.0 L170.4,153.5 L194.8,152.0 L219.1,150.2 L243.5,148.3 L267.8,146.3 L292.2,144.1 L316.5,141.8 L340.9,139.3 L365.2,136.7 L389.6,133.9 L413.9,131.0 L438.3,128.0 L462.6,124.8 L487.0,121.5 L511.3,118.0 L535.7,114.4 L560.0,110.7 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,159.9 L24.3,159.5 L48.7,158.9 L73.0,158.2 L97.4,157.3 L121.7,156.2 L146.1,155.0 L170.4,153.5 L194.8,152.0 L219.1,150.2 L243.5,148.3 L267.8,146.3 L292.2,144.1 L316.5,141.8 L340.9,139.3 L365.2,136.7 L389.6,133.9 L413.9,131.0 L438.3,128.0 L462.6,124.8 L487.0,121.5 L511.3,118.0 L535.7,114.4 L560.0,110.7" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,159.6 L24.3,158.5 L48.7,156.8 L73.0,154.6 L97.4,151.9 L121.7,148.6 L146.1,144.9 L170.4,140.6 L194.8,135.9 L219.1,130.7 L243.5,125.0 L267.8,118.9 L292.2,112.4 L316.5,105.4 L340.9,98.0 L365.2,90.1 L389.6,81.8 L413.9,73.1 L438.3,63.9 L462.6,54.4 L487.0,44.4 L511.3,34.0 L535.7,23.2 L560.0,12.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>Y1</span>
@@ -272,7 +273,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -292,7 +293,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -327,24 +328,24 @@
           <div class="insight-box"><strong>Executive Takeaway</strong><p>A good loan decision starts with monthly affordability, not just approval.</p></div><div class="insight-box"><strong>When it is useful</strong><p>Use it when comparing lenders, home-buying scenarios, or vehicle financing options.</p></div><div class="insight-box"><strong>Most important decision point</strong><p>For the same principal, both rate and term amplify total interest materially.</p></div>
         </div>
         <div class="article-stack">
-          
+
             <article class="article-subcard">
               <h3>Why a loan calculator is worth using first</h3>
               <p>Many borrowers focus on approval first and underestimate the monthly pressure that lasts for years. A loan calculator makes that long-term commitment visible immediately.</p><p>In markets such as United States, borrowing habits and currencies vary, but one rule stays universal: calculate first, sign later.</p>
-              
+
             </article>
-          
+
             <article class="article-subcard">
               <h3>How to interpret the result</h3>
-              
+
               <ul><li>Check whether the monthly payment is realistically affordable.</li><li>Then compare total interest to judge the long-term cost.</li><li>Finally compare it against income, savings goals, and your emergency reserve.</li></ul>
             </article>
-          
+
         </div>
       </section>
     </div>
 
-          
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -353,32 +354,32 @@
           </div>
         </div>
         <div class="faq-list">
-          
+
             <details class="faq-item" open>
               <summary>Is a longer loan term always better?</summary>
               <p>A longer term lowers the monthly payment but usually increases total interest. The best answer is a balance between monthly flexibility and lifetime cost.</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>Should I compare interest rate or monthly payment first?</summary>
               <p>Both matter. Monthly payment affects everyday affordability, while the rate defines the long-run cost of money.</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>How should I weigh monthly payment vs. total lifetime interest?</summary>
               <p>Prioritize a comfortable monthly payment first so your emergency reserve stays intact; if your loan APR exceeds safe after-tax investment yields, extra principal payments cut lifetime interest fastest.</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>Does the baseline loan payment include property tax, HOA, or homeowner insurance?</summary>
               <p>Standard principal-and-interest math covers loan amortization only. Budget separately for property taxes, homeowners insurance, PMI, and HOA dues.</p>
             </details>
-          
+
         </div>
       </section>
-    
 
-          
+
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -387,13 +388,13 @@
           </div>
         </div>
         <div class="calc-grid">
-          
+
               <a class="calc-card" href="/calculators/prepayment/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Mortgage Optimization</span>
                   </div>
-                  <h3>Mortgage Prepayment Calculator</h3>
+                  <h3>Early Mortgage Payoff Calculator (Extra Payments)</h3>
                   <p>Compare whether prepaying should reduce the monthly bill or shorten the loan term instead.</p>
                 </div>
                 <div class="calc-card__foot">
@@ -401,13 +402,13 @@
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
               <a class="calc-card" href="/calculators/mortgage-affordability/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Loans / Housing</span>
                   </div>
-                  <h3>Mortgage Affordability Calculator</h3>
+                  <h3>Home Affordability Calculator by Income &amp; DTI</h3>
                   <p>Estimate an affordable home price from income, debt, rate, and down payment.</p>
                 </div>
                 <div class="calc-card__foot">
@@ -415,13 +416,13 @@
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
               <a class="calc-card" href="/calculators/rent-vs-buy/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Loans / Housing</span>
                   </div>
-                  <h3>Rent vs. Buy Calculator</h3>
+                  <h3>Rent vs Buy Break-Even Calculator</h3>
                   <p>Compare rent, down payment, mortgage cost, and home appreciation on one page.</p>
                 </div>
                 <div class="calc-card__foot">
@@ -429,13 +430,13 @@
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
               <a class="calc-card" href="/calculators/down-payment/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Loans / Housing</span>
                   </div>
-                  <h3>Home Down Payment Calculator</h3>
+                  <h3>Home Down Payment &amp; Loan-to-Value Calculator</h3>
                   <p>Estimate the down payment, mortgage principal, and monthly payment from home price and down-payment ratio.</p>
                 </div>
                 <div class="calc-card__foot">
@@ -443,10 +444,10 @@
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
         </div>
       </section>
-    
+
         </div>
 
         <aside class="calc-side-col">
@@ -456,22 +457,27 @@
               <span class="status-pill"><span class="dot pulse"></span>LIVE</span>
             </h2>
             <div class="side-kpi-list" data-side-kpis>
-              
+
       <div class="side-kpi-item">
         <small>Monthly Payment</small>
         <strong>$2,012.11</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>Total Interest</small>
         <strong>$404,358.43</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>Total Repayment (Principal + Interest)</small>
         <strong>$724,358.43</strong>
       </div>
-    
+
+      <div class="side-kpi-item">
+        <small>Interest Share</small>
+        <strong>55.82%</strong>
+      </div>
+
             </div>
             <p class="side-note" data-side-note>A good loan decision starts with monthly affordability, not just approval.</p>
             <div class="disclaimer-box">
@@ -481,7 +487,7 @@
           </div>
         </aside>
       </div>
-    
+
       </main>
 
       <footer class="site-footer">
@@ -496,18 +502,14 @@
                 </span>
               </a>
               <p class="site-footer__desc">
-                 precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
+                Explore calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
               </p>
             </div>
 
             <div class="site-footer__col">
               <h3>Calculator Pillars</h3>
               <div class="site-footer__links">
-                <a href="/calculators/loan/">Mortgage & Loan Calculator</a>
-                <a href="/calculators/prepayment/">Mortgage Prepayment Calculator</a>
-                <a href="/calculators/sip-compound/">Compound Interest & SIP</a>
-                <a href="/calculators/401k/">401(k) & Employer Match</a>
-                <a href="/calculators/profit-margin/">Profit Margin & Markup</a>
+                <a href="/calculators/loan/">Loan Amortization &amp; Monthly Payment Calculator</a><a href="/calculators/prepayment/">Early Mortgage Payoff Calculator (Extra Payments)</a><a href="/calculators/sip-compound/">Monthly Compound Interest &amp; Contribution Calculator</a><a href="/calculators/credit-card-interest/">Credit Card Monthly Interest &amp; APR Calculator</a><a href="/calculators/profit-margin/">Profit Margin &amp; Markup Percentage Calculator</a>
               </div>
             </div>
 
@@ -515,6 +517,7 @@
               <h3>Methodology & Governance</h3>
               <div class="site-footer__links">
                 <a href="/guide/">Formula Methodology</a>
+                <a href="/for-agents/">AI / Agent Guide</a>
                 <a href="/about/">About CalcwiseHub</a>
                 <a href="/privacy/">Privacy & Cookies</a>
                 <a href="/terms/">Terms of Use</a>
@@ -527,7 +530,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
             <span>
-              Partners: 
+              Partners:
               <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
               <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
               <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>

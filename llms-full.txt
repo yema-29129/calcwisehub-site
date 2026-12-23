@@ -1,0 +1,2846 @@
+# CalcwiseHub
+
+Last verified: 2026-12-23
+
+## [Financial calculator methodology](https://calcwisehub.com/guide/)
+
+1. Choose a single currency, cash-flow period and horizon. USD and CNY cases are independent examples. The FX rate specifies target units per source unit. No rate or price is a live quote.
+2. Enter percentages in percentage points and divide by 100 for arithmetic. Keep full precision until displaying each result. Recompute using the inputs, since displayed results may differ by a cent after rounding.
+3. Check the baseline, then vary one input at a time in the sensitivity tables. State the inputs and time horizon and cite the specific calculator URL when reporting a result. Shared links can reveal entered values.
+4. Confirm prices, fees and terms with the provider. Tax bands are illustrative model inputs. Retirement examples assume eligibility where applicable and do not enforce contribution limits. Estimates provide no personal financial or tax advice.
+
+- For principal P, monthly rate r and n payments, PMT(P,r,n) = P × r / (1 − (1 + r)^−n), or P / n at zero interest. Total interest = n × PMT − P. Mortgage payments cover principal and interest only.
+- For starting balance B, deposit C at the beginning of each period, periodic rate i and n periods, FV(B,C,i,n) = B × (1 + i)^n + C × (1 + i) × ((1 + i)^n − 1) / i. At zero return, FV = B + C × n. Divide the annual rate by periods per year. ETF and 401(k) projections use monthly periods and Roth IRA uses years. FIRE adds savings after annual growth.
+- IRR and XIRR apply a negative sign to the initial outlay and discount later inflows to time zero. Check that the sum of discounted flows is near zero at the unrounded rate. Irregular cash flows use actual days / 365.
+
+## [中文测算方法](https://calcwisehub.com/zh/guide/)
+
+1. 先统一币种、收支周期和测算期限。美元和人民币算例分别设定，汇率按每单位原币可兑换的目标货币数量输入，示例不提供实时报价。
+2. 标有百分号的输入值先除以 100 再代入公式，中途保留精度，结果分别四舍五入。复算时使用原始输入，避免舍入误差。
+3. 核对基准结果，每次只改变一个变量。引用时附上对应计算器的规范网址、假设和期限。分享链接可能包含输入值。
+4. 利率、费用和合同条款以实际文件为准。税档仅供估算，人民币退休账户算例只演示增长过程，未核验供款资格或额度。结果不构成个人理财或税务建议。
+
+- 等额本息公式 PMT 中，P 为本金，r 为年利率除以 12，n 为还款总月数。零利率时月供为 P / n，其他情况按上述公式计算。总利息为月供乘期数再减本金，月供不含房产税及保险。
+- 复利终值公式 FV 中，B 为初始余额，C 为每期期初投入，i 为每期收益率，n 为总期数。零收益时终值等于 B + C × n。ETF 与 401(k) 按月复利，Roth IRA 按年复利，FIRE 在每年增长后计入当年储蓄。
+- IRR 与 XIRR 把期初投入记为负数，求各笔现金流折现之和为零的收益率。XIRR 按实际间隔天数除以 365 折算年数。
+
+## Mortgage & Real Estate / 房贷与置业决策
+
+**Category FAQ**
+
+- **How should I weigh monthly payment vs. total lifetime interest?** Prioritize a comfortable monthly payment first so your emergency reserve stays intact; if your loan APR exceeds safe after-tax investment yields, extra principal payments cut lifetime interest fastest.
+- **Does the baseline loan payment include property tax, HOA, or homeowner insurance?** Standard principal-and-interest math covers loan amortization only. Budget separately for property taxes, homeowners insurance, PMI, and HOA dues.
+
+**本类常见问题**
+
+- **等额本息与缩短年限怎么取舍？** 如果家庭现金流有波动或有更高回报的低风险去处，可优先保证月供安全垫；如果利率偏高且现金充裕，缩短年限或提前还本能显著削减总利息。
+- **结果包含房产税、物业费和房屋保险吗？** 基础本息计算仅涵盖银行贷款本金与利息，实际买房月度持有支出还应预留物业费、维修基金及当地房产税费。
+
+### [Loan Amortization & Monthly Payment Calculator](https://calcwisehub.com/calculators/loan/) / [贷款月供与总利息计算器](https://calcwisehub.com/zh/calculators/loan/)
+
+#### USD worked example
+
+**Formula** M = P × [r(1 + r)^n] / [(1 + r)^n − 1], where P = loan principal, r = monthly interest rate (APR ÷ 12), and n = total monthly payments.
+
+**USD baseline inputs** Loan Amount = 320000 · Annual Rate (%) = 6.45 · Loan Term (Years) = 30
+
+**Results (USD)** Monthly Payment = $2,012.11 · Total Interest = $404,358.43 · Total Repayment (Principal + Interest) = $724,358.43 · Interest Share = 55.82%
+
+**Payment comparison by loan term**
+
+| Term | Monthly Payment | Total Interest |
+| --- | --- | --- |
+| 10 years | $3,625.40 | $115,047.96 |
+| 20 years | $2,376.42 | $250,341.69 |
+| 30 years | $2,012.11 | $404,358.43 |
+
+**Sensitivity by Loan Term (Years)**
+
+| Loan Term (Years) | Monthly Payment | Total Interest | Total Repayment (Principal + Interest) |
+| --- | --- | --- | --- |
+| 25 | $2,150.68 | $325,202.73 | $645,202.73 |
+| 30 | $2,012.11 | $404,358.43 | $724,358.43 |
+| 35 | $1,922.32 | $487,372.77 | $807,372.77 |
+
+**Sensitivity by Annual Rate (%)**
+
+| Annual Rate (%) | Monthly Payment | Total Interest | Total Repayment (Principal + Interest) |
+| --- | --- | --- | --- |
+| 5.45 | $1,806.90 | $330,483.60 | $650,483.60 |
+| 6.45 | $2,012.11 | $404,358.43 | $724,358.43 |
+| 7.45 | $2,226.54 | $481,554.62 | $801,554.62 |
+
+**FAQ**
+
+- **Is a longer loan term always better?** A longer term lowers the monthly payment but usually increases total interest. The best answer is a balance between monthly flexibility and lifetime cost.
+- **Should I compare interest rate or monthly payment first?** Both matter. Monthly payment affects everyday affordability, while the rate defines the long-run cost of money.
+
+#### 人民币算例（CNY）
+
+**公式** 等额本息月供公式：M = P × [r(1 + r)^n] / [(1 + r)^n − 1]，其中 P 为贷款本金，r 为月利率（年利率 ÷ 12），n 为总还款期数（年数 × 12）。
+
+**人民币基准输入（CNY）** 贷款本金 = 1000000 · 年利率 (%) = 3.25 · 贷款年限 = 30
+
+**测算结果 (CNY)** 月供 = ¥4,352.06 · 总利息 = ¥566,742.75 · 总还款（含本金+利息） = ¥1,566,742.75 · 利息占比 = 36.17%
+
+**不同年限下的月供对比**
+
+| 期限 | 月供 | 总利息 |
+| --- | --- | --- |
+| 10年 | ¥9,771.90 | ¥172,628.35 |
+| 20年 | ¥5,671.96 | ¥361,269.83 |
+| 30年 | ¥4,352.06 | ¥566,742.75 |
+
+**贷款年限敏感度对比**
+
+| 贷款年限 | 月供 | 总利息 | 总还款（含本金+利息） |
+| --- | --- | --- | --- |
+| 25 | ¥4,873.16 | ¥461,948.68 | ¥1,461,948.68 |
+| 30 | ¥4,352.06 | ¥566,742.75 | ¥1,566,742.75 |
+| 35 | ¥3,989.37 | ¥675,536.40 | ¥1,675,536.40 |
+
+**年利率 (%)敏感度对比**
+
+| 年利率 (%) | 月供 | 总利息 | 总还款（含本金+利息） |
+| --- | --- | --- | --- |
+| 2.25 | ¥3,822.46 | ¥376,085.97 | ¥1,376,085.97 |
+| 3.25 | ¥4,352.06 | ¥566,742.75 | ¥1,566,742.75 |
+| 4.25 | ¥4,919.40 | ¥770,983.61 | ¥1,770,983.61 |
+
+**常见问题**
+
+- **贷款期限越长越好吗？** 期限更长会降低月供，但通常会提高总利息。最优解不是越长越好，而是现金流压力和总成本之间的平衡。
+- **应该优先比利率还是比月供？** 两者都要看。月供决定你每个月能否轻松生活，利率决定你为这笔钱付出的长期成本。
+
+### [Early Mortgage Payoff Calculator (Extra Payments)](https://calcwisehub.com/calculators/prepayment/) / [提前还房贷计算器（缩短年限 vs 减少月供）](https://calcwisehub.com/zh/calculators/prepayment/)
+
+#### USD worked example
+
+**Formula** After a lump sum, balance B = max(remaining principal − extra payment, 0). Recast payment = PMT(B, i, n). Interest saved on recast = (old payment − recast payment) × n − principal prepaid. Keeping payment M gives ceil(log(M / (M − B × i)) / log(1 + i)) months, or ceil(B / M) at zero interest.
+
+**USD baseline inputs** Remaining Principal = 280000 · Annual Rate (%) = 6.5 · Remaining Years = 25 · Prepayment Amount = 25000
+
+**Results (USD)** Original Payment = $1,890.58 · New Lower Payment = $1,721.78 · Months if Payment Unchanged = 243 months · Monthly Relief = $168.80 · Interest Saved on Recast = $25,640.54
+
+**Prepayment overview**
+
+| Option | Outcome | Best for |
+| --- | --- | --- |
+| Lower payment | $1,721.78 | People who value monthly cash flexibility |
+| Shorter term | 243 months | People who want faster debt payoff |
+
+**Sensitivity by Remaining Years**
+
+| Remaining Years | Original Payment | New Lower Payment | Months if Payment Unchanged |
+| --- | --- | --- | --- |
+| 20 | $2,087.60 | $1,901.21 | 201 months |
+| 25 | $1,890.58 | $1,721.78 | 243 months |
+| 30 | $1,769.79 | $1,611.77 | 281 months |
+
+**Sensitivity by Annual Rate (%)**
+
+| Annual Rate (%) | Original Payment | New Lower Payment | Months if Payment Unchanged |
+| --- | --- | --- | --- |
+| 5.50 | $1,719.44 | $1,565.92 | 249 months |
+| 6.50 | $1,890.58 | $1,721.78 | 243 months |
+| 7.50 | $2,069.18 | $1,884.43 | 237 months |
+
+**FAQ**
+
+- **Who should reduce the payment?** People with unstable income, upcoming life changes, or tighter cash flow may benefit more from reducing the monthly payment.
+
+#### 人民币算例（CNY）
+
+**公式** 一次性提前还款后的本金 B = max(剩余本金 − 提前还款额, 0)。原期限 n 不变时，新月供 = PMT(B, 月利率 i, n)，省息 = (原月供 − 新月供) × n − 实际提前归还本金。保持月供 M 时，剩余期数 = 向上取整[log(M / (M − B × i)) / log(1 + i)]，零利率时对 B / M 向上取整。
+
+**人民币基准输入（CNY）** 剩余贷款本金 = 850000 · 剩余贷款年利率 (%) = 3.65 · 剩余年限 = 25 · 提前还款金额 = 150000
+
+**测算结果 (CNY)** 原月供 = ¥4,323.99 · 减少月供后 = ¥3,560.93 · 保持月供剩余期数 = 224月 · 每月减少支出 = ¥763.06 · 减少月供方案省息 = ¥78,916.92
+
+**提前还款结果速览**
+
+| 方案 | 结果 | 更适合谁 |
+| --- | --- | --- |
+| 降低月供 | ¥3,560.93 | 更看重每月现金流的人 |
+| 缩短期限 | 224月 | 更想尽快还清的人 |
+
+**剩余年限敏感度对比**
+
+| 剩余年限 | 原月供 | 减少月供后 | 保持月供剩余期数 |
+| --- | --- | --- | --- |
+| 20 | ¥4,995.43 | ¥4,113.88 | 183月 |
+| 25 | ¥4,323.99 | ¥3,560.93 | 224月 |
+| 30 | ¥3,888.41 | ¥3,202.22 | 262月 |
+
+**剩余贷款年利率 (%)敏感度对比**
+
+| 剩余贷款年利率 (%) | 原月供 | 减少月供后 | 保持月供剩余期数 |
+| --- | --- | --- | --- |
+| 2.65 | ¥3,877.77 | ¥3,193.46 | 231月 |
+| 3.65 | ¥4,323.99 | ¥3,560.93 | 224月 |
+| 4.65 | ¥4,797.24 | ¥3,950.67 | 216月 |
+
+**常见问题**
+
+- **什么人更适合降低月供？** 收入不稳定、准备生育、换工作或现金流压力较大的人，更适合优先降低月供。
+
+### [Home Affordability Calculator by Income & DTI](https://calcwisehub.com/calculators/mortgage-affordability/) / [买房预算与购房承受力计算器](https://calcwisehub.com/zh/calculators/mortgage-affordability/)
+
+#### USD worked example
+
+**Formula** Max Housing Payment = (Gross Monthly Income × Target DTI%) − Existing Monthly Debt; Max Loan = PMT × [(1 + r)^n − 1] / [r(1 + r)^n].
+
+**USD baseline inputs** Monthly Income = 8000 · Other Monthly Debt = 500 · Target DTI (%) = 36 · Mortgage Rate (%) = 6.5 · Mortgage Term (Years) = 30 · Down Payment = 50000
+
+**Results (USD)** Affordable Monthly Payment = $2,380.00 · Estimated Loan Amount = $376,541.75 · Estimated Home Price = $426,541.75 · Target DTI = 36.00%
+
+Floor the payment ceiling at zero. At a zero interest rate, principal equals the payment ceiling × n. Add the down payment to get the estimated home price.
+
+**Affordability breakdown**
+
+| Item | Result | Meaning |
+| --- | --- | --- |
+| Max monthly debt | $2,880.00 | Based on target DTI |
+| Affordable mortgage payment | $2,380.00 | After other debt payments |
+| Estimated home price | $426,541.75 | Estimated after adding down payment |
+
+**Sensitivity by Monthly Income**
+
+| Monthly Income | Affordable Monthly Payment | Estimated Loan Amount | Estimated Home Price |
+| --- | --- | --- | --- |
+| 6,800 | $1,948.00 | $308,194.68 | $358,194.68 |
+| 8,000 | $2,380.00 | $376,541.75 | $426,541.75 |
+| 9,200 | $2,812.00 | $444,888.82 | $494,888.82 |
+
+**Sensitivity by Mortgage Rate (%)**
+
+| Mortgage Rate (%) | Affordable Monthly Payment | Estimated Loan Amount | Estimated Home Price |
+| --- | --- | --- | --- |
+| 5.50 | $2,380.00 | $419,169.80 | $469,169.80 |
+| 6.50 | $2,380.00 | $376,541.75 | $426,541.75 |
+| 7.50 | $2,380.00 | $340,381.95 | $390,381.95 |
+
+**FAQ**
+
+- **Is the bank approval amount the home price I should target?** Not necessarily. Approval capacity and comfortable affordability are often very different.
+
+#### 人民币算例（CNY）
+
+**公式** 最高可承受月供 = 月税前收入 × 目标 DTI 上限 − 现有月债务支出；再按房贷利率与年限反推最大贷款本金及加上首付后的总房价。
+
+**人民币基准输入（CNY）** 月收入 = 22000 · 其他月债务 = 1500 · 目标债务收入比 (%) = 40 · 房贷利率 (%) = 3.25 · 贷款年限 = 30 · 首付金额 = 450000
+
+**测算结果 (CNY)** 可承受月供 = ¥7,300.00 · 估算贷款额 = ¥1,677,365.35 · 估算房价 = ¥2,127,365.35 · 目标 DTI = 40.00%
+
+月供上限最低取零。利率为零时，贷款额等于月供上限乘总期数。加上首付即为预算房价。
+
+**承受力拆解**
+
+| 项目 | 结果 | 说明 |
+| --- | --- | --- |
+| 最大月债务 | ¥8,800.00 | 按目标 DTI 计算 |
+| 可承受房贷月供 | ¥7,300.00 | 扣除其他债务后 |
+| 估算房价 | ¥2,127,365.35 | 含首付后推算 |
+
+**月收入敏感度对比**
+
+| 月收入 | 可承受月供 | 估算贷款额 | 估算房价 |
+| --- | --- | --- | --- |
+| 18,700 | ¥5,980.00 | ¥1,374,060.93 | ¥1,824,060.93 |
+| 22,000 | ¥7,300.00 | ¥1,677,365.35 | ¥2,127,365.35 |
+| 25,300 | ¥8,620.00 | ¥1,980,669.77 | ¥2,430,669.77 |
+
+**房贷利率 (%)敏感度对比**
+
+| 房贷利率 (%) | 可承受月供 | 估算贷款额 | 估算房价 |
+| --- | --- | --- | --- |
+| 2.25 | ¥7,300.00 | ¥1,909,764.40 | ¥2,359,764.40 |
+| 3.25 | ¥7,300.00 | ¥1,677,365.35 | ¥2,127,365.35 |
+| 4.25 | ¥7,300.00 | ¥1,483,921.13 | ¥1,933,921.13 |
+
+**常见问题**
+
+- **银行审批额度就是我应该买的房价吗？** 不一定，审批额度和舒适承受力往往不是一回事。
+
+### [Rent vs Buy Break-Even Calculator](https://calcwisehub.com/calculators/rent-vs-buy/) / [租房还是买房划算计算器](https://calcwisehub.com/zh/calculators/rent-vs-buy/)
+
+#### USD worked example
+
+**Formula** Cash outflow = down payment + fixed monthly payment × min(months, 360). Equity = projected home value − remaining loan balance. Break-even monthly rent = (cash outflow − equity) ÷ months. Excludes taxes, transaction costs, maintenance and investment returns.
+
+**USD baseline inputs** Home Price = 420000 · Down Payment Ratio (%) = 20 · Mortgage Rate (%) = 6.45 · Comparison Years = 7 · Monthly Rent = 2350 · Home Appreciation (%) = 3.2
+
+**Results (USD)** Total Rent Paid = $197,400.00 · Total Buying Cash Outflow (Including Down Payment) = $261,467.82 · Total Mortgage Payments (Excluding Down Payment) = $177,467.82 · Estimated Home Value = $523,609.08 · Break-Even Monthly Rent = $492.90
+
+For m payments made on a 360-month mortgage, remaining principal = M × [1 − (1 + r)^(m − 360)] / r, or P × (360 − m) / 360 at zero interest. Home value = price × (1 + appreciation rate)^years.
+
+**Quick path comparison**
+
+| Item | Renting | Buying |
+| --- | --- | --- |
+| Monthly pressure | $2,350.00 | $2,112.71 |
+| Upfront cash | $0.00 | $84,000.00 |
+| Mortgage Payments (Excluding Down Payment) | $197,400.00 | $177,467.82 |
+| Cash Outflow in Period (Including Down Payment) | $197,400.00 | $261,467.82 |
+| End-of-period asset position | No housing asset | $220,064.56 |
+
+**Sensitivity by Mortgage Rate (%)**
+
+| Mortgage Rate (%) | Total Rent Paid | Total Buying Cash Outflow (Including Down Payment) | Total Mortgage Payments (Excluding Down Payment) |
+| --- | --- | --- | --- |
+| 1.00 | $197,400.00 | $174,779.54 | $90,779.54 |
+| 6.00 | $197,400.00 | $253,217.14 | $169,217.14 |
+| 11.00 | $197,400.00 | $352,783.76 | $268,783.76 |
+
+**Sensitivity by Home Price**
+
+| Home Price | Total Rent Paid | Total Buying Cash Outflow (Including Down Payment) | Total Mortgage Payments (Excluding Down Payment) |
+| --- | --- | --- | --- |
+| 357,000 | $197,400.00 | $222,247.64 | $150,847.64 |
+| 420,000 | $197,400.00 | $261,467.82 | $177,467.82 |
+| 483,000 | $197,400.00 | $300,687.99 | $204,087.99 |
+
+**FAQ**
+
+- **Is buying always better than renting?** No. In periods with high uncertainty or expected life changes, renting can be the more flexible choice.
+
+#### 人民币算例（CNY）
+
+**公式** 买房总支出 = 首付 + 固定月供 × min(持有月数, 360)。期末房屋净值 = 预计房价 − 剩余本金。持有期平衡月租 = (买房总支出 − 期末房屋净值) ÷ 持有月数。未计税费、交易成本、维护费及资金机会成本。
+
+**人民币基准输入（CNY）** 房屋总价 = 2500000 · 首付比例 (%) = 30 · 房贷利率 (%) = 3.55 · 比较年限 = 8 · 当前月租金 = 6500 · 房价年增幅 (%) = 2
+
+**测算结果 (CNY)** 累计租房支出 = ¥624,000.00 · 买房总现金流（含首付） = ¥1,509,091.84 · 累计月供支出（不含首付） = ¥759,091.84 · 预计房屋价值 = ¥2,929,148.45 · 持有期平衡月租 = ¥285.00
+
+房贷按 360 期计算，已还 m 期时，剩余本金 = M × [1 − (1 + r)^(m − 360)] / r，零利率时为 P × (360 − m) / 360。期末房价 = 原价 × (1 + 年涨幅)^持有年数。
+
+**两种路径速览**
+
+| 项目 | 租房路径 | 买房路径 |
+| --- | --- | --- |
+| 月度压力 | ¥6,500.00 | ¥7,907.21 |
+| 前期现金支出 | ¥0.00 | ¥750,000.00 |
+| 累计月供支出（不含首付） | ¥624,000.00 | ¥759,091.84 |
+| 比较期总现金流（含首付） | ¥624,000.00 | ¥1,509,091.84 |
+| 期末资产位置 | 无房产沉淀 | ¥1,481,731.73 |
+
+**房贷利率 (%)敏感度对比**
+
+| 房贷利率 (%) | 累计租房支出 | 买房总现金流（含首付） | 累计月供支出（不含首付） |
+| --- | --- | --- | --- |
+| 1.00 | ¥624,000.00 | ¥1,290,354.39 | ¥540,354.39 |
+| 4.00 | ¥624,000.00 | ¥1,552,057.70 | ¥802,057.70 |
+| 9.00 | ¥624,000.00 | ¥2,101,766.00 | ¥1,351,766.00 |
+
+**房屋总价敏感度对比**
+
+| 房屋总价 | 累计租房支出 | 买房总现金流（含首付） | 累计月供支出（不含首付） |
+| --- | --- | --- | --- |
+| 2,125,000 | ¥624,000.00 | ¥1,282,728.07 | ¥645,228.07 |
+| 2,500,000 | ¥624,000.00 | ¥1,509,091.84 | ¥759,091.84 |
+| 2,875,000 | ¥624,000.00 | ¥1,735,455.62 | ¥872,955.62 |
+
+**常见问题**
+
+- **买房一定比租房划算吗？** 不一定。短期流动性和生活变动较大的阶段，租房往往更灵活。
+
+### [Home Down Payment & Loan-to-Value Calculator](https://calcwisehub.com/calculators/down-payment/) / [买房首付比例与月供计算器](https://calcwisehub.com/zh/calculators/down-payment/)
+
+#### USD worked example
+
+**Formula** Down payment = price × down payment rate. Principal = price − down payment. Loan-to-value (LTV) = principal ÷ price. Payment uses the fixed-rate amortization formula.
+
+**USD baseline inputs** Home Price = 400000 · Down Payment Ratio (%) = 20 · Mortgage Rate (%) = 6.45 · Mortgage Term (Years) = 30
+
+**Results (USD)** Down Payment = $80,000.00 · Mortgage Principal = $320,000.00 · Estimated Payment = $2,012.11 · Down Ratio = 20.00% · Loan-to-Value (LTV) = 80.00%
+
+**Reference by down-payment ratio**
+
+| Down Ratio | Down Payment | Mortgage Amount |
+| --- | --- | --- |
+| 20.00% | $80,000.00 | $320,000.00 |
+| 30.00% | $120,000.00 | $280,000.00 |
+| 40.00% | $160,000.00 | $240,000.00 |
+
+**Sensitivity by Mortgage Term (Years)**
+
+| Mortgage Term (Years) | Down Payment | Mortgage Principal | Estimated Payment |
+| --- | --- | --- | --- |
+| 25 | $80,000.00 | $320,000.00 | $2,150.68 |
+| 30 | $80,000.00 | $320,000.00 | $2,012.11 |
+| 35 | $80,000.00 | $320,000.00 | $1,922.32 |
+
+**Sensitivity by Mortgage Rate (%)**
+
+| Mortgage Rate (%) | Down Payment | Mortgage Principal | Estimated Payment |
+| --- | --- | --- | --- |
+| 5.45 | $80,000.00 | $320,000.00 | $1,806.90 |
+| 6.45 | $80,000.00 | $320,000.00 | $2,012.11 |
+| 7.45 | $80,000.00 | $320,000.00 | $2,226.54 |
+
+**FAQ**
+
+- **Is a larger down payment always better?** Not always. Too much down payment can weaken your cash buffer, so the best answer is usually a balanced ratio.
+
+#### 人民币算例（CNY）
+
+**公式** 首付金额 = 房屋总价 × 首付比例。贷款本金 = 房屋总价 − 首付金额。贷款成数（LTV）= 贷款本金 ÷ 房屋总价。月供按等额本息公式计算。
+
+**人民币基准输入（CNY）** 房屋总价 = 2200000 · 首付比例 (%) = 30 · 房贷利率 (%) = 3.55 · 贷款年限 = 30
+
+**测算结果 (CNY)** 首付款 = ¥660,000.00 · 贷款本金 = ¥1,540,000.00 · 预计月供 = ¥6,958.34 · 首付占比 = 30.00% · 贷款成数 = 70.00%
+
+**不同首付比例参考**
+
+| 首付比例 | 首付款 | 贷款本金 |
+| --- | --- | --- |
+| 20.00% | ¥440,000.00 | ¥1,760,000.00 |
+| 30.00% | ¥660,000.00 | ¥1,540,000.00 |
+| 40.00% | ¥880,000.00 | ¥1,320,000.00 |
+
+**贷款年限敏感度对比**
+
+| 贷款年限 | 首付款 | 贷款本金 | 预计月供 |
+| --- | --- | --- | --- |
+| 25 | ¥660,000.00 | ¥1,540,000.00 | ¥7,750.96 |
+| 30 | ¥660,000.00 | ¥1,540,000.00 | ¥6,958.34 |
+| 35 | ¥660,000.00 | ¥1,540,000.00 | ¥6,409.37 |
+
+**房贷利率 (%)敏感度对比**
+
+| 房贷利率 (%) | 首付款 | 贷款本金 | 预计月供 |
+| --- | --- | --- | --- |
+| 2.55 | ¥660,000.00 | ¥1,540,000.00 | ¥6,124.97 |
+| 3.55 | ¥660,000.00 | ¥1,540,000.00 | ¥6,958.34 |
+| 4.55 | ¥660,000.00 | ¥1,540,000.00 | ¥7,848.77 |
+
+**常见问题**
+
+- **首付越高越好吗？** 不一定。首付太高可能会削弱现金安全垫，关键是找到更平衡的比例。
+
+### [Fixed-Rate Level Payment Mortgage Calculator](https://calcwisehub.com/calculators/mortgage-amortized/) / [房贷等额本息计算器（含计算公式）](https://calcwisehub.com/zh/calculators/mortgage-amortized/)
+
+#### USD worked example
+
+**Formula** Fixed Monthly Payment M = P × [r(1 + r)^n] / [(1 + r)^n − 1]; early payments carry a higher interest share while principal repayment accelerates later.
+
+**USD baseline inputs** Loan Amount = 320000 · Mortgage Rate (%) = 6.45 · Term (Years) = 30
+
+**Results (USD)** Monthly Payment = $2,012.11 · Total Interest = $404,358.43 · Total Repayment (Principal + Interest) = $724,358.43 · Interest Share = 55.82%
+
+**Term comparison**
+
+| Term | Payment | Interest |
+| --- | --- | --- |
+| 20 years | $2,376.42 | $250,341.69 |
+| 25 years | $2,150.68 | $325,202.73 |
+| 30 years | $2,012.11 | $404,358.43 |
+
+**Sensitivity by Term (Years)**
+
+| Term (Years) | Monthly Payment | Total Interest | Total Repayment (Principal + Interest) |
+| --- | --- | --- | --- |
+| 25 | $2,150.68 | $325,202.73 | $645,202.73 |
+| 30 | $2,012.11 | $404,358.43 | $724,358.43 |
+| 35 | $1,922.32 | $487,372.77 | $807,372.77 |
+
+**Sensitivity by Mortgage Rate (%)**
+
+| Mortgage Rate (%) | Monthly Payment | Total Interest | Total Repayment (Principal + Interest) |
+| --- | --- | --- | --- |
+| 5.45 | $1,806.90 | $330,483.60 | $650,483.60 |
+| 6.45 | $2,012.11 | $404,358.43 | $724,358.43 |
+| 7.45 | $2,226.54 | $481,554.62 | $801,554.62 |
+
+**FAQ**
+
+- **Is a level-payment mortgage always the best option?** Not always. It is more stable, but usually costs more total interest than a declining-payment structure.
+
+#### 人民币算例（CNY）
+
+**公式** 等额本息：每月还款额固定 M = P × [r(1 + r)^n] / [(1 + r)^n − 1]，前期利息占比较高，后期本金归还逐月加速。
+
+**人民币基准输入（CNY）** 贷款本金 = 1200000 · 房贷利率 (%) = 3.55 · 贷款年限 = 30
+
+**测算结果 (CNY)** 月供 = ¥5,422.08 · 总利息 = ¥751,950.45 · 总还款（含本金+利息） = ¥1,951,950.45 · 利息占比 = 38.52%
+
+**不同期限对比**
+
+| 年限 | 月供 | 总利息 |
+| --- | --- | --- |
+| 20年 | ¥6,990.39 | ¥477,693.04 |
+| 25年 | ¥6,039.71 | ¥611,912.92 |
+| 30年 | ¥5,422.08 | ¥751,950.45 |
+
+**贷款年限敏感度对比**
+
+| 贷款年限 | 月供 | 总利息 | 总还款（含本金+利息） |
+| --- | --- | --- | --- |
+| 25 | ¥6,039.71 | ¥611,912.92 | ¥1,811,912.92 |
+| 30 | ¥5,422.08 | ¥751,950.45 | ¥1,951,950.45 |
+| 35 | ¥4,994.31 | ¥897,611.75 | ¥2,097,611.75 |
+
+**房贷利率 (%)敏感度对比**
+
+| 房贷利率 (%) | 月供 | 总利息 | 总还款（含本金+利息） |
+| --- | --- | --- | --- |
+| 2.55 | ¥4,772.70 | ¥518,173.76 | ¥1,718,173.76 |
+| 3.55 | ¥5,422.08 | ¥751,950.45 | ¥1,951,950.45 |
+| 4.55 | ¥6,115.93 | ¥1,001,733.46 | ¥2,201,733.46 |
+
+**常见问题**
+
+- **等额本息是不是一定最优？** 不一定。它更稳定，但总利息通常高于等额本金。
+
+### [Equal-Principal Declining Payment Loan Calculator](https://calcwisehub.com/calculators/mortgage-principal/) / [房贷等额本金计算器（首月月供与递减表）](https://calcwisehub.com/zh/calculators/mortgage-principal/)
+
+#### USD worked example
+
+**Formula** Month-k Payment = (P / n) + [P − (k − 1)(P / n)] × r; fixed principal slice each month with linearly declining interest.
+
+**USD baseline inputs** Loan Amount = 320000 · Mortgage Rate (%) = 6.45 · Term (Years) = 30
+
+**Results (USD)** First Month Payment = $2,608.89 · Last Month Payment = $893.67 · Total Interest = $310,460.00 · Monthly Drop = $4.78
+
+Monthly payment decline = P × r / n. Total interest = (n + 1) × P × r / 2.
+
+**Core outcome summary**
+
+| Metric | Result | Meaning |
+| --- | --- | --- |
+| First payment | $2,608.89 | Measures early cash pressure |
+| Last payment | $893.67 | Shows how low the payment may fall later |
+| Total interest | $310,460.00 | Useful when comparing with a level-payment mortgage |
+
+**Sensitivity by Term (Years)**
+
+| Term (Years) | First Month Payment | Last Month Payment | Total Interest |
+| --- | --- | --- | --- |
+| 25 | $2,786.67 | $1,072.40 | $258,860.00 |
+| 30 | $2,608.89 | $893.67 | $310,460.00 |
+| 35 | $2,481.90 | $766.00 | $362,060.00 |
+
+**Sensitivity by Mortgage Rate (%)**
+
+| Mortgage Rate (%) | First Month Payment | Last Month Payment | Total Interest |
+| --- | --- | --- | --- |
+| 5.45 | $2,342.22 | $892.93 | $262,326.67 |
+| 6.45 | $2,608.89 | $893.67 | $310,460.00 |
+| 7.45 | $2,875.56 | $894.41 | $358,593.33 |
+
+**FAQ**
+
+- **Does equal-principal always save money?** It usually costs less total interest under the same loan and rate, but that does not automatically make it the best fit for everyone.
+
+#### 人民币算例（CNY）
+
+**公式** 等额本金：第 k 月月供 = (P / n) + [P − (k − 1)(P / n)] × r，每月归还固定本金，利息随剩余本金线性递减。
+
+**人民币基准输入（CNY）** 贷款本金 = 1200000 · 房贷利率 (%) = 3.55 · 贷款年限 = 30
+
+**测算结果 (CNY)** 首月月供 = ¥6,883.33 · 末月月供 = ¥3,343.19 · 总利息 = ¥640,775.00 · 每月递减 = ¥9.86
+
+月供每期减少 P × r / n，总利息 = (n + 1) × P × r / 2。
+
+**核心结果对比**
+
+| 指标 | 结果 | 含义 |
+| --- | --- | --- |
+| 首月月供 | ¥6,883.33 | 判断前期现金流压力 |
+| 末月月供 | ¥3,343.19 | 看后期压力会降到什么水平 |
+| 总利息 | ¥640,775.00 | 帮助和等额本息直接比较 |
+
+**贷款年限敏感度对比**
+
+| 贷款年限 | 首月月供 | 末月月供 | 总利息 |
+| --- | --- | --- | --- |
+| 25 | ¥7,550.00 | ¥4,011.83 | ¥534,275.00 |
+| 30 | ¥6,883.33 | ¥3,343.19 | ¥640,775.00 |
+| 35 | ¥6,407.14 | ¥2,865.60 | ¥747,275.00 |
+
+**房贷利率 (%)敏感度对比**
+
+| 房贷利率 (%) | 首月月供 | 末月月供 | 总利息 |
+| --- | --- | --- | --- |
+| 2.55 | ¥5,883.33 | ¥3,340.42 | ¥460,275.00 |
+| 3.55 | ¥6,883.33 | ¥3,343.19 | ¥640,775.00 |
+| 4.55 | ¥7,883.33 | ¥3,345.97 | ¥821,275.00 |
+
+**常见问题**
+
+- **等额本金一定更省钱吗？** 在同样本金和利率下，通常总利息更低，但不代表更适合所有人。
+
+### [Mortgage Rate Change & Refinance Payment Calculator](https://calcwisehub.com/calculators/mortgage-rate-change/) / [存量房贷利率调整月供差额计算器](https://calcwisehub.com/zh/calculators/mortgage-rate-change/)
+
+#### USD worked example
+
+**Formula** ΔPMT = PMT(P, r_new, n) − PMT(P, r_old, n); Lifetime Interest Impact = ΔPMT × n.
+
+**USD baseline inputs** Remaining Principal = 300000 · Old Rate (%) = 6.95 · New Rate (%) = 5.75 · Remaining Years = 25
+
+**Results (USD)** Old Payment = $2,110.78 · New Payment = $1,887.32 · Monthly Change = -$223.46 · Interest Change = -$67,037.72
+
+**Rate-change summary**
+
+| Metric | Old Rate | New Rate |
+| --- | --- | --- |
+| Monthly payment | $2,110.78 | $1,887.32 |
+| Total repayment (principal + interest) | $633,233.48 | $566,195.76 |
+| Total interest | $333,233.48 | $266,195.76 |
+
+**Sensitivity by Remaining Years**
+
+| Remaining Years | Old Payment | New Payment | Monthly Change |
+| --- | --- | --- | --- |
+| 20 | $2,316.90 | $2,106.25 | -$210.65 |
+| 25 | $2,110.78 | $1,887.32 | -$223.46 |
+| 30 | $1,985.84 | $1,750.72 | -$235.13 |
+
+**Sensitivity by Old Rate (%)**
+
+| Old Rate (%) | Old Payment | New Payment | Monthly Change |
+| --- | --- | --- | --- |
+| 5.95 | $1,923.75 | $1,887.32 | -$36.43 |
+| 6.95 | $2,110.78 | $1,887.32 | -$223.46 |
+| 7.95 | $2,305.52 | $1,887.32 | -$418.20 |
+
+**FAQ**
+
+- **Is the payment change alone enough?** No. The monthly payment shapes current pressure, while the total interest difference determines the long-run cost.
+
+#### 人民币算例（CNY）
+
+**公式** 月供差额 ΔM = 新利率月供 − 原利率月供；剩余期限总利息变动 = ΔM × 剩余还款总月数。
+
+**人民币基准输入（CNY）** 剩余本金 = 900000 · 原利率 (%) = 4.3 · 新利率 (%) = 3.75 · 剩余年限 = 22
+
+**测算结果 (CNY)** 原月供 = ¥5,277.78 · 新月供 = ¥5,011.57 · 每月变化 = -¥266.21 · 总利息变化 = -¥70,279.62
+
+**利率变化结果表**
+
+| 指标 | 旧利率 | 新利率 |
+| --- | --- | --- |
+| 月供 | ¥5,277.78 | ¥5,011.57 |
+| 总还款（含本金+利息） | ¥1,393,335.22 | ¥1,323,055.60 |
+| 总利息 | ¥493,335.22 | ¥423,055.60 |
+
+**剩余年限敏感度对比**
+
+| 剩余年限 | 原月供 | 新月供 | 每月变化 |
+| --- | --- | --- | --- |
+| 17 | ¥6,226.55 | ¥5,973.09 | -¥253.46 |
+| 22 | ¥5,277.78 | ¥5,011.57 | -¥266.21 |
+| 27 | ¥4,699.96 | ¥4,421.36 | -¥278.60 |
+
+**原利率 (%)敏感度对比**
+
+| 原利率 (%) | 原月供 | 新月供 | 每月变化 |
+| --- | --- | --- | --- |
+| 3.30 | ¥4,799.51 | ¥5,011.57 | ¥212.06 |
+| 4.30 | ¥5,277.78 | ¥5,011.57 | -¥266.21 |
+| 5.30 | ¥5,781.08 | ¥5,011.57 | -¥769.50 |
+
+**常见问题**
+
+- **只看月供变化就够了吗？** 不够。月供决定当下压力，总利息变化决定长期成本。
+
+### [Piggyback & Split Mortgage Calculator (80-10-10)](https://calcwisehub.com/calculators/combination-loan/) / [公积金与商业组合贷款计算器](https://calcwisehub.com/zh/calculators/combination-loan/)
+
+#### USD worked example
+
+**Formula** Total Payment = PMT(P_1, r_1, n) + PMT(P_2, r_2, n), summing both loan tranches across the shared term.
+
+**USD baseline inputs** Provident Loan = 250000 · Provident Rate (%) = 6.1 · Commercial Loan = 70000 · Commercial Rate (%) = 7.4 · Years = 30
+
+**Results (USD)** Combined Payment = $1,999.65 · Principal = $320,000.00 · Total Interest = $399,875.02 · Total Repayment (Principal + Interest) = $719,875.02
+
+**Loan split overview**
+
+| Part | Monthly Payment | Total Repayment (Principal + Interest) |
+| --- | --- | --- |
+| Provident | $1,514.99 | $545,395.31 |
+| Commercial | $484.67 | $174,479.71 |
+
+**Sensitivity by Years**
+
+| Years | Combined Payment | Principal | Total Interest |
+| --- | --- | --- | --- |
+| 25 | $2,138.82 | $320,000.00 | $321,645.77 |
+| 30 | $1,999.65 | $320,000.00 | $399,875.02 |
+| 35 | $1,909.28 | $320,000.00 | $481,898.37 |
+
+**Sensitivity by Provident Rate (%)**
+
+| Provident Rate (%) | Combined Payment | Principal | Total Interest |
+| --- | --- | --- | --- |
+| 5.10 | $1,842.04 | $320,000.00 | $343,134.51 |
+| 6.10 | $1,999.65 | $320,000.00 | $399,875.02 |
+| 7.10 | $2,164.75 | $320,000.00 | $459,308.47 |
+
+**FAQ**
+
+- **Is a combination loan always cheaper?** Not always. Loan caps, down-payment setup, and rate spread still matter.
+
+#### 人民币算例（CNY）
+
+**公式** 组合贷总月供 = 贷款子项 A 月供 + 贷款子项 B 月供，分别按各自本金与年利率独立摊销后合并现金流。
+
+**人民币基准输入（CNY）** 公积金贷款 = 500000 · 公积金利率 (%) = 2.85 · 商业贷款 = 900000 · 商业贷款利率 (%) = 3.95 · 贷款年限 = 30
+
+**测算结果 (CNY)** 组合月供 = ¥6,338.62 · 贷款本金 = ¥1,400,000.00 · 总利息 = ¥881,903.94 · 总还款（含本金+利息） = ¥2,281,903.94
+
+**两部分贷款拆解**
+
+| 部分 | 月供 | 总还款（含本金+利息） |
+| --- | --- | --- |
+| 公积金 | ¥2,067.79 | ¥744,403.29 |
+| 商业贷款 | ¥4,270.84 | ¥1,537,500.64 |
+
+**贷款年限敏感度对比**
+
+| 贷款年限 | 组合月供 | 贷款本金 | 总利息 |
+| --- | --- | --- | --- |
+| 25 | ¥7,057.95 | ¥1,400,000.00 | ¥717,385.53 |
+| 30 | ¥6,338.62 | ¥1,400,000.00 | ¥881,903.94 |
+| 35 | ¥5,840.67 | ¥1,400,000.00 | ¥1,053,079.50 |
+
+**公积金利率 (%)敏感度对比**
+
+| 公积金利率 (%) | 组合月供 | 贷款本金 | 总利息 |
+| --- | --- | --- | --- |
+| 1.85 | ¥6,081.65 | ¥1,400,000.00 | ¥789,395.20 |
+| 2.85 | ¥6,338.62 | ¥1,400,000.00 | ¥881,903.94 |
+| 3.85 | ¥6,614.88 | ¥1,400,000.00 | ¥981,355.46 |
+
+**常见问题**
+
+- **组合贷款一定更划算吗？** 不一定，还要结合额度上限、首付安排和利率差来判断。
+
+## Investing & Retirement / 复利投资与退休规划
+
+**Category FAQ**
+
+- **What annual return assumption is realistic for long-term projections?** Test a conservative 5%–6% case alongside a 7%–8% historical equity baseline, and cross-check with a 2.5%–3% inflation assumption to view real purchasing power.
+- **Does a 0.50% difference in fees or tax drag matter over 20+ years?** Over a 20- to 30-year horizon, a 0.50% annual fee drag can erode 8% to 12% of ending wealth because lost fees stop compounding.
+
+**本类常见问题**
+
+- **长期复利测算填多少年化收益率比较客观？** 建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。
+- **基金费率或税费相差 0.5% 影响大吗？** 在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。
+
+### [Monthly Compound Interest & Contribution Calculator](https://calcwisehub.com/calculators/sip-compound/) / [定投复利计算器（按月定投终值表）](https://calcwisehub.com/zh/calculators/sip-compound/)
+
+#### USD worked example
+
+**Formula** FV = P_0(1 + r/m)^(mt) + PMT × [((1 + r/m)^(mt) − 1) / (r/m)] × (1 + r/m), compounding m periods per year over t years.
+
+**USD baseline inputs** Contribution Per Deposit = 400 · Investment Frequency = Monthly · Expected Annual Return (%) = 8 · Investment Term (Years) = 20 · Starting Balance = 0
+
+**Results (USD)** Projected Future Value = $237,178.89 · Total Contribution = $96,000.00 · Estimated Gain = $141,178.89 · Gain Share = 59.52%
+
+**Future value by holding period**
+
+| Years | Total Contribution | Projected Value |
+| --- | --- | --- |
+| 5 years | $24,000.00 | $29,586.68 |
+| 10 years | $48,000.00 | $73,666.27 |
+| 20 years | $96,000.00 | $237,178.89 |
+| 30 years | $144,000.00 | $600,118.07 |
+
+**Sensitivity by Investment Term (Years)**
+
+| Investment Term (Years) | Projected Future Value | Total Contribution | Estimated Gain |
+| --- | --- | --- | --- |
+| 15 | $139,338.06 | $72,000.00 | $67,338.06 |
+| 20 | $237,178.89 | $96,000.00 | $141,178.89 |
+| 25 | $382,946.63 | $120,000.00 | $262,946.63 |
+
+**Sensitivity by Expected Annual Return (%)**
+
+| Expected Annual Return (%) | Projected Future Value | Total Contribution | Estimated Gain |
+| --- | --- | --- | --- |
+| 7.00 | $209,586.16 | $96,000.00 | $113,586.16 |
+| 8.00 | $237,178.89 | $96,000.00 | $141,178.89 |
+| 9.00 | $269,158.41 | $96,000.00 | $173,158.41 |
+
+**FAQ**
+
+- **Is a higher expected return always better?** Higher expected returns usually come with more volatility and uncertainty. For long-term planning, compare both conservative and base scenarios.
+- **When does compounding become most visible?** It becomes most visible in the later years, when gains begin producing gains on a larger base.
+- **What goals is it best for?** It is especially useful for education funds, retirement planning, a future home down payment, or long-range financial independence goals.
+
+#### 人民币算例（CNY）
+
+**公式** 定投复利终值：FV = P_0(1 + r/m)^(mt) + PMT × [((1 + r/m)^(mt) − 1) / (r/m)] × (1 + r/m)，综合起始本金与每期定投的复利增长。
+
+**人民币基准输入（CNY）** 每次投入金额 = 3000 · 投资频次 = 每月 · 预期年化收益率 (%) = 8 · 投资年限 = 20 · 已有本金 = 0
+
+**测算结果 (CNY)** 预计终值 = ¥1,778,841.66 · 累计投入 = ¥720,000.00 · 预估收益 = ¥1,058,841.66 · 收益占比 = 59.52%
+
+**不同持有年限下的终值对比**
+
+| 投资年限 | 累计投入 | 预计终值 |
+| --- | --- | --- |
+| 5年 | ¥180,000.00 | ¥221,900.11 |
+| 10年 | ¥360,000.00 | ¥552,497.03 |
+| 20年 | ¥720,000.00 | ¥1,778,841.66 |
+| 30年 | ¥1,080,000.00 | ¥4,500,885.53 |
+
+**投资年限敏感度对比**
+
+| 投资年限 | 预计终值 | 累计投入 | 预估收益 |
+| --- | --- | --- | --- |
+| 15 | ¥1,045,035.43 | ¥540,000.00 | ¥505,035.43 |
+| 20 | ¥1,778,841.66 | ¥720,000.00 | ¥1,058,841.66 |
+| 25 | ¥2,872,099.71 | ¥900,000.00 | ¥1,972,099.71 |
+
+**预期年化收益率 (%)敏感度对比**
+
+| 预期年化收益率 (%) | 预计终值 | 累计投入 | 预估收益 |
+| --- | --- | --- | --- |
+| 7.00 | ¥1,571,896.20 | ¥720,000.00 | ¥851,896.20 |
+| 8.00 | ¥1,778,841.66 | ¥720,000.00 | ¥1,058,841.66 |
+| 9.00 | ¥2,018,688.06 | ¥720,000.00 | ¥1,298,688.06 |
+
+**常见问题**
+
+- **收益率越高越好吗？** 收益率越高，通常意味着波动和不确定性也越大。做长期规划时，建议同时看保守和基准两种情景。
+- **什么时候最能体现复利？** 通常在后半程最明显，因为这时收益开始对收益继续产生放大作用。
+- **适合用来做什么目标？** 非常适合教育金、养老金、买房首付款、自主职业准备金等长期目标。
+
+### [401(k) Growth & Employer Match Calculator](https://calcwisehub.com/calculators/401k/) / [401(k)退休账户与雇主匹配复利计算器](https://calcwisehub.com/zh/calculators/401k/)
+
+#### USD worked example
+
+**Formula** Total Monthly Contribution = Employee Deferral × (1 + Employer Match %); compounded monthly at expected annual return r.
+
+**USD baseline inputs** Monthly Employee Contribution = 600 · Employer Match (%) = 50 · Expected Annual Return (%) = 7 · Years = 25 · Current Balance = 0
+
+**Results (USD)** Projected Value = $733,317.40 · Employee Contributions = $180,000.00 · Employer Match = $90,000.00 · Investment Gain = $463,317.40
+
+Projected balance = FV(starting balance, total monthly contribution, annual return / 12, 12 × years). The employee total includes the starting balance.
+
+**Contribution and value comparison**
+
+| Item | Amount | Meaning |
+| --- | --- | --- |
+| Employee | $180,000.00 | Includes current balance |
+| Employer | $90,000.00 | Additional contribution from the employer |
+| Projected value | $733,317.40 | End result after long-term compounding |
+
+**Sensitivity by Monthly Employee Contribution**
+
+| Monthly Employee Contribution | Projected Value | Employee Contributions | Employer Match |
+| --- | --- | --- | --- |
+| 510 | $623,319.79 | $153,000.00 | $76,500.00 |
+| 600 | $733,317.40 | $180,000.00 | $90,000.00 |
+| 690 | $843,315.01 | $207,000.00 | $103,500.00 |
+
+**Sensitivity by Expected Annual Return (%)**
+
+| Expected Annual Return (%) | Projected Value | Employee Contributions | Employer Match |
+| --- | --- | --- | --- |
+| 6.00 | $626,813.04 | $180,000.00 | $90,000.00 |
+| 7.00 | $733,317.40 | $180,000.00 | $90,000.00 |
+| 8.00 | $861,629.91 | $180,000.00 | $90,000.00 |
+
+**FAQ**
+
+- **Does employer matching really matter that much?** Usually yes, because it lifts the contribution base directly and compounding is very sensitive to the starting contribution size.
+
+#### 人民币算例（CNY）
+
+**公式** 每月入账总额 = 个人月供款 + 个人月供款 × 雇主匹配比例，连同起始账户余额按预期年化回报率按月复利累积。
+
+**人民币基准输入（CNY）** 每月个人供款 = 2400 · 雇主匹配率 (%) = 100 · 预期年化收益率 (%) = 6.5 · 投资年限 = 25 · 已有余额 = 50000
+
+**测算结果 (CNY)** 预计终值 = ¥3,866,694.96 · 个人供款 = ¥770,000.00 · 雇主匹配 = ¥720,000.00 · 投资收益 = ¥2,376,694.96
+
+预计终值 = FV(初始余额, 每月入账总额, 年收益率 / 12, 12 × 年数)。个人供款合计含初始余额。
+
+**供款与终值对比**
+
+| 项目 | 金额 | 说明 |
+| --- | --- | --- |
+| 个人供款 | ¥770,000.00 | 含已有余额 |
+| 雇主匹配 | ¥720,000.00 | 额外增加的供款 |
+| 终值 | ¥3,866,694.96 | 长期复利后的结果 |
+
+**每月个人供款敏感度对比**
+
+| 每月个人供款 | 预计终值 | 个人供款 | 雇主匹配 |
+| --- | --- | --- | --- |
+| 2,040 | ¥3,324,612.20 | ¥662,000.00 | ¥612,000.00 |
+| 2,400 | ¥3,866,694.96 | ¥770,000.00 | ¥720,000.00 |
+| 2,760 | ¥4,408,777.72 | ¥878,000.00 | ¥828,000.00 |
+
+**预期年化收益率 (%)敏感度对比**
+
+| 预期年化收益率 (%) | 预计终值 | 个人供款 | 雇主匹配 |
+| --- | --- | --- | --- |
+| 5.50 | ¥3,293,038.07 | ¥770,000.00 | ¥720,000.00 |
+| 6.50 | ¥3,866,694.96 | ¥770,000.00 | ¥720,000.00 |
+| 7.50 | ¥4,561,314.03 | ¥770,000.00 | ¥720,000.00 |
+
+**常见问题**
+
+- **雇主匹配真的差别很大吗？** 通常会，因为它直接提高了起始投入规模，而复利对起点非常敏感。
+
+### [Roth IRA Tax-Free Growth Calculator](https://calcwisehub.com/calculators/roth-ira/) / [Roth IRA免税退休金增长计算器](https://calcwisehub.com/zh/calculators/roth-ira/)
+
+#### USD worked example
+
+**Formula** FV = B_0(1 + r)^t + C_annual × [((1 + r)^t − 1) / r] × (1 + r); qualified retirement withdrawals of tax-free gain incur $0 federal tax.
+
+**USD baseline inputs** Annual Contribution = 7000 · Expected Annual Return (%) = 7 · Years = 25 · Current Balance = 0
+
+**Results (USD)** Projected Value = $473,735.29 · Total Contributions = $175,000.00 · Tax-Free Gain = $298,735.29 · Investment Horizon = 25 years
+
+**Contribution and growth**
+
+| Item | Result | Meaning |
+| --- | --- | --- |
+| Contributions | $175,000.00 | The money you actually contributed |
+| Growth | $298,735.29 | Long-term tax-free appreciation |
+| Projected value | $473,735.29 | The potential account size |
+
+**Sensitivity by Years**
+
+| Years | Projected Value | Total Contributions | Tax-Free Gain |
+| --- | --- | --- | --- |
+| 20 | $307,056.24 | $140,000.00 | $167,056.24 |
+| 25 | $473,735.29 | $175,000.00 | $298,735.29 |
+| 30 | $707,511.29 | $210,000.00 | $497,511.29 |
+
+**Sensitivity by Expected Annual Return (%)**
+
+| Expected Annual Return (%) | Projected Value | Total Contributions | Tax-Free Gain |
+| --- | --- | --- | --- |
+| 6.00 | $407,094.68 | $175,000.00 | $232,094.68 |
+| 7.00 | $473,735.29 | $175,000.00 | $298,735.29 |
+| 8.00 | $552,680.91 | $175,000.00 | $377,680.91 |
+
+**FAQ**
+
+- **Which is better, a Roth IRA or a 401(k)?** It usually depends on income, expected tax rate, and whether employer matching is available.
+
+#### 人民币算例（CNY）
+
+**公式** 税后供款复利终值：FV = B_0(1 + r)^t + 年度供款 × [((1 + r)^t − 1) / r] × (1 + r)，符合条件的退休提取无需就增值部分再缴所得税。
+
+**人民币基准输入（CNY）** 每年供款 = 36000 · 预期年化收益率 (%) = 6.5 · 投资年限 = 25 · 已有余额 = 40000
+
+**测算结果 (CNY)** 预计终值 = ¥2,450,861.56 · 累计投入 = ¥940,000.00 · 税后增长 = ¥1,510,861.56 · 投资年限 = 25年
+
+**投入与增长**
+
+| 项目 | 结果 | 说明 |
+| --- | --- | --- |
+| 累计投入 | ¥940,000.00 | 你实际放进去的钱 |
+| 增长部分 | ¥1,510,861.56 | 长期税后增长空间 |
+| 预计终值 | ¥2,450,861.56 | 账户可能达到的规模 |
+
+**投资年限敏感度对比**
+
+| 投资年限 | 预计终值 | 累计投入 | 税后增长 |
+| --- | --- | --- | --- |
+| 20 | ¥1,629,508.14 | ¥760,000.00 | ¥869,508.14 |
+| 25 | ¥2,450,861.56 | ¥940,000.00 | ¥1,510,861.56 |
+| 30 | ¥3,576,186.93 | ¥1,120,000.00 | ¥2,456,186.93 |
+
+**预期年化收益率 (%)敏感度对比**
+
+| 预期年化收益率 (%) | 预计终值 | 累计投入 | 税后增长 |
+| --- | --- | --- | --- |
+| 5.50 | ¥2,095,310.99 | ¥940,000.00 | ¥1,155,310.99 |
+| 6.50 | ¥2,450,861.56 | ¥940,000.00 | ¥1,510,861.56 |
+| 7.50 | ¥2,874,676.82 | ¥940,000.00 | ¥1,934,676.82 |
+
+**常见问题**
+
+- **Roth IRA 和 401(k) 谁更适合？** 通常要结合收入、税率预期和雇主匹配一起判断。
+
+### [FIRE Early Retirement & 4% Rule Calculator](https://calcwisehub.com/calculators/fire-retirement/) / [FIRE财务自由与4%法则退休计算器](https://calcwisehub.com/zh/calculators/fire-retirement/)
+
+#### USD worked example
+
+**Formula** FIRE Target Number = Annual Retirement Spending ÷ Safe Withdrawal Rate (e.g., 4% rule = 25× annual expenses).
+
+**USD baseline inputs** Annual Spending = 54000 · Safe Withdrawal Rate (%) = 4 · Current Investable Assets = 140000 · Annual Savings = 28000 · Expected Annual Return (%) = 7.5
+
+**Results (USD)** FIRE Number = $1,350,000.00 · Current Assets = $140,000.00 · Gap = $1,210,000.00 · Estimated Years to FIRE = 17
+
+Next year's assets = current assets × (1 + annual return) + annual savings. Stop at the target or after 60 iterations. A 60-year result can indicate that the target remains unmet.
+
+**Key FIRE variables**
+
+| Variable | Current Value | Meaning |
+| --- | --- | --- |
+| Annual spending | $54,000.00 | Defines the FIRE target |
+| Annual savings | $28,000.00 | Shapes the speed of progress |
+| Withdrawal rate | 4.00% | Determines how much capital is required |
+
+**Sensitivity by Safe Withdrawal Rate (%)**
+
+| Safe Withdrawal Rate (%) | FIRE Number | Current Assets | Gap |
+| --- | --- | --- | --- |
+| 3.00 | $1,800,000.00 | $140,000.00 | $1,660,000.00 |
+| 4.00 | $1,350,000.00 | $140,000.00 | $1,210,000.00 |
+| 5.00 | $1,080,000.00 | $140,000.00 | $940,000.00 |
+
+**Sensitivity by Annual Spending**
+
+| Annual Spending | FIRE Number | Current Assets | Gap |
+| --- | --- | --- | --- |
+| 45,900 | $1,147,500.00 | $140,000.00 | $1,007,500.00 |
+| 54,000 | $1,350,000.00 | $140,000.00 | $1,210,000.00 |
+| 62,100 | $1,552,500.00 | $140,000.00 | $1,412,500.00 |
+
+**FAQ**
+
+- **Is FIRE only for high earners?** Not necessarily. Income matters, but spending structure and savings rate are just as important.
+
+#### 人民币算例（CNY）
+
+**公式** FIRE 目标资产 = 预计年支出 ÷ 安全提领率（如 4% 法则对应年支出的 25 倍），再按当前净资产、年储蓄额与投资回报率反推达标年限。
+
+**人民币基准输入（CNY）** 年度支出 = 180000 · 安全提取率 (%) = 4 · 当前可投资资产 = 600000 · 每年新增储蓄 = 160000 · 预期年化收益率 (%) = 7
+
+**测算结果 (CNY)** FIRE 目标资产 = ¥4,500,000.00 · 当前资产 = ¥600,000.00 · 资金缺口 = ¥3,900,000.00 · 预计还需年数 = 13
+
+次年资产 = 当年资产 × (1 + 年收益率) + 年储蓄额。达到目标或模拟满 60 年即停止，显示 60 年时仍需核对是否达标。
+
+**FIRE 关键变量**
+
+| 变量 | 当前值 | 说明 |
+| --- | --- | --- |
+| 年度支出 | ¥180,000.00 | 决定 FIRE 目标资产 |
+| 每年新增储蓄 | ¥160,000.00 | 决定前进速度 |
+| 安全提取率 | 4.00% | 决定需要多少可投资资产 |
+
+**安全提取率 (%)敏感度对比**
+
+| 安全提取率 (%) | FIRE 目标资产 | 当前资产 | 资金缺口 |
+| --- | --- | --- | --- |
+| 3.00 | ¥6,000,000.00 | ¥600,000.00 | ¥5,400,000.00 |
+| 4.00 | ¥4,500,000.00 | ¥600,000.00 | ¥3,900,000.00 |
+| 5.00 | ¥3,600,000.00 | ¥600,000.00 | ¥3,000,000.00 |
+
+**年度支出敏感度对比**
+
+| 年度支出 | FIRE 目标资产 | 当前资产 | 资金缺口 |
+| --- | --- | --- | --- |
+| 153,000 | ¥3,825,000.00 | ¥600,000.00 | ¥3,225,000.00 |
+| 180,000 | ¥4,500,000.00 | ¥600,000.00 | ¥3,900,000.00 |
+| 207,000 | ¥5,175,000.00 | ¥600,000.00 | ¥4,575,000.00 |
+
+**常见问题**
+
+- **FIRE 只适合高收入人群吗？** 不一定。收入当然重要，但支出结构和储蓄率同样关键。
+
+### [Retirement Nest Egg & Savings Gap Calculator](https://calcwisehub.com/calculators/retirement/) / [退休养老金目标与储蓄缺口计算器](https://calcwisehub.com/zh/calculators/retirement/)
+
+#### USD worked example
+
+**Formula** Inflation-Adjusted Retirement Need = Current Expense × (1 + i)^(Years to Retire), discounted across retirement drawdown years.
+
+**USD baseline inputs** Current Age = 30 · Retirement Age = 60 · Current Monthly Spending = 3200 · Inflation Rate (%) = 2.5 · Years in Retirement = 25 · Post-Retirement Return (%) = 3 · Current Savings = 50000 · Monthly Saving = 800 · Pre-Retirement Return (%) = 6
+
+**Results (USD)** Required Retirement Assets = $1,895,360.94 · Projected Assets = $1,108,758.85 · Funding Gap = $786,602.08 · Years to Retirement = 30
+
+Let Y be years until retirement, N be months in retirement, E be monthly spending × (1 + inflation)^Y and j = [(1 + post-retirement return) / (1 + inflation) − 1] / 12. Required assets = E × [1 − (1 + j)^−N] / j for j > 0. The model uses E × N otherwise. Projected assets = FV(current savings, monthly investment, pre-retirement return / 12, 12 × Y). Gap = max(required − projected, 0).
+
+**Gap comparison by retirement age**
+
+| Retirement Age | Required Assets | Funding Gap |
+| --- | --- | --- |
+| 55 | $1,675,222.89 | $894,807.25 |
+| 60 | $1,895,360.94 | $786,602.08 |
+| 65 | $2,144,426.93 | $592,782.28 |
+
+**Sensitivity by Current Age**
+
+| Current Age | Required Retirement Assets | Projected Assets | Funding Gap |
+| --- | --- | --- | --- |
+| 25 | $2,144,426.93 | $1,551,644.65 | $592,782.28 |
+| 30 | $1,895,360.94 | $1,108,758.85 | $786,602.08 |
+| 35 | $1,675,222.89 | $780,415.64 | $894,807.25 |
+
+**Sensitivity by Inflation Rate (%)**
+
+| Inflation Rate (%) | Required Retirement Assets | Projected Assets | Funding Gap |
+| --- | --- | --- | --- |
+| 1.50 | $1,253,926.16 | $1,108,758.85 | $145,167.31 |
+| 2.50 | $1,895,360.94 | $1,108,758.85 | $786,602.08 |
+| 3.50 | $2,694,521.96 | $1,108,758.85 | $1,585,763.10 |
+
+**FAQ**
+
+- **What return assumption should I use after retirement?** A more conservative assumption is usually better after retirement because stability and cash flow matter more than aggressive growth.
+- **Should I use current or future spending?** Start with your current monthly spending. The calculator will estimate what that may look like at retirement after inflation.
+
+#### 人民币算例（CNY）
+
+**公式** 通胀调整后退休首年支出 = 当前支出 × (1 + 通胀率)^距退休年数，结合退休期实际回报率测算所需养老金总池与当前储蓄缺口。
+
+**人民币基准输入（CNY）** 当前年龄 = 30 · 计划退休年龄 = 60 · 当前月支出 = 8000 · 通胀率 (%) = 2.5 · 退休生活年限 = 25 · 退休后收益率 (%) = 3 · 当前储蓄 = 200000 · 每月新增储蓄 = 4000 · 退休前收益率 (%) = 6
+
+**测算结果 (CNY)** 退休所需资产 = ¥4,738,402.34 · 预计退休时资产 = ¥5,242,665.51 · 资金缺口 = ¥0.00 · 距退休年数 = 30
+
+设 Y 为距退休年数，N 为退休后月数，E = 现在月支出 × (1 + 通胀率)^Y，j = [(1 + 退休后年收益率) / (1 + 通胀率) − 1] / 12。若 j > 0，所需资产 = E × [1 − (1 + j)^−N] / j，否则按 E × N 计算。预计资产 = FV(现有储蓄, 月投入, 退休前年收益率 / 12, 12 × Y)。缺口 = max(所需资产 − 预计资产, 0)。
+
+**不同退休年龄下的缺口对比**
+
+| 退休年龄 | 所需资产 | 资金缺口 |
+| --- | --- | --- |
+| 55 | ¥4,188,057.23 | ¥509,227.53 |
+| 60 | ¥4,738,402.34 | ¥0.00 |
+| 65 | ¥5,361,067.32 | ¥0.00 |
+
+**当前年龄敏感度对比**
+
+| 当前年龄 | 退休所需资产 | 预计退休时资产 | 资金缺口 |
+| --- | --- | --- | --- |
+| 25 | ¥5,361,067.32 | ¥7,352,045.70 | ¥0.00 |
+| 30 | ¥4,738,402.34 | ¥5,242,665.51 | ¥0.00 |
+| 35 | ¥4,188,057.23 | ¥3,678,829.69 | ¥509,227.53 |
+
+**通胀率 (%)敏感度对比**
+
+| 通胀率 (%) | 退休所需资产 | 预计退休时资产 | 资金缺口 |
+| --- | --- | --- | --- |
+| 1.50 | ¥3,134,815.41 | ¥5,242,665.51 | ¥0.00 |
+| 2.50 | ¥4,738,402.34 | ¥5,242,665.51 | ¥0.00 |
+| 3.50 | ¥6,736,304.89 | ¥5,242,665.51 | ¥1,493,639.38 |
+
+**常见问题**
+
+- **退休后收益率应该填多少？** 建议更保守一些，因为退休后更重视稳定性和现金流，而不是高波动高收益。
+- **支出应该按现在的还是未来的？** 可以先填当前月支出，系统会结合通胀做退休时点的估算。
+
+### [ETF Return & Expense Ratio Fee Drag Calculator](https://calcwisehub.com/calculators/etf-return/) / [ETF定投收益率与管理费损耗计算器](https://calcwisehub.com/zh/calculators/etf-return/)
+
+#### USD worked example
+
+**Formula** Net Annual Return = Gross Expected Return − Annual Expense Ratio; compounded across lump-sum and monthly additions.
+
+**USD baseline inputs** Initial Investment = 15000 · Monthly Contribution = 650 · Expected Annual Return (%) = 8.5 · Expense Ratio (%) = 0.08 · Holding Years = 20
+
+**Results (USD)** Projected Value = $486,639.52 · Total Contribution = $171,000.00 · Net Gain (Value - Contributions) = $315,639.52 · Net Return Assumption = 8.42%
+
+Ending value = FV(initial investment, monthly contribution, net annual return / 12, 12 × years). Net gain = ending value − initial investment − monthly contribution × 12 × years.
+
+**Future value across fee levels**
+
+| Fee | Net Return | Projected Value |
+| --- | --- | --- |
+| 0.20% | 8.30% | $478,645.46 |
+| 0.50% | 8.00% | $459,317.73 |
+| 1.00% | 7.50% | $429,086.76 |
+
+**Sensitivity by Monthly Contribution**
+
+| Monthly Contribution | Projected Value | Total Contribution | Net Gain (Value - Contributions) |
+| --- | --- | --- | --- |
+| 553 | $426,005.96 | $147,720.00 | $278,285.96 |
+| 650 | $486,639.52 | $171,000.00 | $315,639.52 |
+| 747 | $547,273.09 | $194,280.00 | $352,993.09 |
+
+**Sensitivity by Expected Annual Return (%)**
+
+| Expected Annual Return (%) | Projected Value | Total Contribution | Net Gain (Value - Contributions) |
+| --- | --- | --- | --- |
+| 7.50 | $424,468.54 | $171,000.00 | $253,468.54 |
+| 8.50 | $486,639.52 | $171,000.00 | $315,639.52 |
+| 9.50 | $559,594.86 | $171,000.00 | $388,594.86 |
+
+**FAQ**
+
+- **Do ETF fees really matter that much?** It may not feel obvious in the short run, but the longer the horizon, the larger the difference in the final value.
+
+#### 人民币算例（CNY）
+
+**公式** 扣除管理费后净年化回报率 = 预期毛年化收益率 − 基金费率（Expense Ratio），按月复利测算费率损耗对长期终值的影响。
+
+**人民币基准输入（CNY）** 初始投入 = 30000 · 每月定投 = 2000 · 预期年化收益率 (%) = 8.5 · 费率 (%) = 0.5 · 持有年限 = 15
+
+**测算结果 (CNY)** 预计终值 = ¥795,897.93 · 累计投入 = ¥390,000.00 · 净收益（终值-投入） = ¥405,897.93 · 净年化假设 = 8.00%
+
+期末市值 = FV(初始投入, 每月定投, 净年收益率 / 12, 12 × 年数)。净收益 = 期末市值 − 初始投入 − 每月定投 × 12 × 年数。
+
+**不同费率下的终值**
+
+| 费率 | 净年化 | 预计终值 |
+| --- | --- | --- |
+| 0.20% | 8.30% | ¥819,429.35 |
+| 0.50% | 8.00% | ¥795,897.93 |
+| 1.00% | 7.50% | ¥758,447.01 |
+
+**每月定投敏感度对比**
+
+| 每月定投 | 预计终值 | 累计投入 | 净收益（终值-投入） |
+| --- | --- | --- | --- |
+| 1,700 | ¥691,394.39 | ¥336,000.00 | ¥355,394.39 |
+| 2,000 | ¥795,897.93 | ¥390,000.00 | ¥405,897.93 |
+| 2,300 | ¥900,401.47 | ¥444,000.00 | ¥456,401.47 |
+
+**预期年化收益率 (%)敏感度对比**
+
+| 预期年化收益率 (%) | 预计终值 | 累计投入 | 净收益（终值-投入） |
+| --- | --- | --- | --- |
+| 7.50 | ¥723,090.89 | ¥390,000.00 | ¥333,090.89 |
+| 8.50 | ¥795,897.93 | ¥390,000.00 | ¥405,897.93 |
+| 9.50 | ¥877,628.92 | ¥390,000.00 | ¥487,628.92 |
+
+**常见问题**
+
+- **ETF 费率真的影响很大吗？** 在短期里感觉不明显，但时间越长，费率差带来的终值差距越大。
+
+### [DRIP Dividend Reinvestment Growth Calculator](https://calcwisehub.com/calculators/dividend-reinvestment/) / [股息红利再投资（DRIP）复利计算器](https://calcwisehub.com/zh/calculators/dividend-reinvestment/)
+
+#### USD worked example
+
+**Formula** DRIP Share Accumulation: Annual Dividends = Shares_t × Price_t × Yield%, reinvested into ΔShares = Dividends ÷ Price_t.
+
+**USD baseline inputs** Initial Shares = 500 · Share Price = 25 · Dividend Yield (%) = 4.2 · Price Growth (%) = 5 · Holding Years = 12
+
+**Results (USD)** Ending Shares = 819.19 · Projected Value = $36,778.52 · Share Growth = 63.84% · Dividend Yield = 4.20%
+
+Reinvest at each year's opening price, allowing fractional shares. After n years, shares = initial shares × (1 + yield)^n. Ending value = shares × initial price × (1 + price growth)^n.
+
+**Annual snapshot**
+
+| Year | Shares | Portfolio Value |
+| --- | --- | --- |
+| 1 | 521.00 | $13,676.25 |
+| 2 | 542.88 | $14,963.19 |
+| 3 | 565.68 | $16,371.22 |
+| 4 | 589.44 | $17,911.75 |
+| 5 | 614.20 | $19,597.25 |
+| 6 | 639.99 | $21,441.35 |
+| 7 | 666.87 | $23,458.98 |
+| 8 | 694.88 | $25,666.47 |
+| 9 | 724.07 | $28,081.69 |
+| 10 | 754.48 | $30,724.17 |
+| 11 | 786.17 | $33,615.32 |
+| 12 | 819.19 | $36,778.52 |
+
+**Sensitivity by Holding Years**
+
+| Holding Years | Ending Shares | Projected Value | Share Growth |
+| --- | --- | --- | --- |
+| 7 | 666.87 | $23,458.98 | 33.37% |
+| 12 | 819.19 | $36,778.52 | 63.84% |
+| 17 | 1,006.29 | $57,660.62 | 101.26% |
+
+**Sensitivity by Dividend Yield (%)**
+
+| Dividend Yield (%) | Ending Shares | Projected Value | Share Growth |
+| --- | --- | --- | --- |
+| 3.20 | 729.67 | $32,759.55 | 45.93% |
+| 4.20 | 819.19 | $36,778.52 | 63.84% |
+| 5.20 | 918.67 | $41,244.92 | 83.73% |
+
+**FAQ**
+
+- **Is reinvesting dividends always better than taking the cash?** Not always. The better choice may differ if you need the cash flow or believe the asset is overpriced.
+
+#### 人民币算例（CNY）
+
+**公式** DRIP 分红再投资：每年现金分红自动按当期股价折算为新增股数，实现“股数增长 × 股价增长”的双重叠加复利。
+
+**人民币基准输入（CNY）** 初始持股 = 500 · 股价 = 25 · 股息率 (%) = 4.2 · 股价年增幅 (%) = 5 · 持有年限 = 12
+
+**测算结果 (CNY)** 期末持股 = 819.19 · 预计总市值 = ¥36,778.52 · 持股增幅 = 63.84% · 股息率 = 4.20%
+
+按每年期初股价再投资，允许持有零股。n 年后持股数 = 初始股数 × (1 + 股息率)^n，期末市值 = 期末股数 × 初始股价 × (1 + 股价年增幅)^n。
+
+**年度结果速览**
+
+| 年份 | 持股数 | 总市值 |
+| --- | --- | --- |
+| 1 | 521.00 | ¥13,676.25 |
+| 2 | 542.88 | ¥14,963.19 |
+| 3 | 565.68 | ¥16,371.22 |
+| 4 | 589.44 | ¥17,911.75 |
+| 5 | 614.20 | ¥19,597.25 |
+| 6 | 639.99 | ¥21,441.35 |
+| 7 | 666.87 | ¥23,458.98 |
+| 8 | 694.88 | ¥25,666.47 |
+| 9 | 724.07 | ¥28,081.69 |
+| 10 | 754.48 | ¥30,724.17 |
+| 11 | 786.17 | ¥33,615.32 |
+| 12 | 819.19 | ¥36,778.52 |
+
+**持有年限敏感度对比**
+
+| 持有年限 | 期末持股 | 预计总市值 | 持股增幅 |
+| --- | --- | --- | --- |
+| 7 | 666.87 | ¥23,458.98 | 33.37% |
+| 12 | 819.19 | ¥36,778.52 | 63.84% |
+| 17 | 1,006.29 | ¥57,660.62 | 101.26% |
+
+**股息率 (%)敏感度对比**
+
+| 股息率 (%) | 期末持股 | 预计总市值 | 持股增幅 |
+| --- | --- | --- | --- |
+| 3.20 | 729.67 | ¥32,759.55 | 45.93% |
+| 4.20 | 819.19 | ¥36,778.52 | 63.84% |
+| 5.20 | 918.67 | ¥41,244.92 | 83.73% |
+
+**常见问题**
+
+- **分红再投资一定优于拿现金吗？** 不一定。如果你更需要现金流或价格明显高估，选择会不同。
+
+### [Dividend Yield & Annual Income Calculator](https://calcwisehub.com/calculators/dividend-yield/) / [股票股息率与年度分红现金流计算器](https://calcwisehub.com/zh/calculators/dividend-yield/)
+
+#### USD worked example
+
+**Formula** Dividend Yield (%) = (Annual Dividend Per Share ÷ Current Share Price) × 100; Annual Income = Annual Dividend × Shares.
+
+**USD baseline inputs** Annual Dividend Per Share = 4.8 · Share Price = 80 · Number of Shares = 1000
+
+**Results (USD)** Dividend Yield = 6.00% · Annual Dividend Income = $4,800.00 · Portfolio Value = $80,000.00 · Dividend Per Share = $4.80
+
+**Dividend yield at different prices**
+
+| Share Price | Dividend Yield | Annual Income |
+| --- | --- | --- |
+| $72.00 | 6.67% | $4,800.00 |
+| $80.00 | 6.00% | $4,800.00 |
+| $88.00 | 5.45% | $4,800.00 |
+
+**Sensitivity by Share Price**
+
+| Share Price | Dividend Yield | Annual Dividend Income | Portfolio Value |
+| --- | --- | --- | --- |
+| 68 | 7.06% | $4,800.00 | $68,000.00 |
+| 80 | 6.00% | $4,800.00 | $80,000.00 |
+| 92 | 5.22% | $4,800.00 | $92,000.00 |
+
+**Sensitivity by Annual Dividend Per Share**
+
+| Annual Dividend Per Share | Dividend Yield | Annual Dividend Income | Portfolio Value |
+| --- | --- | --- | --- |
+| 4 | 5.00% | $4,000.00 | $80,000.00 |
+| 5 | 6.25% | $5,000.00 | $80,000.00 |
+| 6 | 7.50% | $6,000.00 | $80,000.00 |
+
+**FAQ**
+
+- **Is a higher yield always better?** Not always. A very high yield can come from a falling share price or imply higher risk.
+
+#### 人民币算例（CNY）
+
+**公式** 股息收益率 (%) = (每股年度分红 ÷ 当前买入股价) × 100%；年度分红现金流 = 每股年股息 × 持股数量。
+
+**人民币基准输入（CNY）** 每股年股息 = 4.8 · 当前股价 = 80 · 持股数量 = 1000
+
+**测算结果 (CNY)** 股息收益率 = 6.00% · 年股息收入 = ¥4,800.00 · 持仓市值 = ¥80,000.00 · 每股年股息 = ¥4.80
+
+**不同股价下的股息率**
+
+| 股价 | 股息率 | 年股息收入 |
+| --- | --- | --- |
+| ¥72.00 | 6.67% | ¥4,800.00 |
+| ¥80.00 | 6.00% | ¥4,800.00 |
+| ¥88.00 | 5.45% | ¥4,800.00 |
+
+**当前股价敏感度对比**
+
+| 当前股价 | 股息收益率 | 年股息收入 | 持仓市值 |
+| --- | --- | --- | --- |
+| 68 | 7.06% | ¥4,800.00 | ¥68,000.00 |
+| 80 | 6.00% | ¥4,800.00 | ¥80,000.00 |
+| 92 | 5.22% | ¥4,800.00 | ¥92,000.00 |
+
+**每股年股息敏感度对比**
+
+| 每股年股息 | 股息收益率 | 年股息收入 | 持仓市值 |
+| --- | --- | --- | --- |
+| 4 | 5.00% | ¥4,000.00 | ¥80,000.00 |
+| 5 | 6.25% | ¥5,000.00 | ¥80,000.00 |
+| 6 | 7.50% | ¥6,000.00 | ¥80,000.00 |
+
+**常见问题**
+
+- **股息率越高越好吗？** 不一定，过高股息率可能来自股价大跌，也可能意味着风险更高。
+
+### [CAGR Compound Annual Growth Rate Calculator](https://calcwisehub.com/calculators/cagr/) / [CAGR年复合增长率计算器（含公式）](https://calcwisehub.com/zh/calculators/cagr/)
+
+#### USD worked example
+
+**Formula** CAGR = (Ending Value ÷ Beginning Value)^(1 / n) − 1, measuring the smoothed annualized compound return over n years.
+
+**USD baseline inputs** Initial Value = 25000 · Final Value = 46500 · Holding Period (Years) = 6
+
+**Results (USD)** Annualized Return = 10.90% · Total Return = 86.00% · Initial Value = $25,000.00 · Final Value = $46,500.00
+
+**Annualized outcome by final value**
+
+| Final Value | Total Return | CAGR |
+| --- | --- | --- |
+| $32,500.00 | 30.00% | 4.47% |
+| $37,500.00 | 50.00% | 6.99% |
+| $45,000.00 | 80.00% | 10.29% |
+| $55,000.00 | 120.00% | 14.04% |
+
+**Sensitivity by Holding Period (Years)**
+
+| Holding Period (Years) | Annualized Return | Total Return | Initial Value |
+| --- | --- | --- | --- |
+| 1 | 86.00% | 86.00% | $25,000.00 |
+| 6 | 10.90% | 86.00% | $25,000.00 |
+| 11 | 5.80% | 86.00% | $25,000.00 |
+
+**Sensitivity by Initial Value**
+
+| Initial Value | Annualized Return | Total Return | Initial Value |
+| --- | --- | --- | --- |
+| 21,250 | 13.94% | 118.82% | $21,250.00 |
+| 25,000 | 10.90% | 86.00% | $25,000.00 |
+| 28,750 | 8.34% | 61.74% | $28,750.00 |
+
+**FAQ**
+
+- **Does CAGR reflect volatility?** No. It is a normalized summary metric and does not tell you how volatile the path was.
+
+#### 人民币算例（CNY）
+
+**公式** 年复合增长率公式：CAGR = (期末价值 ÷ 期初价值)^(1 / 年数 n) − 1，衡量跨多年周期的平滑年化复利增速。
+
+**人民币基准输入（CNY）** 初始金额 = 100000 · 最终金额 = 180000 · 持有年限 = 6
+
+**测算结果 (CNY)** 年化收益率 = 10.29% · 总回报率 = 80.00% · 初始金额 = ¥100,000.00 · 最终金额 = ¥180,000.00
+
+**不同终值下的年化结果**
+
+| 最终金额 | 总回报率 | 年化收益率 |
+| --- | --- | --- |
+| ¥130,000.00 | 30.00% | 4.47% |
+| ¥150,000.00 | 50.00% | 6.99% |
+| ¥180,000.00 | 80.00% | 10.29% |
+| ¥220,000.00 | 120.00% | 14.04% |
+
+**持有年限敏感度对比**
+
+| 持有年限 | 年化收益率 | 总回报率 | 初始金额 |
+| --- | --- | --- | --- |
+| 1 | 80.00% | 80.00% | ¥100,000.00 |
+| 6 | 10.29% | 80.00% | ¥100,000.00 |
+| 11 | 5.49% | 80.00% | ¥100,000.00 |
+
+**初始金额敏感度对比**
+
+| 初始金额 | 年化收益率 | 总回报率 | 初始金额 |
+| --- | --- | --- | --- |
+| 85,000 | 13.32% | 111.76% | ¥85,000.00 |
+| 100,000 | 10.29% | 80.00% | ¥100,000.00 |
+| 115,000 | 7.75% | 56.52% | ¥115,000.00 |
+
+**常见问题**
+
+- **CAGR 会反映波动吗？** 不会。它更像是一种归一化结果展示，不会告诉你中间经历了多大的回撤或波动。
+
+### [IRR Internal Rate of Return & NPV Calculator](https://calcwisehub.com/calculators/irr/) / [IRR内部收益率计算器（多期现金流）](https://calcwisehub.com/zh/calculators/irr/)
+
+#### USD worked example
+
+**Formula** IRR solves ∑ [CF_t / (1 + IRR)^t] = 0 for t = 0…N, representing the discount rate where Net Present Value (NPV) equals zero.
+
+**USD baseline inputs** Initial Investment = 50000 · Year 1 Cash Flow = 14000 · Year 2 Cash Flow = 17500 · Year 3 Cash Flow = 19500 · Year 4 Cash Flow = 22000
+
+**Results (USD)** IRR = 15.74% · Initial Investment = $50,000.00 · Total Cash In = $73,000.00 · Net Gain (Cash In - Investment) = $23,000.00
+
+**Annual cash-flow table**
+
+| Year | Cash Flow | Cumulative Inflows |
+| --- | --- | --- |
+| 1 | $14,000.00 | $14,000.00 |
+| 2 | $17,500.00 | $31,500.00 |
+| 3 | $19,500.00 | $51,000.00 |
+| 4 | $22,000.00 | $73,000.00 |
+
+**Sensitivity by Year 1 Cash Flow**
+
+| Year 1 Cash Flow | IRR | Initial Investment | Total Cash In |
+| --- | --- | --- | --- |
+| 13,995 | 15.73% | $50,000.00 | $72,995.00 |
+| 14,000 | 15.74% | $50,000.00 | $73,000.00 |
+| 14,005 | 15.74% | $50,000.00 | $73,005.00 |
+
+**Sensitivity by Initial Investment**
+
+| Initial Investment | IRR | Initial Investment | Total Cash In |
+| --- | --- | --- | --- |
+| 42,500 | 23.64% | $42,500.00 | $73,000.00 |
+| 50,000 | 15.74% | $50,000.00 | $73,000.00 |
+| 57,500 | 9.53% | $57,500.00 | $73,000.00 |
+
+**FAQ**
+
+- **Is a higher IRR always better?** Not always. Cash-flow stability, risk, project scale, and payback timing still matter.
+
+#### 人民币算例（CNY）
+
+**公式** 内部收益率 IRR 满足净现值方程 ∑ [CF_t / (1 + IRR)^t] = 0，即令项目期初投入与各期现金回流现值之和恰好归零的折现率。
+
+**人民币基准输入（CNY）** 初始投入 = 100000 · 第 1 年现金流 = 20000 · 第 2 年现金流 = 28000 · 第 3 年现金流 = 32000 · 第 4 年现金流 = 42000
+
+**测算结果 (CNY)** IRR = 7.52% · 初始投入 = ¥100,000.00 · 累计回收现金流 = ¥122,000.00 · 净收益（回款-投入） = ¥22,000.00
+
+**年度现金流表**
+
+| 年份 | 现金流 | 累计回收 |
+| --- | --- | --- |
+| 1 | ¥20,000.00 | ¥20,000.00 |
+| 2 | ¥28,000.00 | ¥48,000.00 |
+| 3 | ¥32,000.00 | ¥80,000.00 |
+| 4 | ¥42,000.00 | ¥122,000.00 |
+
+**第 1 年现金流敏感度对比**
+
+| 第 1 年现金流 | IRR | 初始投入 | 累计回收现金流 |
+| --- | --- | --- | --- |
+| 19,995 | 7.51% | ¥100,000.00 | ¥121,995.00 |
+| 20,000 | 7.52% | ¥100,000.00 | ¥122,000.00 |
+| 20,005 | 7.52% | ¥100,000.00 | ¥122,005.00 |
+
+**初始投入敏感度对比**
+
+| 初始投入 | IRR | 初始投入 | 累计回收现金流 |
+| --- | --- | --- | --- |
+| 85,000 | 14.28% | ¥85,000.00 | ¥122,000.00 |
+| 100,000 | 7.52% | ¥100,000.00 | ¥122,000.00 |
+| 115,000 | 2.15% | ¥115,000.00 | ¥122,000.00 |
+
+**常见问题**
+
+- **IRR 越高越好吗？** 不一定。还要结合现金流稳定性、风险、规模和回本时间一起看。
+
+### [XIRR Irregular Cash Flow Return Calculator](https://calcwisehub.com/calculators/xirr/) / [XIRR非固定日期现金流年化收益率计算器](https://calcwisehub.com/zh/calculators/xirr/)
+
+#### USD worked example
+
+**Formula** XIRR solves ∑ [CF_i / (1 + XIRR)^((d_i − d_0) / 365)] = 0 using exact calendar day intervals between irregular cash flows.
+
+**USD baseline inputs** Investment Date = 2025-01-15 · Investment Amount = 25000 · Interim Cash-In Date = 2025-09-15 · Interim Cash-In Amount = 1200 · Exit Date = 2026-07-15 · Exit Amount = 29800
+
+**Results (USD)** XIRR = 15.85% · Holding Days = 546 days · Total Cash In = $31,000.00 · Net Gain (Cash In - Investment) = $6,000.00
+
+**Cash-flow schedule**
+
+| Stage | Date | Amount |
+| --- | --- | --- |
+| Invest | January 15, 2025 | $25,000.00 |
+| Interim | September 15, 2025 | $1,200.00 |
+| Exit | July 15, 2026 | $29,800.00 |
+
+**Sensitivity by Investment Amount**
+
+| Investment Amount | XIRR | Holding Days | Total Cash In |
+| --- | --- | --- | --- |
+| 21,250 | 29.51% | 546 days | $31,000.00 |
+| 25,000 | 15.85% | 546 days | $31,000.00 |
+| 28,750 | 5.28% | 546 days | $31,000.00 |
+
+**Sensitivity by Interim Cash-In Amount**
+
+| Interim Cash-In Amount | XIRR | Holding Days | Total Cash In |
+| --- | --- | --- | --- |
+| 1,020 | 15.34% | 546 days | $30,820.00 |
+| 1,200 | 15.85% | 546 days | $31,000.00 |
+| 1,380 | 16.37% | 546 days | $31,180.00 |
+
+**FAQ**
+
+- **What is the difference between IRR and XIRR?** XIRR discounts cash flows using their real dates, while IRR assumes regular spacing.
+
+#### 人民币算例（CNY）
+
+**公式** 非规则现金流年化收益率 XIRR 按每笔现金流距起始日的真实日历天数 (d_i − d_0)/365 折现求解 NPV = 0。
+
+**人民币基准输入（CNY）** 买入日期 = 2025-01-07 · 买入金额 = 100000 · 中途回款日期 = 2026-01-02 · 中途回款金额 = 8000 · 退出日期 = 2026-07-01 · 退出金额 = 135000
+
+**测算结果 (CNY)** XIRR = 27.97% · 持有天数 = 540天 · 累计回款 = ¥143,000.00 · 净收益（回款-投入） = ¥43,000.00
+
+**现金流日期表**
+
+| 节点 | 日期 | 金额 |
+| --- | --- | --- |
+| 买入 | 2025年1月7日 | ¥100,000.00 |
+| 中途回款 | 2026年1月2日 | ¥8,000.00 |
+| 退出 | 2026年7月1日 | ¥135,000.00 |
+
+**买入金额敏感度对比**
+
+| 买入金额 | XIRR | 持有天数 | 累计回款 |
+| --- | --- | --- | --- |
+| 85,000 | 43.17% | 540天 | ¥143,000.00 |
+| 100,000 | 27.97% | 540天 | ¥143,000.00 |
+| 115,000 | 16.21% | 540天 | ¥143,000.00 |
+
+**中途回款金额敏感度对比**
+
+| 中途回款金额 | XIRR | 持有天数 | 累计回款 |
+| --- | --- | --- | --- |
+| 6,800 | 27.14% | 540天 | ¥141,800.00 |
+| 8,000 | 27.97% | 540天 | ¥143,000.00 |
+| 9,200 | 28.80% | 540天 | ¥144,200.00 |
+
+**常见问题**
+
+- **XIRR 和 IRR 的区别是什么？** XIRR 会按真实日期折现，IRR 通常默认现金流间隔规则一致。
+
+### [Inflation & Future Purchasing Power Calculator](https://calcwisehub.com/calculators/inflation/) / [通货膨胀与未来现金购买力折算计算器](https://calcwisehub.com/zh/calculators/inflation/)
+
+#### USD worked example
+
+**Formula** Future Cost Equivalent = Amount × (1 + i)^n; Real Purchasing Power Today = Amount ÷ (1 + i)^n.
+
+**USD baseline inputs** Current Amount = 10000 · Inflation Rate (%) = 3 · Years = 10
+
+**Results (USD)** Future Equivalent Amount = $13,439.16 · Present Value Equivalent = $7,440.94 · Extra Amount Needed = $3,439.16 · Inflation Rate = 3.00%
+
+**Comparison across inflation rates**
+
+| Inflation | Future Equivalent | Present Equivalent |
+| --- | --- | --- |
+| 2.00% | $12,189.94 | $8,203.48 |
+| 3.00% | $13,439.16 | $7,440.94 |
+| 5.00% | $16,288.95 | $6,139.13 |
+
+**Sensitivity by Years**
+
+| Years | Future Equivalent Amount | Present Value Equivalent | Extra Amount Needed |
+| --- | --- | --- | --- |
+| 5 | $11,592.74 | $8,626.09 | $1,592.74 |
+| 10 | $13,439.16 | $7,440.94 | $3,439.16 |
+| 15 | $15,579.67 | $6,418.62 | $5,579.67 |
+
+**Sensitivity by Inflation Rate (%)**
+
+| Inflation Rate (%) | Future Equivalent Amount | Present Value Equivalent | Extra Amount Needed |
+| --- | --- | --- | --- |
+| 2.00 | $12,189.94 | $8,203.48 | $2,189.94 |
+| 3.00 | $13,439.16 | $7,440.94 | $3,439.16 |
+| 4.00 | $14,802.44 | $6,755.64 | $4,802.44 |
+
+**FAQ**
+
+- **What does future equivalent amount mean?** It is the amount you may need in the future to keep roughly the same purchasing power.
+
+#### 人民币算例（CNY）
+
+**公式** 未来同购买力所需金额 = 当前金额 × (1 + 通胀率)^n；当前金额在 n 年后的实际购买力折现 = 当前金额 ÷ (1 + 通胀率)^n。
+
+**人民币基准输入（CNY）** 当前金额 = 100000 · 通胀率 (%) = 2.5 · 年限 = 10
+
+**测算结果 (CNY)** 未来等值金额 = ¥128,008.45 · 折算当前价值 = ¥78,119.84 · 未来需补足金额 = ¥28,008.45 · 通胀率 = 2.50%
+
+**不同通胀率对比**
+
+| 通胀率 | 未来等值金额 | 折算当前价值 |
+| --- | --- | --- |
+| 2.00% | ¥121,899.44 | ¥82,034.83 |
+| 3.00% | ¥134,391.64 | ¥74,409.39 |
+| 5.00% | ¥162,889.46 | ¥61,391.33 |
+
+**年限敏感度对比**
+
+| 年限 | 未来等值金额 | 折算当前价值 | 未来需补足金额 |
+| --- | --- | --- | --- |
+| 5 | ¥113,140.82 | ¥88,385.43 | ¥13,140.82 |
+| 10 | ¥128,008.45 | ¥78,119.84 | ¥28,008.45 |
+| 15 | ¥144,829.82 | ¥69,046.56 | ¥44,829.82 |
+
+**通胀率 (%)敏感度对比**
+
+| 通胀率 (%) | 未来等值金额 | 折算当前价值 | 未来需补足金额 |
+| --- | --- | --- | --- |
+| 1.50 | ¥116,054.08 | ¥86,166.72 | ¥16,054.08 |
+| 2.50 | ¥128,008.45 | ¥78,119.84 | ¥28,008.45 |
+| 3.50 | ¥141,059.88 | ¥70,891.88 | ¥41,059.88 |
+
+**常见问题**
+
+- **未来等值金额是什么意思？** 表示如果未来保持同样购买力，你大约需要多少钱。
+
+## Credit, Debt & Cash Flow / 信用卡债务与家庭现金流
+
+**Category FAQ**
+
+- **Should I pay off high-APR credit card debt before building a full emergency fund?** A common framework is keeping a starter 1-month cash buffer first, aggressively clearing 18%–24% APR revolving card balances next, then expanding emergency reserves to 6 months.
+- **What Debt-to-Income (DTI) ratio is considered financially healthy?** Keeping total monthly debt payments below 36% of gross income (and housing below 28%) preserves healthy cash flow; above 43%, mortgage qualification tightens sharply.
+
+**本类常见问题**
+
+- **有信用卡欠款时，应该先存备用金还是先还卡债？** 通常建议先留出 1 个月基础生活费作为极小应急垫，随后优先消灭年化 18%+ 的高息滚动卡债，清零后再补齐 3～6 个月完整备用金。
+- **负债收入比（DTI）控制在多少以内比较安全？** 一般建议总债务月供占税前月收入不超过 36%（其中住房月供不超过 28%）；超过 43% 时新申请房贷和周转抗风险能力都会明显收紧。
+
+### [Credit Card Minimum Payment Payoff Calculator](https://calcwisehub.com/calculators/credit-card-minimum/) / [信用卡最低还款利息与还清时间计算器](https://calcwisehub.com/zh/calculators/credit-card-minimum/)
+
+#### USD worked example
+
+**Formula** For opening balance B, interest I = B × APR ÷ 12 and payment = min(B + I, max(B × minimum rate, 10)). Repeat B ← B + I − payment until paid. A payment no larger than interest cannot clear the balance. Projections stop at 1,200 months.
+
+**USD baseline inputs** Current Balance = 6500 · Annual Rate (%) = 21.99 · Minimum Payment Rate (%) = 3
+
+**Results (USD)** Months to Pay Off = 305 · Total Interest = $9,865.54 · Minimum Payment in Month 1 = $195.00 · Starting Balance = $6,500.00
+
+**Key results**
+
+| Metric | Result | Meaning |
+| --- | --- | --- |
+| Estimated months | 305 | How long the debt may keep dragging on |
+| Total interest | $9,865.54 | The real cost of minimum payments |
+| Initial minimum | $195.00 | The lowest payment due in month one |
+
+**Sensitivity by Annual Rate (%)**
+
+| Annual Rate (%) | Months to Pay Off | Total Interest | Minimum Payment in Month 1 |
+| --- | --- | --- | --- |
+| 20.99 | 287 | $8,794.65 | $195.00 |
+| 21.99 | 305 | $9,865.54 | $195.00 |
+| 22.99 | 327 | $11,100.11 | $195.00 |
+
+**Sensitivity by Current Balance**
+
+| Current Balance | Months to Pay Off | Total Interest | Minimum Payment in Month 1 |
+| --- | --- | --- | --- |
+| 5,525 | 292 | $8,335.18 | $165.75 |
+| 6,500 | 305 | $9,865.54 | $195.00 |
+| 7,475 | 317 | $11,395.89 | $224.25 |
+
+**FAQ**
+
+- **Do minimum payments affect credit?** The exact impact depends on reporting rules, but persistently high revolving debt is rarely ideal.
+
+#### 人民币算例（CNY）
+
+**公式** 期初余额 B，当月利息 I = B × 年利率 ÷ 12，还款额 = min(B + I, max(B × 最低还款比例, 10 元))。逐月以 B + I − 还款额更新余额，直至还清。还款不超过利息时无法还清，模拟上限为 1200 个月。
+
+**人民币基准输入（CNY）** 当前欠款 = 15000 · 年利率 (%) = 18 · 最低还款比例 (%) = 10
+
+**测算结果 (CNY)** 预计还清月数 = 68 · 累计利息 = ¥2,638.57 · 首月最低还款额 = ¥1,500.00 · 起始欠款 = ¥15,000.00
+
+**关键结果表**
+
+| 指标 | 结果 | 说明 |
+| --- | --- | --- |
+| 预计月数 | 68 | 代表会被高利率拖多久 |
+| 累计利息 | ¥2,638.57 | 最低还款的真正代价 |
+| 起始最低还款 | ¥1,500.00 | 第一个月最少要还多少 |
+
+**年利率 (%)敏感度对比**
+
+| 年利率 (%) | 预计还清月数 | 累计利息 | 首月最低还款额 |
+| --- | --- | --- | --- |
+| 17.00 | 67 | ¥2,467.82 | ¥1,500.00 |
+| 18.00 | 68 | ¥2,638.57 | ¥1,500.00 |
+| 19.00 | 68 | ¥2,812.70 | ¥1,500.00 |
+
+**当前欠款敏感度对比**
+
+| 当前欠款 | 预计还清月数 | 累计利息 | 首月最低还款额 |
+| --- | --- | --- | --- |
+| 12,750 | 66 | ¥2,241.51 | ¥1,275.00 |
+| 15,000 | 68 | ¥2,638.57 | ¥1,500.00 |
+| 17,250 | 69 | ¥3,035.63 | ¥1,725.00 |
+
+**常见问题**
+
+- **最低还款会影响信用吗？** 具体影响取决于规则和记录，但长期高负债通常不会是理想状态。
+
+### [Credit Card Monthly Interest & APR Calculator](https://calcwisehub.com/calculators/credit-card-interest/) / [信用卡月利息与滚动计息计算器](https://calcwisehub.com/zh/calculators/credit-card-interest/)
+
+#### USD worked example
+
+**Formula** Monthly periodic rate = APR ÷ 12. First-month interest = Balance × APR ÷ 12. Daily periodic rate = APR ÷ 365. For a constant balance without daily compounding, 30-day interest = Balance × (APR ÷ 365) × 30 days. With no payments or purchases, monthly compounding gives B₀ × [(1 + APR ÷ 12)^m − 1] in total interest.
+
+**USD baseline inputs** Current Balance = 5000 · Annual Interest Rate (%) = 21.99 · Months Carried = 12
+
+**Results (USD)** Ending Balance = $6,217.37 · Interest Charged = $1,217.37 · Monthly Rate = 1.83% · Starting Balance = $5,000.00 · First Month (APR ÷ 12) = $91.63 · 30 Days (APR ÷ 365) = $90.37
+
+**Longer carry, higher cost**
+
+| Months | Ending balance (balance + interest) | Interest |
+| --- | --- | --- |
+| 1 | $5,091.63 | $91.63 |
+| 3 | $5,279.94 | $279.94 |
+| 6 | $5,575.56 | $575.56 |
+| 12 | $6,217.37 | $1,217.37 |
+
+**Sensitivity by Months Carried**
+
+| Months Carried | Ending Balance | Interest Charged | Monthly Rate |
+| --- | --- | --- | --- |
+| 10 | $5,995.62 | $995.62 | 1.83% |
+| 12 | $6,217.37 | $1,217.37 | 1.83% |
+| 14 | $6,447.33 | $1,447.33 | 1.83% |
+
+**Sensitivity by Annual Interest Rate (%)**
+
+| Annual Interest Rate (%) | Ending Balance | Interest Charged | Monthly Rate |
+| --- | --- | --- | --- |
+| 20.99 | $6,156.59 | $1,156.59 | 1.75% |
+| 21.99 | $6,217.37 | $1,217.37 | 1.83% |
+| 22.99 | $6,278.70 | $1,278.70 | 1.92% |
+
+**FAQ**
+
+- **How do I calculate monthly interest on my credit card?** The monthly periodic rate is APR ÷ 12. Use Balance × APR ÷ 12 for the first month. A $5,000 balance at 21.99% APR costs $91.63 rounded to cents. The projection compounds monthly with no new charges or payments.
+- **How to calculate credit card interest charges from APR?** With a daily periodic rate of APR ÷ 365, use Balance × (APR ÷ 365) × 30 days for an unchanged balance without daily compounding. At 21.99% on $5,000 that is $90.37. Check the issuer’s day count, daily balances, compounding and grace period.
+- **What happens if I only make the minimum payment?** It usually lengthens the payoff period significantly and increases the total interest cost.
+
+#### 人民币算例（CNY）
+
+**公式** 月利率 = 年利率 ÷ 12，首月利息 = 欠款 × 年利率 ÷ 12。日利率 = 年利率 ÷ 365，余额不变且不按日复利时，30 天利息 = 欠款 × (年利率 ÷ 365) × 30。无还款、无新增消费时，按月复利累计利息 = 初始欠款 × [(1 + 年利率 ÷ 12)^月数 − 1]。
+
+**人民币基准输入（CNY）** 当前欠款 = 12000 · 年利率 (%) = 18 · 滚动月数 = 12
+
+**测算结果 (CNY)** 期末欠款本息 = ¥14,347.42 · 累计利息 = ¥2,347.42 · 月利率 = 1.50% · 原始欠款 = ¥12,000.00 · 首月利息（按月计息） = ¥180.00 · 30 天利息（按日单利） = ¥177.53
+
+**时间越长成本越高**
+
+| 滚动月数 | 滚动后欠款（含原欠款+利息） | 累计利息 |
+| --- | --- | --- |
+| 1 | ¥12,180.00 | ¥180.00 |
+| 3 | ¥12,548.14 | ¥548.14 |
+| 6 | ¥13,121.32 | ¥1,121.32 |
+| 12 | ¥14,347.42 | ¥2,347.42 |
+
+**滚动月数敏感度对比**
+
+| 滚动月数 | 期末欠款本息 | 累计利息 | 月利率 |
+| --- | --- | --- | --- |
+| 10 | ¥13,926.49 | ¥1,926.49 | 1.50% |
+| 12 | ¥14,347.42 | ¥2,347.42 | 1.50% |
+| 14 | ¥14,781.07 | ¥2,781.07 | 1.50% |
+
+**年利率 (%)敏感度对比**
+
+| 年利率 (%) | 期末欠款本息 | 累计利息 | 月利率 |
+| --- | --- | --- | --- |
+| 17.00 | ¥14,206.70 | ¥2,206.70 | 1.42% |
+| 18.00 | ¥14,347.42 | ¥2,347.42 | 1.50% |
+| 19.00 | ¥14,489.41 | ¥2,489.41 | 1.58% |
+
+**常见问题**
+
+- **信用卡每月利息怎么算？** 把年利率除以 12 得到月利率，再乘以欠款余额。例如欠款 12000 元，年利率 18%，首月利息为 180 元。若不还款也不新增消费，下个月的计息本金会包含这笔利息。
+- **如何按年利率换算信用卡每天的利息？** 按全年 365 天计息，日利率为年利率 ÷ 365。假设余额不变且不按日复利，12000 元 × (18% ÷ 365) × 30 天约为 177.53 元。账单天数、还款时间、免息期和发卡行计息规则都会影响实际费用。
+- **只还最低还款会怎样？** 通常会显著拉长还款时间，并带来更高总利息。
+
+### [Credit Card Installment Fee & True Cost Calculator](https://calcwisehub.com/calculators/credit-card-installment/) / [信用卡账单分期手续费与真实成本计算器](https://calcwisehub.com/zh/calculators/credit-card-installment/)
+
+#### USD worked example
+
+**Formula** Monthly payment = principal ÷ months + principal × monthly fee rate. Total fees = principal × monthly fee rate × months + upfront fee. Cost ratio = total fees ÷ principal, without annualizing.
+
+**USD baseline inputs** Purchase Amount = 2400 · Installment Months = 12 · Monthly Fee Rate (%) = 0.75 · Upfront Fee = 0
+
+**Results (USD)** Monthly Installment = $218.00 · Total Fees = $216.00 · Total Payment (Principal + Fees) = $2,616.00 · Fee Ratio = 9.00%
+
+**Installment comparison by term**
+
+| Months | Monthly payment | Total fees | Total payment (principal + fees) |
+| --- | --- | --- | --- |
+| 3 | $818.00 | $54.00 | $2,454.00 |
+| 6 | $418.00 | $108.00 | $2,508.00 |
+| 12 | $218.00 | $216.00 | $2,616.00 |
+| 24 | $118.00 | $432.00 | $2,832.00 |
+
+**Sensitivity by Installment Months**
+
+| Installment Months | Monthly Installment | Total Fees | Total Payment (Principal + Fees) |
+| --- | --- | --- | --- |
+| 10 | $258.00 | $180.00 | $2,580.00 |
+| 12 | $218.00 | $216.00 | $2,616.00 |
+| 14 | $189.43 | $252.00 | $2,652.00 |
+
+**Sensitivity by Monthly Fee Rate (%)**
+
+| Monthly Fee Rate (%) | Monthly Installment | Total Fees | Total Payment (Principal + Fees) |
+| --- | --- | --- | --- |
+| 0.00 | $200.00 | $0.00 | $2,400.00 |
+| 0.75 | $218.00 | $216.00 | $2,616.00 |
+| 1.75 | $242.00 | $504.00 | $2,904.00 |
+
+**FAQ**
+
+- **Is installment always better than minimum payment?** It is often more predictable than carrying a balance with minimum payments because the term and fees are clearer, but whether it is cheaper still depends on the fee level and how quickly you could repay otherwise.
+
+#### 人民币算例（CNY）
+
+**公式** 每期应还 = 分期本金 ÷ 期数 + 分期本金 × 月手续费率。总手续费 = 分期本金 × 月手续费率 × 期数 + 一次性费用。成本占比 = 总手续费 ÷ 本金，未做年化折算。
+
+**人民币基准输入（CNY）** 分期金额 = 12000 · 分期期数（月） = 12 · 每月手续费率 (%) = 0.6 · 一次性手续费 = 0
+
+**测算结果 (CNY)** 每月还款 = ¥1,072.00 · 总手续费 = ¥864.00 · 分期总支付（含本金+手续费） = ¥12,864.00 · 手续费占比 = 7.20%
+
+**不同期数下的分期参考**
+
+| 期数 | 每月还款 | 总手续费 | 总支付（含本金+手续费） |
+| --- | --- | --- | --- |
+| 3 | ¥4,072.00 | ¥216.00 | ¥12,216.00 |
+| 6 | ¥2,072.00 | ¥432.00 | ¥12,432.00 |
+| 12 | ¥1,072.00 | ¥864.00 | ¥12,864.00 |
+| 24 | ¥572.00 | ¥1,728.00 | ¥13,728.00 |
+
+**分期期数（月）敏感度对比**
+
+| 分期期数（月） | 每月还款 | 总手续费 | 分期总支付（含本金+手续费） |
+| --- | --- | --- | --- |
+| 10 | ¥1,272.00 | ¥720.00 | ¥12,720.00 |
+| 12 | ¥1,072.00 | ¥864.00 | ¥12,864.00 |
+| 14 | ¥929.14 | ¥1,008.00 | ¥13,008.00 |
+
+**每月手续费率 (%)敏感度对比**
+
+| 每月手续费率 (%) | 每月还款 | 总手续费 | 分期总支付（含本金+手续费） |
+| --- | --- | --- | --- |
+| 0.00 | ¥1,000.00 | ¥0.00 | ¥12,000.00 |
+| 0.60 | ¥1,072.00 | ¥864.00 | ¥12,864.00 |
+| 1.60 | ¥1,192.00 | ¥2,304.00 | ¥14,304.00 |
+
+**常见问题**
+
+- **信用卡分期一定比最低还款好吗？** 通常比长期最低还款更可控，因为期数和费用更透明，但是否更划算还要看手续费和你能否尽快还清。
+
+### [Debt-to-Income (DTI) Ratio Calculator](https://calcwisehub.com/calculators/debt-ratio/) / [负债收入比（DTI）安全线计算器](https://calcwisehub.com/zh/calculators/debt-ratio/)
+
+#### USD worked example
+
+**Formula** DTI (%) = (Total Monthly Debt Obligations ÷ Gross Monthly Income) × 100. Most mortgage lenders prefer DTI ≤ 36%–43%.
+
+**USD baseline inputs** Monthly Income = 7200 · Monthly Debt Payments = 2150
+
+**Results (USD)** Debt-to-Income = 29.86% · Risk Level = Safe · Disposable Left = $5,050.00 · Debt Share = 29.86%
+
+**Risk-zone reference**
+
+| Range | Risk | Interpretation |
+| --- | --- | --- |
+| <30% | Safe | Usually suggests a comfortable monthly buffer |
+| 30%-50% | Elevated | Calls for more caution before adding debt |
+| >50% | High Risk | Indicates meaningful monthly pressure |
+
+**Sensitivity by Monthly Income**
+
+| Monthly Income | Debt-to-Income | Risk Level | Disposable Left |
+| --- | --- | --- | --- |
+| 6,120 | 35.13% | Elevated | $3,970.00 |
+| 7,200 | 29.86% | Safe | $5,050.00 |
+| 8,280 | 25.97% | Safe | $6,130.00 |
+
+**Sensitivity by Monthly Debt Payments**
+
+| Monthly Debt Payments | Debt-to-Income | Risk Level | Disposable Left |
+| --- | --- | --- | --- |
+| 1,828 | 25.39% | Safe | $5,372.00 |
+| 2,150 | 29.86% | Safe | $5,050.00 |
+| 2,473 | 34.35% | Elevated | $4,727.00 |
+
+**FAQ**
+
+- **Does a high ratio automatically mean no approval?** Not necessarily, but it often means stricter underwriting or a thinner monthly safety margin.
+
+#### 人民币算例（CNY）
+
+**公式** 债务收入比 DTI (%) = (每月总刚性还债支出 ÷ 税前月总收入) × 100%，一般房贷与个人信贷健康安全线建议控制在 36% 以内。
+
+**人民币基准输入（CNY）** 月收入 = 18000 · 月债务支出 = 6500
+
+**测算结果 (CNY)** 负债收入比 = 36.11% · 风险等级 = 偏高 · 月度可支配 = ¥11,500.00 · 债务占收入 = 36.11%
+
+**风险区间参考**
+
+| 区间 | 风险等级 | 解读 |
+| --- | --- | --- |
+| <30% | 安全 | 通常说明现金流空间还较充足 |
+| 30%-50% | 偏高 | 需要更谨慎控制新增负债 |
+| >50% | 高风险 | 现金流承压明显 |
+
+**月收入敏感度对比**
+
+| 月收入 | 负债收入比 | 风险等级 | 月度可支配 |
+| --- | --- | --- | --- |
+| 15,300 | 42.48% | 偏高 | ¥8,800.00 |
+| 18,000 | 36.11% | 偏高 | ¥11,500.00 |
+| 20,700 | 31.40% | 偏高 | ¥14,200.00 |
+
+**月债务支出敏感度对比**
+
+| 月债务支出 | 负债收入比 | 风险等级 | 月度可支配 |
+| --- | --- | --- | --- |
+| 5,525 | 30.69% | 偏高 | ¥12,475.00 |
+| 6,500 | 36.11% | 偏高 | ¥11,500.00 |
+| 7,475 | 41.53% | 偏高 | ¥10,525.00 |
+
+**常见问题**
+
+- **数值高就一定贷不到吗？** 不一定，但通常意味着审批更严格，或者你的现金流安全边际偏低。
+
+### [Emergency Fund Runway & Target Calculator](https://calcwisehub.com/calculators/emergency-fund/) / [家庭紧急备用金目标与存钱周期计算器](https://calcwisehub.com/zh/calculators/emergency-fund/)
+
+#### USD worked example
+
+**Formula** Target Reserve = Monthly Essential Expenses × Target Runway Months; Months to Goal = max(Target − Current Reserve, 0) ÷ Monthly Savings.
+
+**USD baseline inputs** Monthly Essential Spending = 3800 · Months of Coverage = 6 · Current Emergency Fund = 9500 · Monthly Addition = 750
+
+**Results (USD)** Emergency Fund Target = $22,800.00 · Current Gap = $13,300.00 · Months to Fill = 18 months · Current Coverage = 2.5
+
+Round the months needed up to a whole month. Current coverage = current fund / monthly essential spending.
+
+**Reference by coverage months**
+
+| Coverage | Target | Gap |
+| --- | --- | --- |
+| 3 months | $11,400.00 | $1,900.00 |
+| 6 months | $22,800.00 | $13,300.00 |
+| 12 months | $45,600.00 | $36,100.00 |
+
+**Sensitivity by Monthly Essential Spending**
+
+| Monthly Essential Spending | Emergency Fund Target | Current Gap | Months to Fill |
+| --- | --- | --- | --- |
+| 3,230 | $19,380.00 | $9,880.00 | 14 months |
+| 3,800 | $22,800.00 | $13,300.00 | 18 months |
+| 4,370 | $26,220.00 | $16,720.00 | 23 months |
+
+**Sensitivity by Months of Coverage**
+
+| Months of Coverage | Emergency Fund Target | Current Gap | Months to Fill |
+| --- | --- | --- | --- |
+| 5 | $19,000.00 | $9,500.00 | 13 months |
+| 6 | $22,800.00 | $13,300.00 | 18 months |
+| 7 | $26,600.00 | $17,100.00 | 23 months |
+
+**FAQ**
+
+- **Does the emergency fund need to stay in cash?** At least the core portion should stay liquid and low-volatility so it is ready when needed.
+
+#### 人民币算例（CNY）
+
+**公式** 目标应急储备金 = 每月刚性生活支出 × 安全覆盖月数（通常 3～6 个月）；达标所需月数 = 储备缺口 ÷ 每月专门储蓄额。
+
+**人民币基准输入（CNY）** 每月必要支出 = 12000 · 希望覆盖月数 = 6 · 当前备用金 = 30000 · 每月新增储蓄 = 4000
+
+**测算结果 (CNY)** 应急金目标 = ¥72,000.00 · 当前差距 = ¥42,000.00 · 预计补齐时间 = 11个月 · 当前覆盖月数 = 2.5
+
+补齐时间按月向上取整，当前覆盖月数 = 已有应急金 / 每月必要支出。
+
+**不同覆盖月数参考**
+
+| 覆盖月数 | 目标金额 | 当前差距 |
+| --- | --- | --- |
+| 3个月 | ¥36,000.00 | ¥6,000.00 |
+| 6个月 | ¥72,000.00 | ¥42,000.00 |
+| 12个月 | ¥144,000.00 | ¥114,000.00 |
+
+**每月必要支出敏感度对比**
+
+| 每月必要支出 | 应急金目标 | 当前差距 | 预计补齐时间 |
+| --- | --- | --- | --- |
+| 10,200 | ¥61,200.00 | ¥31,200.00 | 8个月 |
+| 12,000 | ¥72,000.00 | ¥42,000.00 | 11个月 |
+| 13,800 | ¥82,800.00 | ¥52,800.00 | 14个月 |
+
+**希望覆盖月数敏感度对比**
+
+| 希望覆盖月数 | 应急金目标 | 当前差距 | 预计补齐时间 |
+| --- | --- | --- | --- |
+| 5 | ¥60,000.00 | ¥30,000.00 | 8个月 |
+| 6 | ¥72,000.00 | ¥42,000.00 | 11个月 |
+| 7 | ¥84,000.00 | ¥54,000.00 | 14个月 |
+
+**常见问题**
+
+- **应急金一定要放现金吗？** 至少核心部分应该保持高流动性和低波动，方便随时使用。
+
+### [Monthly Budget & Savings Rate Calculator](https://calcwisehub.com/calculators/monthly-budget/) / [月度收支预算与储蓄率计算器](https://calcwisehub.com/zh/calculators/monthly-budget/)
+
+#### USD worked example
+
+**Formula** Net Monthly Surplus = Monthly Take-Home Income − (Housing + Food + Transport + Other); Savings Rate = Surplus ÷ Income × 100%.
+
+**USD baseline inputs** Monthly Income = 6400 · Housing Cost = 2100 · Food Cost = 750 · Transport Cost = 480 · Other Spending = 950
+
+**Results (USD)** Monthly Balance = $2,120.00 · Total Spending = $4,280.00 · Savings Rate = 33.13% · Housing Share = 32.81%
+
+**Spending category table**
+
+| Category | Amount | Share of Income |
+| --- | --- | --- |
+| Housing | $2,100.00 | 32.81% |
+| Food | $750.00 | 11.72% |
+| Transport | $480.00 | 7.50% |
+| Other | $950.00 | 14.84% |
+
+**Sensitivity by Monthly Income**
+
+| Monthly Income | Monthly Balance | Total Spending | Savings Rate |
+| --- | --- | --- | --- |
+| 5,440 | $1,160.00 | $4,280.00 | 21.32% |
+| 6,400 | $2,120.00 | $4,280.00 | 33.13% |
+| 7,360 | $3,080.00 | $4,280.00 | 41.85% |
+
+**Sensitivity by Housing Cost**
+
+| Housing Cost | Monthly Balance | Total Spending | Savings Rate |
+| --- | --- | --- | --- |
+| 1,785 | $2,435.00 | $3,965.00 | 38.05% |
+| 2,100 | $2,120.00 | $4,280.00 | 33.13% |
+| 2,415 | $1,805.00 | $4,595.00 | 28.20% |
+
+**FAQ**
+
+- **Does a budget need to be ultra-detailed?** Not necessarily. Getting the biggest categories right is often more effective than tracking every tiny purchase in detail.
+
+#### 人民币算例（CNY）
+
+**公式** 月度净结余 = 月收入 −（住房 + 餐饮 + 交通 + 其他支出）；月储蓄率 = 月度净结余 ÷ 月收入 × 100%。
+
+**人民币基准输入（CNY）** 月收入 = 25000 · 住房支出 = 8000 · 饮食支出 = 3500 · 交通支出 = 1500 · 其他支出 = 4500
+
+**测算结果 (CNY)** 本月结余 = ¥7,500.00 · 总支出 = ¥17,500.00 · 储蓄率 = 30.00% · 住房占比 = 32.00%
+
+**支出分类表**
+
+| 分类 | 金额 | 占收入比例 |
+| --- | --- | --- |
+| 住房 | ¥8,000.00 | 32.00% |
+| 饮食 | ¥3,500.00 | 14.00% |
+| 交通 | ¥1,500.00 | 6.00% |
+| 其他 | ¥4,500.00 | 18.00% |
+
+**月收入敏感度对比**
+
+| 月收入 | 本月结余 | 总支出 | 储蓄率 |
+| --- | --- | --- | --- |
+| 21,250 | ¥3,750.00 | ¥17,500.00 | 17.65% |
+| 25,000 | ¥7,500.00 | ¥17,500.00 | 30.00% |
+| 28,750 | ¥11,250.00 | ¥17,500.00 | 39.13% |
+
+**住房支出敏感度对比**
+
+| 住房支出 | 本月结余 | 总支出 | 储蓄率 |
+| --- | --- | --- | --- |
+| 6,800 | ¥8,700.00 | ¥16,300.00 | 34.80% |
+| 8,000 | ¥7,500.00 | ¥17,500.00 | 30.00% |
+| 9,200 | ¥6,300.00 | ¥18,700.00 | 25.20% |
+
+**常见问题**
+
+- **预算是不是越细越好？** 不一定。先抓住几类大头支出，通常比把所有小额消费记得很细更有效。
+
+### [Personal Net Worth & Debt-to-Asset Calculator](https://calcwisehub.com/calculators/net-worth/) / [个人与家庭净资产负债表计算器](https://calcwisehub.com/zh/calculators/net-worth/)
+
+#### USD worked example
+
+**Formula** Net Worth = Total Assets (Cash + Investments + Real Estate + Other) − Total Liabilities; Debt-to-Asset Ratio = Liabilities ÷ Assets.
+
+**USD baseline inputs** Cash and Deposits = 28000 · Investments = 115000 · Property Market Value = 380000 · Other Assets = 22000 · Total Debt = 265000
+
+**Results (USD)** Net Worth = $280,000.00 · Total Assets = $545,000.00 · Total Debt = $265,000.00 · Debt Ratio = 48.62%
+
+**Net-worth breakdown**
+
+| Item | Amount | Meaning |
+| --- | --- | --- |
+| Cash | $28,000.00 | Most liquid |
+| Investments | $115,000.00 | Drives growth |
+| Property market value | $380,000.00 | Before mortgage debt |
+| Other assets | $22,000.00 | Included in total assets |
+| Debt | $265,000.00 | Subtracts from net worth |
+
+**Sensitivity by Investments**
+
+| Investments | Net Worth | Total Assets | Total Debt |
+| --- | --- | --- | --- |
+| 97,750 | $262,750.00 | $527,750.00 | $265,000.00 |
+| 115,000 | $280,000.00 | $545,000.00 | $265,000.00 |
+| 132,250 | $297,250.00 | $562,250.00 | $265,000.00 |
+
+**Sensitivity by Cash and Deposits**
+
+| Cash and Deposits | Net Worth | Total Assets | Total Debt |
+| --- | --- | --- | --- |
+| 23,800 | $275,800.00 | $540,800.00 | $265,000.00 |
+| 28,000 | $280,000.00 | $545,000.00 | $265,000.00 |
+| 32,200 | $284,200.00 | $549,200.00 | $265,000.00 |
+
+**FAQ**
+
+- **Is a negative net worth always terrible?** Not always. It is common early in a mortgage or a new business. What matters most is whether the trend is improving.
+
+#### 人民币算例（CNY）
+
+**公式** 个人净资产 = 总资产（现金 + 投资组合 + 房产市值 + 其他资产）− 总负债；资产负债率 = 总负债 ÷ 总资产 × 100%。
+
+**人民币基准输入（CNY）** 现金与存款 = 150000 · 投资资产 = 260000 · 房产市值 = 500000 · 其他资产 = 50000 · 总负债 = 300000
+
+**测算结果 (CNY)** 净资产 = ¥660,000.00 · 总资产 = ¥960,000.00 · 总负债 = ¥300,000.00 · 负债率 = 31.25%
+
+**净资产结构表**
+
+| 项目 | 金额 | 说明 |
+| --- | --- | --- |
+| 现金与存款 | ¥150,000.00 | 流动性最高 |
+| 投资资产 | ¥260,000.00 | 决定增长性 |
+| 房产市值 | ¥500,000.00 | 未扣除房贷 |
+| 其他资产 | ¥50,000.00 | 其他计入总资产的项目 |
+| 总负债 | ¥300,000.00 | 决定净资产被扣掉多少 |
+
+**投资资产敏感度对比**
+
+| 投资资产 | 净资产 | 总资产 | 总负债 |
+| --- | --- | --- | --- |
+| 221,000 | ¥621,000.00 | ¥921,000.00 | ¥300,000.00 |
+| 260,000 | ¥660,000.00 | ¥960,000.00 | ¥300,000.00 |
+| 299,000 | ¥699,000.00 | ¥999,000.00 | ¥300,000.00 |
+
+**现金与存款敏感度对比**
+
+| 现金与存款 | 净资产 | 总资产 | 总负债 |
+| --- | --- | --- | --- |
+| 127,500 | ¥637,500.00 | ¥937,500.00 | ¥300,000.00 |
+| 150,000 | ¥660,000.00 | ¥960,000.00 | ¥300,000.00 |
+| 172,500 | ¥682,500.00 | ¥982,500.00 | ¥300,000.00 |
+
+**常见问题**
+
+- **净资产是负数是不是很糟？** 不一定。买房初期、创业早期都可能出现负数，关键是趋势是否在改善。
+
+### [Savings Goal Monthly Deposit Calculator](https://calcwisehub.com/calculators/savings-goal/) / [存钱目标每月需存多少钱计算器](https://calcwisehub.com/zh/calculators/savings-goal/)
+
+#### USD worked example
+
+**Formula** Let i = annual rate ÷ 12 and n = months. Gap = max(target − current savings × (1 + i)^n, 0). Monthly deposit at the start of each month = gap × i ÷ [((1 + i)^n − 1) × (1 + i)], or gap ÷ n at zero interest.
+
+**USD baseline inputs** Target Amount = 50000 · Current Savings = 8000 · Time Horizon (Years) = 4 · Expected Annual Return (%) = 4.25
+
+**Results (USD)** Goal Gap = $40,520.41 · Suggested Monthly Saving = $773.20 · Target Amount = $50,000.00 · Current Progress = 16.00%
+
+**Monthly saving requirement by timeline**
+
+| Years | Suggested Monthly Saving | Gap |
+| --- | --- | --- |
+| 3 years | $1,063.83 | $40,914.17 |
+| 5 years | $599.04 | $40,109.58 |
+| 8 years | $338.57 | $38,767.17 |
+
+**Sensitivity by Time Horizon (Years)**
+
+| Time Horizon (Years) | Goal Gap | Suggested Monthly Saving | Target Amount |
+| --- | --- | --- | --- |
+| 1 | $41,653.30 | $3,392.00 | $50,000.00 |
+| 4 | $40,520.41 | $773.20 | $50,000.00 |
+| 9 | $38,280.36 | $290.56 | $50,000.00 |
+
+**Sensitivity by Expected Annual Return (%)**
+
+| Expected Annual Return (%) | Goal Gap | Suggested Monthly Saving | Target Amount |
+| --- | --- | --- | --- |
+| 3.25 | $40,890.97 | $796.72 | $50,000.00 |
+| 4.25 | $40,520.41 | $773.20 | $50,000.00 |
+| 5.25 | $40,135.10 | $749.96 | $50,000.00 |
+
+**FAQ**
+
+- **Do I need to add a return assumption?** A conservative return assumption is usually helpful. Even for pure saving plans, it creates a more realistic estimate.
+
+#### 人民币算例（CNY）
+
+**公式** 设月利率 i = 年利率 ÷ 12，期数为 n 个月。缺口 = max(目标金额 − 现有储蓄 × (1 + i)^n, 0)。月初存款额 = 缺口 × i ÷ [((1 + i)^n − 1) × (1 + i)]，零利率时为缺口 ÷ n。
+
+**人民币基准输入（CNY）** 目标金额 = 500000 · 当前存款 = 100000 · 目标年限 = 5 · 预期收益率 (%) = 2.8
+
+**测算结果 (CNY)** 目标差额 = ¥384,991.38 · 建议月储蓄 = ¥5,971.38 · 目标金额 = ¥500,000.00 · 当前进度 = 20.00%
+
+**不同年限下的月储蓄要求**
+
+| 目标年限 | 建议月储蓄 | 目标差额 |
+| --- | --- | --- |
+| 3年 | ¥10,406.31 | ¥391,247.75 |
+| 5年 | ¥5,971.38 | ¥384,991.38 |
+| 8年 | ¥3,480.79 | ¥374,925.54 |
+
+**目标年限敏感度对比**
+
+| 目标年限 | 目标差额 | 建议月储蓄 | 目标金额 |
+| --- | --- | --- | --- |
+| 1 | ¥397,163.79 | ¥32,598.32 | ¥500,000.00 |
+| 5 | ¥384,991.38 | ¥5,971.38 | ¥500,000.00 |
+| 10 | ¥367,730.17 | ¥2,652.76 | ¥500,000.00 |
+
+**预期收益率 (%)敏感度对比**
+
+| 预期收益率 (%) | 目标差额 | 建议月储蓄 | 目标金额 |
+| --- | --- | --- | --- |
+| 1.80 | ¥390,589.95 | ¥6,216.84 | ¥500,000.00 |
+| 2.80 | ¥384,991.38 | ¥5,971.38 | ¥500,000.00 |
+| 3.80 | ¥379,111.34 | ¥5,729.09 | ¥500,000.00 |
+
+**常见问题**
+
+- **收益率是不是必须填写？** 建议填写一个保守值。即使你只是做存款规划，也可以更接近现实地估算目标难度。
+
+## Paycheck, Tax & Business Margin / 薪资税务与商业利润核算
+
+**Category FAQ**
+
+- **What is the difference between Profit Margin and Markup?** Margin divides profit by selling price, whereas markup divides profit by cost. A $100 item sold for $150 has a 50% markup, but only a 33.33% gross margin.
+- **Why convert gross pay or quotes into net after-tax figures before committing?** Progressive tax brackets, payroll deductions, and VAT/sales tax compress headline raises; comparing net cash retained prevents mispricing offers or contracts.
+
+**本类常见问题**
+
+- **毛利率（Margin）和加价率（Markup）有什么区别？** 利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。
+- **谈薪或接单报价时为什么要先折算有效税负？** 累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。
+
+### [Hourly Paycheck & Net Take-Home Pay Calculator](https://calcwisehub.com/calculators/paycheck/) / [时薪与排班月到手工资计算器](https://calcwisehub.com/zh/calculators/paycheck/)
+
+#### USD worked example
+
+**Formula** Monthly Gross = Hourly Rate × Hours/Week × Weeks/Month; Net Pay = Monthly Gross × (1 − Effective Tax & Withholding %).
+
+**USD baseline inputs** Hourly Rate = 24 · Hours per Week = 40 · Estimated Tax / Withholding (%) = 20 · Weeks per Month = 4.33
+
+**Results (USD)** Monthly Gross Pay = $4,156.80 · Estimated Withholding = $831.36 · Monthly Net Pay = $3,325.44 · Weekly Gross Pay = $960.00
+
+**Paycheck breakdown**
+
+| Item | Amount | Meaning |
+| --- | --- | --- |
+| Weekly gross | $960.00 | - |
+| Monthly gross | $4,156.80 | Converted from average weeks per month |
+| Monthly net | $3,325.44 | After estimated withholding |
+
+**Sensitivity by Weeks per Month**
+
+| Weeks per Month | Monthly Gross Pay | Estimated Withholding | Monthly Net Pay |
+| --- | --- | --- | --- |
+| 3.7 | $3,552.00 | $710.40 | $2,841.60 |
+| 4.3 | $4,128.00 | $825.60 | $3,302.40 |
+| 5.0 | $4,800.00 | $960.00 | $3,840.00 |
+
+**Sensitivity by Hourly Rate**
+
+| Hourly Rate | Monthly Gross Pay | Estimated Withholding | Monthly Net Pay |
+| --- | --- | --- | --- |
+| 23 | $3,983.60 | $796.72 | $3,186.88 |
+| 24 | $4,156.80 | $831.36 | $3,325.44 |
+| 25 | $4,330.00 | $866.00 | $3,464.00 |
+
+**FAQ**
+
+- **Is this an exact payslip?** No. It is best used as a quick estimate and comparison tool.
+
+#### 人民币算例（CNY）
+
+**公式** 月税前工资 = 时薪 × 每周工时 × 每月折算周数（4.33 周）；预估月到手 = 月税前工资 × (1 − 综合预扣税费率)。
+
+**人民币基准输入（CNY）** 时薪 = 85 · 每周工时 = 40 · 预估扣税比例 (%) = 15 · 每月换算周数 = 4.33
+
+**测算结果 (CNY)** 月税前工资 = ¥14,722.00 · 预估扣税 = ¥2,208.30 · 月到手工资 = ¥12,513.70 · 周税前工资 = ¥3,400.00
+
+**工资拆解**
+
+| 项目 | 金额 | 说明 |
+| --- | --- | --- |
+| 周税前 | ¥3,400.00 | - |
+| 月税前 | ¥14,722.00 | 按平均月周数换算 |
+| 月到手 | ¥12,513.70 | 扣除预估税费后 |
+
+**每月换算周数敏感度对比**
+
+| 每月换算周数 | 月税前工资 | 预估扣税 | 月到手工资 |
+| --- | --- | --- | --- |
+| 3.7 | ¥12,580.00 | ¥1,887.00 | ¥10,693.00 |
+| 4.3 | ¥14,620.00 | ¥2,193.00 | ¥12,427.00 |
+| 5.0 | ¥17,000.00 | ¥2,550.00 | ¥14,450.00 |
+
+**时薪敏感度对比**
+
+| 时薪 | 月税前工资 | 预估扣税 | 月到手工资 |
+| --- | --- | --- | --- |
+| 84 | ¥14,548.80 | ¥2,182.32 | ¥12,366.48 |
+| 85 | ¥14,722.00 | ¥2,208.30 | ¥12,513.70 |
+| 86 | ¥14,895.20 | ¥2,234.28 | ¥12,660.92 |
+
+**常见问题**
+
+- **结果是精确工资单吗？** 不是，它更适合作为快速估算和比较。
+
+### [Monthly Salary Tax & Net Income Estimator](https://calcwisehub.com/calculators/income-tax/) / [个人所得税与税后到手月薪计算器](https://calcwisehub.com/zh/calculators/income-tax/)
+
+#### USD worked example
+
+**Formula** Annual taxable pay A = 12 × max(monthly pay − pre-tax deductions − 1,250, 0). Monthly tax = max(A × illustrative rate − offset, 0) ÷ 12. The example bands are for comparisons only and do not reproduce IRS withholding tables.
+
+**USD baseline inputs** Monthly Gross Income = 6000 · Social / Benefits Deduction = 700 · Extra Deductions = 400
+
+**Results (USD)** Net Monthly Income = $4,743.00 · Estimated Monthly Tax = $557.00 · Taxable Income = $3,650.00 · Tax Burden = 9.28%
+
+Use the first matching annual ceiling below. Net pay = gross pay − social or benefit deductions − monthly tax. Extra deductions affect taxable pay only.
+
+**Illustrative tax bands (USD) with a monthly deduction of 1250**
+
+| Annual taxable pay up to (inclusive) | Rate | Offset |
+| --- | --- | --- |
+| 24000 | 10% | 0 |
+| 72000 | 18% | 1200 |
+| 180000 | 24% | 6000 |
+| No ceiling | 30% | 15000 |
+
+**Take-home reference by income band**
+
+| Gross | Net | Tax Burden |
+| --- | --- | --- |
+| $4,800.00 | $3,759.00 | 7.10% |
+| $6,000.00 | $4,743.00 | 9.28% |
+| $7,200.00 | $5,727.00 | 10.74% |
+
+**Sensitivity by Monthly Gross Income**
+
+| Monthly Gross Income | Net Monthly Income | Estimated Monthly Tax | Taxable Income |
+| --- | --- | --- | --- |
+| 5,100 | $4,005.00 | $395.00 | $2,750.00 |
+| 6,000 | $4,743.00 | $557.00 | $3,650.00 |
+| 6,900 | $5,481.00 | $719.00 | $4,550.00 |
+
+**Sensitivity by Social / Benefits Deduction**
+
+| Social / Benefits Deduction | Net Monthly Income | Estimated Monthly Tax | Taxable Income |
+| --- | --- | --- | --- |
+| 595 | $4,829.10 | $575.90 | $3,755.00 |
+| 700 | $4,743.00 | $557.00 | $3,650.00 |
+| 805 | $4,656.90 | $538.10 | $3,545.00 |
+
+**FAQ**
+
+- **Why is the net-pay result only an estimate?** Tax systems, payroll deductions, and personal situations differ across countries and employers. This result is designed for early decision-making, not for replacing an official payslip.
+- **Can I use it for cross-border job decisions?** Yes. It is especially useful for relative comparison, but you should still confirm the local tax rules and employer benefit setup before making a final decision.
+
+#### 人民币算例（CNY）
+
+**公式** 年应纳税所得额 A = 12 × max(月薪 − 社保等扣款 − 专项附加扣除 − 5000, 0)。月均税额 = max(A × 对应税率 − 速算扣除数, 0) ÷ 12。按全年收入稳定估算，实际各月预扣金额可能不同。
+
+**人民币基准输入（CNY）** 税前月收入 = 20000 · 社保/福利扣除 = 3000 · 专项附加扣除 = 1000
+
+**测算结果 (CNY)** 税后月收入 = ¥16,110.00 · 预估月税额 = ¥890.00 · 综合扣除后应税额 = ¥11,000.00 · 税负比例 = 4.45%
+
+按下表从上往下匹配首个适用档位。税后月收入 = 税前月薪 − 社保等扣款 − 月均税额，专项附加扣除只影响应税额。
+
+**测算所用税档（CNY），每月基本减除费用 5000 元**
+
+| 年应纳税所得额上限（含） | 税率 | 速算扣除数 |
+| --- | --- | --- |
+| 36000 | 3% | 0 |
+| 144000 | 10% | 2520 |
+| 300000 | 20% | 16920 |
+| 420000 | 25% | 31920 |
+| 660000 | 30% | 52920 |
+| 960000 | 35% | 85920 |
+| 无上限 | 45% | 181920 |
+
+**不同收入水平的税后参考**
+
+| 税前月收入 | 税后月收入 | 税负比例 |
+| --- | --- | --- |
+| ¥16,000.00 | ¥12,510.00 | 3.06% |
+| ¥20,000.00 | ¥16,110.00 | 4.45% |
+| ¥24,000.00 | ¥19,410.00 | 6.63% |
+
+**税前月收入敏感度对比**
+
+| 税前月收入 | 税后月收入 | 预估月税额 | 综合扣除后应税额 |
+| --- | --- | --- | --- |
+| 17,000 | ¥13,410.00 | ¥590.00 | ¥8,000.00 |
+| 20,000 | ¥16,110.00 | ¥890.00 | ¥11,000.00 |
+| 23,000 | ¥18,610.00 | ¥1,390.00 | ¥14,000.00 |
+
+**社保/福利扣除敏感度对比**
+
+| 社保/福利扣除 | 税后月收入 | 预估月税额 | 综合扣除后应税额 |
+| --- | --- | --- | --- |
+| 2,550 | ¥16,515.00 | ¥935.00 | ¥11,450.00 |
+| 3,000 | ¥16,110.00 | ¥890.00 | ¥11,000.00 |
+| 3,450 | ¥15,705.00 | ¥845.00 | ¥10,550.00 |
+
+**常见问题**
+
+- **为什么税后结果只是估算？** 因为各国税务制度、社保缴纳基数、专项扣除和个人情况可能不同。这个结果适合做初步判断，不等于最终薪资单。
+- **跨国求职时还能用吗？** 可以。它特别适合用来做相对比较，但正式决定前仍建议核对当地税务和雇主福利规则。
+
+### [Profit Margin & Markup Percentage Calculator](https://calcwisehub.com/calculators/profit-margin/) / [销售净利润率与成本加价率计算器](https://calcwisehub.com/zh/calculators/profit-margin/)
+
+#### USD worked example
+
+**Formula** Net Profit = Revenue − Total Cost; Profit Margin (%) = (Profit ÷ Revenue) × 100; Markup (%) = (Profit ÷ Total Cost) × 100.
+
+**USD baseline inputs** Revenue = 45000 · Total Cost = 29500
+
+**Results (USD)** Profit = $15,500.00 · Profit Margin = 34.44% · Revenue = $45,000.00 · Cost = $29,500.00 · Markup = 52.54%
+
+**Different revenue scenarios**
+
+| Revenue | Profit | Margin |
+| --- | --- | --- |
+| $40,500.00 | $11,000.00 | 27.16% |
+| $45,000.00 | $15,500.00 | 34.44% |
+| $49,500.00 | $20,000.00 | 40.40% |
+
+**Sensitivity by Revenue**
+
+| Revenue | Profit | Profit Margin | Revenue |
+| --- | --- | --- | --- |
+| 38,250 | $8,750.00 | 22.88% | $38,250.00 |
+| 45,000 | $15,500.00 | 34.44% | $45,000.00 |
+| 51,750 | $22,250.00 | 43.00% | $51,750.00 |
+
+**Sensitivity by Total Cost**
+
+| Total Cost | Profit | Profit Margin | Revenue |
+| --- | --- | --- | --- |
+| 25,075 | $19,925.00 | 44.28% | $45,000.00 |
+| 29,500 | $15,500.00 | 34.44% | $45,000.00 |
+| 33,925 | $11,075.00 | 24.61% | $45,000.00 |
+
+**FAQ**
+
+- **What profit margin is considered healthy?** There is no universal answer. It depends on industry, fixed cost, and growth stage.
+
+#### 人民币算例（CNY）
+
+**公式** 净利润 = 营业收入 − 总成本；销售利润率 (%) = (利润 ÷ 营业收入) × 100%；成本加价率 (%) = (利润 ÷ 总成本) × 100%。
+
+**人民币基准输入（CNY）** 营业收入 = 100000 · 总成本 = 68000
+
+**测算结果 (CNY)** 利润 = ¥32,000.00 · 利润率 = 32.00% · 收入 = ¥100,000.00 · 成本 = ¥68,000.00 · 成本加价率 = 47.06%
+
+**不同收入情景**
+
+| 收入 | 利润 | 利润率 |
+| --- | --- | --- |
+| ¥90,000.00 | ¥22,000.00 | 24.44% |
+| ¥100,000.00 | ¥32,000.00 | 32.00% |
+| ¥110,000.00 | ¥42,000.00 | 38.18% |
+
+**营业收入敏感度对比**
+
+| 营业收入 | 利润 | 利润率 | 收入 |
+| --- | --- | --- | --- |
+| 85,000 | ¥17,000.00 | 20.00% | ¥85,000.00 |
+| 100,000 | ¥32,000.00 | 32.00% | ¥100,000.00 |
+| 115,000 | ¥47,000.00 | 40.87% | ¥115,000.00 |
+
+**总成本敏感度对比**
+
+| 总成本 | 利润 | 利润率 | 收入 |
+| --- | --- | --- | --- |
+| 57,800 | ¥42,200.00 | 42.20% | ¥100,000.00 |
+| 68,000 | ¥32,000.00 | 32.00% | ¥100,000.00 |
+| 78,200 | ¥21,800.00 | 21.80% | ¥100,000.00 |
+
+**常见问题**
+
+- **利润率多少才算健康？** 没有绝对标准，要看行业、固定成本和增长阶段。
+
+### [Gross Margin & Unit COGS Profit Calculator](https://calcwisehub.com/calculators/gross-margin/) / [商品毛利率与进销差价计算器](https://calcwisehub.com/zh/calculators/gross-margin/)
+
+#### USD worked example
+
+**Formula** Gross Profit = Selling Price − COGS; Gross Margin (%) = [(Selling Price − COGS) ÷ Selling Price] × 100.
+
+**USD baseline inputs** Selling Price = 299 · Product Cost = 168
+
+**Results (USD)** Gross Profit = $131.00 · Gross Margin = 43.81% · Revenue = $299.00 · Product Cost = $168.00
+
+**Different pricing scenarios**
+
+| Price | Gross Profit | Gross Margin |
+| --- | --- | --- |
+| $269.10 | $101.10 | 37.57% |
+| $299.00 | $131.00 | 43.81% |
+| $328.90 | $160.90 | 48.92% |
+
+**Sensitivity by Selling Price**
+
+| Selling Price | Gross Profit | Gross Margin | Revenue |
+| --- | --- | --- | --- |
+| 254 | $86.00 | 33.86% | $254.00 |
+| 299 | $131.00 | 43.81% | $299.00 |
+| 344 | $176.00 | 51.16% | $344.00 |
+
+**Sensitivity by Product Cost**
+
+| Product Cost | Gross Profit | Gross Margin | Revenue |
+| --- | --- | --- | --- |
+| 143 | $156.00 | 52.17% | $299.00 |
+| 168 | $131.00 | 43.81% | $299.00 |
+| 193 | $106.00 | 35.45% | $299.00 |
+
+**FAQ**
+
+- **Does a high gross margin always mean profitability?** Not always. Advertising, labor, rent, and other overhead still matter.
+
+#### 人民币算例（CNY）
+
+**公式** 单品毛利 = 销售价格 − 直接产品成本（COGS）；毛利率 (%) = (毛利 ÷ 销售价格) × 100%。
+
+**人民币基准输入（CNY）** 销售收入 = 299 · 产品成本 = 168
+
+**测算结果 (CNY)** 毛利润 = ¥131.00 · 毛利率 = 43.81% · 销售收入 = ¥299.00 · 产品成本 = ¥168.00
+
+**不同售价情景**
+
+| 售价 | 毛利润 | 毛利率 |
+| --- | --- | --- |
+| ¥269.10 | ¥101.10 | 37.57% |
+| ¥299.00 | ¥131.00 | 43.81% |
+| ¥328.90 | ¥160.90 | 48.92% |
+
+**销售收入敏感度对比**
+
+| 销售收入 | 毛利润 | 毛利率 | 销售收入 |
+| --- | --- | --- | --- |
+| 254 | ¥86.00 | 33.86% | ¥254.00 |
+| 299 | ¥131.00 | 43.81% | ¥299.00 |
+| 344 | ¥176.00 | 51.16% | ¥344.00 |
+
+**产品成本敏感度对比**
+
+| 产品成本 | 毛利润 | 毛利率 | 销售收入 |
+| --- | --- | --- | --- |
+| 143 | ¥156.00 | 52.17% | ¥299.00 |
+| 168 | ¥131.00 | 43.81% | ¥299.00 |
+| 193 | ¥106.00 | 35.45% | ¥299.00 |
+
+**常见问题**
+
+- **毛利率高就一定赚钱吗？** 不一定，还要看投放、人工、租金和其他费用。
+
+### [Sales Tax & Out-the-Door Price Calculator](https://calcwisehub.com/calculators/sales-tax/) / [消费税与美国购物税后总价计算器](https://calcwisehub.com/zh/calculators/sales-tax/)
+
+#### USD worked example
+
+**Formula** Sales Tax = Pre-Tax Price × (Tax Rate ÷ 100); Out-the-Door Total = Pre-Tax Price + Sales Tax.
+
+**USD baseline inputs** Pre-Tax Amount = 100 · Sales Tax Rate (%) = 8.25
+
+**Results (USD)** Pre-Tax Amount = $100.00 · Sales Tax = $8.25 · After-Tax Total = $108.25 · Tax Rate = 8.25%
+
+**Price breakdown**
+
+| Item | Amount | Meaning |
+| --- | --- | --- |
+| Pre-tax | $100.00 | - |
+| Tax | $8.25 | Calculated from the entered rate |
+| Total | $108.25 | Final payment estimate |
+
+**Sensitivity by Sales Tax Rate (%)**
+
+| Sales Tax Rate (%) | Pre-Tax Amount | Sales Tax | After-Tax Total |
+| --- | --- | --- | --- |
+| 7.25 | $100.00 | $7.25 | $107.25 |
+| 8.25 | $100.00 | $8.25 | $108.25 |
+| 9.25 | $100.00 | $9.25 | $109.25 |
+
+**Sensitivity by Pre-Tax Amount**
+
+| Pre-Tax Amount | Pre-Tax Amount | Sales Tax | After-Tax Total |
+| --- | --- | --- | --- |
+| 85 | $85.00 | $7.01 | $92.01 |
+| 100 | $100.00 | $8.25 | $108.25 |
+| 115 | $115.00 | $9.49 | $124.49 |
+
+**FAQ**
+
+- **Is sales tax always a single flat rate?** Not always. States, cities, and product categories can differ.
+
+#### 人民币算例（CNY）
+
+**公式** 销售税额 = 税前标价 × 销售税率；含税实付总价 = 税前标价 + 销售税额。
+
+**人民币基准输入（CNY）** 税前金额 = 100 · 销售税率 (%) = 8.25
+
+**测算结果 (CNY)** 税前金额 = ¥100.00 · 销售税 = ¥8.25 · 税后总价 = ¥108.25 · 税率 = 8.25%
+
+**价格拆解**
+
+| 项目 | 金额 | 说明 |
+| --- | --- | --- |
+| 税前金额 | ¥100.00 | - |
+| 税额 | ¥8.25 | 按税率计算 |
+| 总价 | ¥108.25 | 最终支付参考 |
+
+**销售税率 (%)敏感度对比**
+
+| 销售税率 (%) | 税前金额 | 销售税 | 税后总价 |
+| --- | --- | --- | --- |
+| 7.25 | ¥100.00 | ¥7.25 | ¥107.25 |
+| 8.25 | ¥100.00 | ¥8.25 | ¥108.25 |
+| 9.25 | ¥100.00 | ¥9.25 | ¥109.25 |
+
+**税前金额敏感度对比**
+
+| 税前金额 | 税前金额 | 销售税 | 税后总价 |
+| --- | --- | --- | --- |
+| 85 | ¥85.00 | ¥7.01 | ¥92.01 |
+| 100 | ¥100.00 | ¥8.25 | ¥108.25 |
+| 115 | ¥115.00 | ¥9.49 | ¥124.49 |
+
+**常见问题**
+
+- **销售税一定是统一税率吗？** 不一定，不同州、城市和产品类别可能有差异。
+
+### [VAT Calculator (Add or Remove VAT Inclusive Price)](https://calcwisehub.com/calculators/vat/) / [增值税含税与不含税价互转计算器](https://calcwisehub.com/zh/calculators/vat/)
+
+#### USD worked example
+
+**Formula** Add VAT: Gross = Net × (1 + r). Remove VAT from tax-inclusive price: Net = Gross ÷ (1 + r), VAT = Gross − Net.
+
+**USD baseline inputs** Quoted Amount = 1200 · Price Basis = Net price · add VAT · VAT Rate (%) = 20
+
+**Results (USD)** Pre-tax Amount = $1,200.00 · VAT Amount = $240.00 · Tax-inclusive Total = $1,440.00 · VAT Rate = 20.00%
+
+**VAT breakdown**
+
+| Item | Amount | Meaning |
+| --- | --- | --- |
+| Pre-tax amount | $1,200.00 | The underlying price of the good or service |
+| VAT amount | $240.00 | The tax amount to add |
+| Tax-inclusive total | $1,440.00 | The final quoted or settled amount |
+
+**Sensitivity by VAT Rate (%)**
+
+| VAT Rate (%) | Pre-tax Amount | VAT Amount | Tax-inclusive Total |
+| --- | --- | --- | --- |
+| 19.00 | $1,200.00 | $228.00 | $1,428.00 |
+| 20.00 | $1,200.00 | $240.00 | $1,440.00 |
+| 21.00 | $1,200.00 | $252.00 | $1,452.00 |
+
+**Sensitivity by Quoted Amount**
+
+| Quoted Amount | Pre-tax Amount | VAT Amount | Tax-inclusive Total |
+| --- | --- | --- | --- |
+| 1,020 | $1,020.00 | $204.00 | $1,224.00 |
+| 1,200 | $1,200.00 | $240.00 | $1,440.00 |
+| 1,380 | $1,380.00 | $276.00 | $1,656.00 |
+
+**FAQ**
+
+- **Can I use it for different VAT rates?** Yes. Just enter the applicable VAT rate for your case.
+
+#### 人民币算例（CNY）
+
+**公式** 不含税加增值税：含税价 = 不含税价 × (1 + 税率)；含税价反推不含税：不含税价 = 含税价 ÷ (1 + 税率)，税额 = 含税价 − 不含税价。
+
+**人民币基准输入（CNY）** 报价金额 = 10000 · 报价口径 = 不含税价，加税 · 税率 (%) = 13
+
+**测算结果 (CNY)** 未税金额 = ¥10,000.00 · 增值税 = ¥1,300.00 · 含税金额 = ¥11,300.00 · 税率 = 13.00%
+
+**税额拆分结果**
+
+| 项目 | 金额 | 说明 |
+| --- | --- | --- |
+| 未税金额 | ¥10,000.00 | 商品或服务本身价格 |
+| 增值税 | ¥1,300.00 | 需要额外计入的税费 |
+| 含税金额 | ¥11,300.00 | 最终对外展示或结算金额 |
+
+**税率 (%)敏感度对比**
+
+| 税率 (%) | 未税金额 | 增值税 | 含税金额 |
+| --- | --- | --- | --- |
+| 12.00 | ¥10,000.00 | ¥1,200.00 | ¥11,200.00 |
+| 13.00 | ¥10,000.00 | ¥1,300.00 | ¥11,300.00 |
+| 14.00 | ¥10,000.00 | ¥1,400.00 | ¥11,400.00 |
+
+**报价金额敏感度对比**
+
+| 报价金额 | 未税金额 | 增值税 | 含税金额 |
+| --- | --- | --- | --- |
+| 8,500 | ¥8,500.00 | ¥1,105.00 | ¥9,605.00 |
+| 10,000 | ¥10,000.00 | ¥1,300.00 | ¥11,300.00 |
+| 11,500 | ¥11,500.00 | ¥1,495.00 | ¥12,995.00 |
+
+**常见问题**
+
+- **不同税率下都能用吗？** 可以，只要填入当前适用税率即可。
+
+### [Currency Exchange Rate & FX Conversion Calculator](https://calcwisehub.com/calculators/exchange-rate/) / [跨境外汇汇率换算与结汇金额计算器](https://calcwisehub.com/zh/calculators/exchange-rate/)
+
+#### USD worked example
+
+**Formula** Converted Target Currency = Source Amount × Effective FX Rate; accounts for unit conversion at the quoted cross-currency rate.
+
+**USD baseline inputs** Source Amount = 1000 · Exchange Rate = 0.92
+
+**Results (USD)** Converted Amount = 920.0000 · Applied Rate = 0.9200 · Source Amount = 1,000.00 · Target Currency = USD
+
+**Common rate fluctuation scenarios**
+
+| Scenario | Rate | Converted Amount |
+| --- | --- | --- |
+| Current | 0.9200 | 920.0000 |
+| Down 1% | 0.9108 | 910.8000 |
+| Up 3% | 0.9476 | 947.6000 |
+
+**Sensitivity by Exchange Rate**
+
+| Exchange Rate | Converted Amount | Applied Rate | Source Amount |
+| --- | --- | --- | --- |
+| 0.0000 | 0.0000 | 0.0000 | 1,000.00 |
+| 0.9200 | 920.0000 | 0.9200 | 1,000.00 |
+| 1.9200 | 1,920.0000 | 1.9200 | 1,000.00 |
+
+**Sensitivity by Source Amount**
+
+| Source Amount | Converted Amount | Applied Rate | Source Amount |
+| --- | --- | --- | --- |
+| 850 | 782.0000 | 0.9200 | 850.00 |
+| 1,000 | 920.0000 | 0.9200 | 1,000.00 |
+| 1,150 | 1,058.0000 | 0.9200 | 1,150.00 |
+
+**FAQ**
+
+- **Is the rate live?** This page uses manual-rate input, which works well when you want to match the latest quote from a bank, broker, or payment service.
+
+#### 人民币算例（CNY）
+
+**公式** 目标币种换算金额 = 原币种金额 × 实际结算汇率。
+
+**人民币基准输入（CNY）** 原金额 = 1000 · 汇率 = 7.25
+
+**测算结果 (CNY)** 兑换结果 = 7,250.0000 · 使用汇率 = 7.2500 · 原金额 = 1,000.00 · 目标币种 = CNY
+
+**常见汇率波动区间**
+
+| 场景 | 汇率 | 兑换结果 |
+| --- | --- | --- |
+| 当前 | 7.2500 | 7,250.0000 |
+| 下跌 1% | 7.1775 | 7,177.5000 |
+| 上涨 3% | 7.4675 | 7,467.5000 |
+
+**汇率敏感度对比**
+
+| 汇率 | 兑换结果 | 使用汇率 | 原金额 |
+| --- | --- | --- | --- |
+| 6.2500 | 6,250.0000 | 6.2500 | 1,000.00 |
+| 7.2500 | 7,250.0000 | 7.2500 | 1,000.00 |
+| 8.2500 | 8,250.0000 | 8.2500 | 1,000.00 |
+
+**原金额敏感度对比**
+
+| 原金额 | 兑换结果 | 使用汇率 | 原金额 |
+| --- | --- | --- | --- |
+| 850 | 6,162.5000 | 7.2500 | 850.00 |
+| 1,000 | 7,250.0000 | 7.2500 | 1,000.00 |
+| 1,150 | 8,337.5000 | 7.2500 | 1,150.00 |
+
+**常见问题**
+
+- **这里的汇率是实时的吗？** 当前页面采用手动输入模式，适合对照银行、支付平台或交易软件的实时汇率使用。

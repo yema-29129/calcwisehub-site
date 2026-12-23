@@ -1,0 +1,11 @@
+{
+  "name": "calcwisehub-site",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "submit:indexnow": "node scripts/submit-indexnow.mjs",
+    "submit:baidu": "node scripts/submit-baidu.mjs",
+    "submit:seo": "npm run submit:indexnow && npm run submit:baidu"
+  }
+}

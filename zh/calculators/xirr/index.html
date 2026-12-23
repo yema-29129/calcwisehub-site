@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>XIRR 投资收益率计算器（含公式与敏感度对比表）- CalcwiseHub</title>
-    <meta name="description" content="XIRR 投资收益率计算器：适合现金流日期不规则的投资回报测算，比如分次申购、分红和赎回。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
-    <meta name="keywords" content="XIRR 投资收益率计算器" />
+    <title>XIRR非固定日期现金流年化收益率计算器</title>
+    <meta name="description" content="投资、分红和退出的日期间隔不固定，年化回报怎么算？按每笔资金实际进出日期和金额折现，核对持有天数、累计回款、净收益与不等期内部收益率。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/xirr/" />
@@ -16,20 +15,21 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="XIRR 投资收益率计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta property="og:description" content="XIRR 投资收益率计算器：适合现金流日期不规则的投资回报测算，比如分次申购、分红和赎回。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta property="og:title" content="XIRR非固定日期现金流年化收益率计算器" />
+    <meta property="og:description" content="投资、分红和退出的日期间隔不固定，年化回报怎么算？按每笔资金实际进出日期和金额折现，核对持有天数、累计回款、净收益与不等期内部收益率。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/xirr/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="XIRR 投资收益率计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta name="twitter:description" content="XIRR 投资收益率计算器：适合现金流日期不规则的投资回报测算，比如分次申购、分红和赎回。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="twitter:title" content="XIRR非固定日期现金流年化收益率计算器" />
+    <meta name="twitter:description" content="投资、分红和退出的日期间隔不固定，年化回报怎么算？按每笔资金实际进出日期和金额折现，核对持有天数、累计回款、净收益与不等期内部收益率。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
     <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcwisehub.com/zh/"},{"@type":"ListItem","position":2,"name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/"},{"@type":"ListItem","position":3,"name":"XIRR 投资收益率计算器","item":"https://calcwisehub.com/zh/calculators/xirr/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XIRR 投资收益率计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/xirr/","description":"XIRR 投资收益率计算器：适合现金流日期不规则的投资回报测算，比如分次申购、分红和赎回。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"XIRR 和 IRR 的区别是什么？","acceptedAnswer":{"@type":"Answer","text":"XIRR 会按真实日期折现，IRR 通常默认现金流间隔规则一致。"}},{"@type":"Question","name":"长期复利测算填多少年化收益率比较客观？","acceptedAnswer":{"@type":"Answer","text":"建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。"}},{"@type":"Question","name":"基金费率或税费相差 0.5% 影响大吗？","acceptedAnswer":{"@type":"Answer","text":"在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。"}}]}]</script>
-    <script src="/assets/site.js?v=20261223" defer></script>
-    <script src="/assets/calculators.js?v=20261223" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"XIRR非固定日期现金流年化收益率计算器","item":"https://calcwisehub.com/zh/calculators/xirr/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XIRR非固定日期现金流年化收益率计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/xirr/","description":"投资、分红和退出的日期间隔不固定，年化回报怎么算？按每笔资金实际进出日期和金额折现，核对持有天数、累计回款、净收益与不等期内部收益率。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"XIRR 和 IRR 的区别是什么？","acceptedAnswer":{"@type":"Answer","text":"XIRR 会按真实日期折现，IRR 通常默认现金流间隔规则一致。"}},{"@type":"Question","name":"长期复利测算填多少年化收益率比较客观？","acceptedAnswer":{"@type":"Answer","text":"建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。"}},{"@type":"Question","name":"基金费率或税费相差 0.5% 影响大吗？","acceptedAnswer":{"@type":"Answer","text":"在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <script src="/assets/calculators.js?v=20261223.2" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </header>
 
       <main class="page-stack">
-        
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/zh/">首页</a>
         <span>/</span>
@@ -88,7 +88,7 @@
       </nav>
 
       <section class="kpi-strip" data-kpi-strip>
-        
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>XIRR</span>
@@ -97,34 +97,34 @@
         <div class="kpi-box__value is-accent">27.97%</div>
         <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>持有天数</span>
-          
+
         </div>
         <div class="kpi-box__value ">540天</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>累计回款</span>
-          
+
         </div>
         <div class="kpi-box__value ">¥143,000.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>净收益（回款-投入）</span>
-          
+
         </div>
         <div class="kpi-box__value ">¥43,000.00</div>
-        
+
       </div>
-    
+
       </section>
 
       <div class="ad-slot" data-ad-slot="xirr-top"></div>
@@ -137,55 +137,56 @@
                 <span class="badge">投资理财</span>
                 <span class="badge badge--neutral">默认币种：CNY</span>
               </div>
-              <h1>XIRR 投资收益率计算器</h1>
+              <h1>按实际收付款日期计算 XIRR 年化收益率</h1>
               <p>适合现金流日期不规则的投资回报测算，比如分次申购、分红和赎回。</p>
             </div>
+            <aside class="answer-first-box"><p>投入10万元，中途收到¥8,000分红，持有540天后以13.5万元卖出，按示例日期计算的年化收益率约为27.97%。把每笔收支距首日的天数除以365作为折现年数，再求使净现值为零的利率。</p> <div class="answer-first-meta"><span>最后核验：2026-12-23</span> <a href="https://www.investor.org.cn/" target="_blank" rel="noopener noreferrer">中国投资者网</a></div></aside>
             <div class="calc-highlights">
               <span class="highlight-chip">适合真实投资流水</span><span class="highlight-chip">按日期折现更贴近现实</span><span class="highlight-chip">适合基金和股权项目复盘</span>
             </div>
 
             <form class="form-panel" data-calculator-form="xirr" novalidate>
               <div class="form-grid" data-fields>
-                
+
         <div class="field ">
           <label for="invest-date">买入日期</label>
           <input id="invest-date" name="invest-date" type="date"  value="2025-01-07" />
         </div>
-      
+
         <div class="field ">
           <label for="invest-amount">买入金额</label>
           <input id="invest-amount" name="invest-amount" type="number"  value="100000" />
         </div>
-      
+
         <div class="field ">
           <label for="dividend-date">中途回款日期</label>
           <input id="dividend-date" name="dividend-date" type="date"  value="2026-01-02" />
         </div>
-      
+
         <div class="field ">
           <label for="dividend-amount">中途回款金额</label>
           <input id="dividend-amount" name="dividend-amount" type="number"  value="8000" />
         </div>
-      
+
         <div class="field ">
           <label for="exit-date">退出日期</label>
           <input id="exit-date" name="exit-date" type="date"  value="2026-07-01" />
         </div>
-      
+
         <div class="field ">
           <label for="exit-amount">退出金额</label>
           <input id="exit-amount" name="exit-amount" type="number"  value="135000" />
         </div>
-      
+
               </div>
-              
+
                 <div class="preset-bar">
                   <span class="preset-bar__label">快捷情景预设：</span>
                   <div class="pill-row" data-preset-row>
                     <button type="button" class="pill " data-preset-index="0">稳健起步</button><button type="button" class="pill is-active" data-preset-index="1">标准计划</button><button type="button" class="pill " data-preset-index="2">加速投入 (+25%)</button>
                   </div>
                 </div>
-              
+
               <div class="action-bar">
                 <div class="action-group">
                   <button type="submit" class="glass-btn primary">重新计算</button>
@@ -216,18 +217,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>投入/回款</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>累计回款</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="投资时间线">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,56.5 L280.0,151.7 L560.0,20.3 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,56.5 L280.0,151.7 L560.0,20.3" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,160.0 L280.0,151.7 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,160.0 L280.0,151.7 L560.0,12.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>买入</span>
@@ -260,7 +261,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -280,7 +281,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -315,24 +316,24 @@
           <div class="insight-box"><strong>核心结论速读</strong><p>当投资不是整整一年、现金流也不是整齐地按年发生时，XIRR 会比普通年化更贴近真实结果。</p></div><div class="insight-box"><strong>核心适用场景</strong><p>比起普通 IRR，它更适合基金申赎、股权退出、分红回款这类真实投资流水。</p></div><div class="insight-box"><strong>关键敏感变量</strong><p>用户经常会根据新的回款时间或退出价格回来重算，更贴合实际复盘场景。</p></div>
         </div>
         <div class="article-stack">
-          
+
             <article class="article-subcard">
               <h3>为什么 XIRR 更贴近真实投资表现</h3>
               <p>现实中的投资很少刚好整年买入、整年卖出。只要日期不规则，XIRR 就比简单年化更有参考意义。</p>
-              
+
             </article>
-          
+
             <article class="article-subcard">
               <h3>测算核对步骤</h3>
-              
+
               <ul><li>先确认每笔流入和流出的真实日期。</li><li>再确认金额是否包含分红和回款。</li><li>最后再比较 XIRR 是否达到你的目标。</li></ul>
             </article>
-          
+
         </div>
       </section>
     </div>
 
-          
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -341,27 +342,27 @@
           </div>
         </div>
         <div class="faq-list">
-          
+
             <details class="faq-item" open>
               <summary>XIRR 和 IRR 的区别是什么？</summary>
               <p>XIRR 会按真实日期折现，IRR 通常默认现金流间隔规则一致。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>长期复利测算填多少年化收益率比较客观？</summary>
               <p>建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>基金费率或税费相差 0.5% 影响大吗？</summary>
               <p>在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。</p>
             </details>
-          
+
         </div>
       </section>
-    
 
-          
+
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -370,66 +371,66 @@
           </div>
         </div>
         <div class="calc-grid">
-          
-              <a class="calc-card" href="/zh/calculators/sip-compound/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">长期投资 / 定投</span>
-                  </div>
-                  <h3>定投复利计算器</h3>
-                  <p>把本金投入、复利收益、增长斜率与长期终值放在同一视图里清晰拆解。</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>含公式与敏感度对比表</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
-              <a class="calc-card" href="/zh/calculators/401k/">
+
+              <a class="calc-card" href="/zh/calculators/irr/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">投资理财</span>
                   </div>
-                  <h3>401(k) 退休账户计算器</h3>
-                  <p>估算 401(k) 供款、雇主匹配和长期复利增长，适合美国职场退休规划。</p>
+                  <h3>IRR内部收益率计算器（多期现金流）</h3>
+                  <p>根据项目初始投入和未来现金流，估算内部收益率，适合项目回报比较。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/zh/calculators/roth-ira/">
+
+              <a class="calc-card" href="/zh/calculators/cagr/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">投资分析</span>
+                  </div>
+                  <h3>CAGR年复合增长率计算器（含公式）</h3>
+                  <p>用统一的年化视角，比较不同投资项目的真实增长效率。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
+              <a class="calc-card" href="/zh/calculators/dividend-reinvestment/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">投资理财</span>
                   </div>
-                  <h3>Roth IRA 计算器</h3>
-                  <p>估算 Roth IRA 长期供款和税后复利增长，适合英语国家用户做个人退休储蓄规划。</p>
+                  <h3>股息红利再投资（DRIP）复利计算器</h3>
+                  <p>估算分红持续再投入后，股份数量、总市值和分红加速度会怎样变化。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/zh/calculators/fire-retirement/">
+
+              <a class="calc-card" href="/zh/calculators/etf-return/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">投资理财</span>
                   </div>
-                  <h3>FIRE 退休计算器</h3>
-                  <p>估算达到财务独立所需资产、当前差距以及按当前储蓄速度还需要多少年。</p>
+                  <h3>ETF定投收益率与管理费损耗计算器</h3>
+                  <p>结合初始投入、定投、收益率和费率，估算 ETF 长期投资的净值增长。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
         </div>
       </section>
-    
+
         </div>
 
         <aside class="calc-side-col">
@@ -439,22 +440,27 @@
               <span class="status-pill"><span class="dot pulse"></span>实时</span>
             </h2>
             <div class="side-kpi-list" data-side-kpis>
-              
+
       <div class="side-kpi-item">
         <small>XIRR</small>
         <strong>27.97%</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>持有天数</small>
         <strong>540天</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>累计回款</small>
         <strong>¥143,000.00</strong>
       </div>
-    
+
+      <div class="side-kpi-item">
+        <small>净收益（回款-投入）</small>
+        <strong>¥43,000.00</strong>
+      </div>
+
             </div>
             <p class="side-note" data-side-note>当投资不是整整一年、现金流也不是整齐地按年发生时，XIRR 会比普通年化更贴近真实结果。</p>
             <div class="disclaimer-box">
@@ -464,7 +470,7 @@
           </div>
         </aside>
       </div>
-    
+
       </main>
 
       <footer class="site-footer">
@@ -486,11 +492,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款与房贷摊销计算器</a>
-                <a href="/zh/calculators/prepayment/">提前还款划算度对比</a>
-                <a href="/zh/calculators/sip-compound/">定投复利增长模型</a>
-                <a href="/zh/calculators/401k/">401(k) 与退休金匹配</a>
-                <a href="/zh/calculators/profit-margin/">商业利润率与加价率</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与滚动计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
               </div>
             </div>
 
@@ -498,6 +500,7 @@
               <h3>方法论与站点合规</h3>
               <div class="site-footer__links">
                 <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/for-agents/">AI 与智能体指南</a>
                 <a href="/zh/about/">关于 CalcwiseHub</a>
                 <a href="/zh/privacy/">隐私与 Cookie 政策</a>
                 <a href="/zh/terms/">服务使用条款</a>

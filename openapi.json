@@ -1,0 +1,402 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CalcwiseHub public calculator library",
+    "version": "2026-12-23",
+    "description": "Read-only UTF-8 reference files. Calculations run locally in the browser. Cite the canonical calculator page for a specific example."
+  },
+  "servers": [
+    {
+      "url": "https://calcwisehub.com"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "operationId": "getCalculatorIndex",
+        "summary": "Markdown index of calculator pages and agent resources",
+        "responses": {
+          "200": {
+            "description": "Markdown index of calculator pages and agent resources",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "operationId": "getCalculatorCorpus",
+        "summary": "Bilingual Markdown with methods, worked examples, sensitivity tables and FAQs",
+        "responses": {
+          "200": {
+            "description": "Bilingual Markdown with methods, worked examples, sensitivity tables and FAQs",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed.json": {
+      "get": {
+        "operationId": "getCalculatorFeed",
+        "summary": "Calculator metadata, formulas and localized default scenarios",
+        "responses": {
+          "200": {
+            "description": "Calculator metadata, formulas and localized default scenarios",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feed"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/ai-plugin.json": {
+      "get": {
+        "operationId": "getAgentManifest",
+        "summary": "Agent discovery manifest and citation instructions",
+        "responses": {
+          "200": {
+            "description": "Agent discovery manifest and citation instructions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LocalizedText": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "zh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en",
+          "zh"
+        ],
+        "additionalProperties": false
+      },
+      "LocalizedURL": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "format": "uri"
+          },
+          "zh": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "en",
+          "zh"
+        ],
+        "additionalProperties": false
+      },
+      "Baseline": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "CNY"
+            ]
+          },
+          "inputs": {
+            "type": "object",
+            "description": "Calculator input IDs mapped to numbers, ISO dates or option IDs. Percentage fields use percentage points.",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          },
+          "kpis": {
+            "type": "array",
+            "description": "Ordered labels and display values exactly as formatted on the calculator page, including units when shown.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "currency",
+          "inputs",
+          "kpis"
+        ],
+        "additionalProperties": false
+      },
+      "Calculator": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "category": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "zh": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "en",
+              "zh"
+            ],
+            "additionalProperties": false
+          },
+          "url": {
+            "$ref": "#/components/schemas/LocalizedURL"
+          },
+          "title": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "description": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "formula": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "defaults": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "$ref": "#/components/schemas/Baseline"
+              },
+              "zh": {
+                "$ref": "#/components/schemas/Baseline"
+              }
+            },
+            "required": [
+              "en",
+              "zh"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "slug",
+          "category",
+          "url",
+          "title",
+          "description",
+          "formula",
+          "defaults"
+        ],
+        "additionalProperties": false
+      },
+      "Feed": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "$ref": "#/components/schemas/LocalizedURL"
+              },
+              "description": {
+                "$ref": "#/components/schemas/LocalizedText"
+              }
+            },
+            "required": [
+              "name",
+              "url",
+              "description"
+            ],
+            "additionalProperties": false
+          },
+          "lastVerified": {
+            "type": "string",
+            "format": "date"
+          },
+          "endpoints": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "string",
+                "format": "uri"
+              },
+              "mirror": {
+                "type": "string",
+                "format": "uri"
+              },
+              "corpus": {
+                "type": "string",
+                "format": "uri"
+              },
+              "feed": {
+                "type": "string",
+                "format": "uri"
+              },
+              "openapi": {
+                "type": "string",
+                "format": "uri"
+              },
+              "plugin": {
+                "type": "string",
+                "format": "uri"
+              },
+              "guide": {
+                "$ref": "#/components/schemas/LocalizedURL"
+              },
+              "methodology": {
+                "$ref": "#/components/schemas/LocalizedURL"
+              }
+            },
+            "required": [
+              "index",
+              "mirror",
+              "corpus",
+              "feed",
+              "openapi",
+              "plugin",
+              "guide",
+              "methodology"
+            ],
+            "additionalProperties": false
+          },
+          "calculators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Calculator"
+            }
+          }
+        },
+        "required": [
+          "site",
+          "lastVerified",
+          "endpoints",
+          "calculators"
+        ],
+        "additionalProperties": false
+      },
+      "Manifest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "v1"
+          },
+          "name_for_human": {
+            "type": "string"
+          },
+          "name_for_model": {
+            "type": "string"
+          },
+          "description_for_human": {
+            "type": "string"
+          },
+          "description_for_model": {
+            "type": "string"
+          },
+          "auth": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "api": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "openapi"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "logo_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "contact_email": {
+            "type": "string",
+            "format": "email"
+          },
+          "legal_info_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "schema_version",
+          "name_for_human",
+          "name_for_model",
+          "description_for_human",
+          "description_for_model",
+          "auth",
+          "api",
+          "logo_url",
+          "contact_email",
+          "legal_info_url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

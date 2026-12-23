@@ -3,10 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VAT Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub</title>
-    <meta name="description" content="VAT Calculator: Split the pre-tax amount, VAT amount, and tax-inclusive total for quoting and invoicing. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
-    <meta name="keywords" content="VAT Calculator" />
-    
+    <title>VAT Calculator (Add or Remove VAT Inclusive Price)</title>
+    <meta name="description" content="Calculate VAT on a net price and check the formula for removing VAT from a gross amount. Compare invoice totals at different rates and export a CSV." />
+
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/calculators/vat/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/calculators/vat/" />
@@ -16,20 +15,21 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="VAT Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
-    <meta property="og:description" content="VAT Calculator: Split the pre-tax amount, VAT amount, and tax-inclusive total for quoting and invoicing. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta property="og:title" content="VAT Calculator (Add or Remove VAT Inclusive Price)" />
+    <meta property="og:description" content="Calculate VAT on a net price and check the formula for removing VAT from a gross amount. Compare invoice totals at different rates and export a CSV." />
     <meta property="og:url" content="https://calcwisehub.com/calculators/vat/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="VAT Calculator — Formula, Sensitivity Matrix &amp; CSV | CalcwiseHub" />
-    <meta name="twitter:description" content="VAT Calculator: Split the pre-tax amount, VAT amount, and tax-inclusive total for quoting and invoicing. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly." />
+    <meta name="twitter:title" content="VAT Calculator (Add or Remove VAT Inclusive Price)" />
+    <meta name="twitter:description" content="Calculate VAT on a net price and check the formula for removing VAT from a gross amount. Compare invoice totals at different rates and export a CSV." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
     <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcwisehub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://calcwisehub.com/calculators/"},{"@type":"ListItem","position":3,"name":"VAT Calculator","item":"https://calcwisehub.com/calculators/vat/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VAT Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/vat/","description":"VAT Calculator: Split the pre-tax amount, VAT amount, and tax-inclusive total for quoting and invoicing. Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use it for different VAT rates?","acceptedAnswer":{"@type":"Answer","text":"Yes. Just enter the applicable VAT rate for your case."}},{"@type":"Question","name":"What is the difference between Profit Margin and Markup?","acceptedAnswer":{"@type":"Answer","text":"Margin divides profit by selling price, whereas markup divides profit by cost. A $100 item sold for $150 has a 50% markup, but only a 33.33% gross margin."}},{"@type":"Question","name":"Why convert gross pay or quotes into net after-tax figures before committing?","acceptedAnswer":{"@type":"Answer","text":"Progressive tax brackets, payroll deductions, and VAT/sales tax compress headline raises; comparing net cash retained prevents mispricing offers or contracts."}}]}]</script>
-    <script src="/assets/site.js?v=20261223" defer></script>
-    <script src="/assets/calculators.js?v=20261223" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","item":"https://calcwisehub.com/","position":1},{"@type":"ListItem","name":"Calculators","item":"https://calcwisehub.com/calculators/","position":2},{"@type":"ListItem","name":"VAT Calculator (Add or Remove VAT Inclusive Price)","item":"https://calcwisehub.com/calculators/vat/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VAT Calculator (Add or Remove VAT Inclusive Price)","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/calculators/vat/","description":"Calculate VAT on a net price and check the formula for removing VAT from a gross amount. Compare invoice totals at different rates and export a CSV.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["In-browser calculation","Formula and baseline example","Sensitivity tables","CSV export","Shareable scenarios"],"dateModified":"2026-12-23","inLanguage":"en-US"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use it for different VAT rates?","acceptedAnswer":{"@type":"Answer","text":"Yes. Just enter the applicable VAT rate for your case."}},{"@type":"Question","name":"What is the difference between Profit Margin and Markup?","acceptedAnswer":{"@type":"Answer","text":"Margin divides profit by selling price, whereas markup divides profit by cost. A $100 item sold for $150 has a 50% markup, but only a 33.33% gross margin."}},{"@type":"Question","name":"Why convert gross pay or quotes into net after-tax figures before committing?","acceptedAnswer":{"@type":"Answer","text":"Progressive tax brackets, payroll deductions, and VAT/sales tax compress headline raises; comparing net cash retained prevents mispricing offers or contracts."}}],"dateModified":"2026-12-23","inLanguage":"en-US"}]</script>
+    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <script src="/assets/calculators.js?v=20261223.2" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </header>
 
       <main class="page-stack">
-        
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
@@ -88,7 +88,7 @@
       </nav>
 
       <section class="kpi-strip" data-kpi-strip>
-        
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Pre-tax Amount</span>
@@ -97,34 +97,34 @@
         <div class="kpi-box__value is-accent">$1,200.00</div>
         <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>VAT Amount</span>
-          
+
         </div>
         <div class="kpi-box__value ">$240.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>Tax-inclusive Total</span>
-          
+
         </div>
         <div class="kpi-box__value ">$1,440.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>VAT Rate</span>
-          
+
         </div>
         <div class="kpi-box__value ">20.00%</div>
-        
+
       </div>
-    
+
       </section>
 
       <div class="ad-slot" data-ad-slot="vat-top"></div>
@@ -137,35 +137,41 @@
                 <span class="badge">Tax</span>
                 <span class="badge badge--neutral">Currency: USD</span>
               </div>
-              <h1>VAT Calculator</h1>
+              <h1>Add VAT to a Quote or Work Back From the Gross Price</h1>
               <p>Split the pre-tax amount, VAT amount, and tax-inclusive total for quoting and invoicing.</p>
             </div>
+            <aside class="answer-first-box"><p>At an illustrative 20% VAT rate, multiplying a net price of $1,200.00 by 1.2 gives a gross price of $1,440.00. To remove VAT, divide that gross amount by 1.2. The difference of $240.00 is the tax, calculated on the net price.</p> <div class="answer-first-meta"><span>Last verified: 2026-12-23</span> <a href="https://www.sba.gov/counseling/manage-your-business/" target="_blank" rel="noopener noreferrer">SBA</a></div></aside>
             <div class="calc-highlights">
               <span class="highlight-chip">Useful for quotes and invoices</span><span class="highlight-chip">Shows before-tax and after-tax values clearly</span><span class="highlight-chip">Helpful for businesses and freelancers</span>
             </div>
 
             <form class="form-panel" data-calculator-form="vat" novalidate>
               <div class="form-grid" data-fields>
-                
+
         <div class="field ">
-          <label for="base-amount">Pre-tax Amount</label>
+          <label for="base-amount">Quoted Amount</label>
           <input id="base-amount" name="base-amount" type="number"  value="1200" />
         </div>
-      
+
         <div class="field ">
+          <label for="price-basis">Price Basis</label>
+          <select id="price-basis" name="price-basis"><option value="net" selected>Net price · add VAT</option><option value="gross">Gross price · remove VAT</option></select>
+        </div>
+
+        <div class="field field--full">
           <label for="vat-rate">VAT Rate (%)</label>
           <input id="vat-rate" name="vat-rate" type="number" step="0.01" value="20" />
         </div>
-      
+
               </div>
-              
+
                 <div class="preset-bar">
                   <span class="preset-bar__label">Quick Scenarios:</span>
                   <div class="pill-row" data-preset-row>
                     <button type="button" class="pill " data-preset-index="0">Low Case (-15%)</button><button type="button" class="pill is-active" data-preset-index="1">Baseline</button><button type="button" class="pill " data-preset-index="2">Growth Case (+20%)</button>
                   </div>
                 </div>
-              
+
               <div class="action-bar">
                 <div class="action-group">
                   <button type="submit" class="glass-btn primary">Recalculate</button>
@@ -196,18 +202,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Pre-tax</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>VAT</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="Pre-tax amount and VAT structure">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,12.0 L186.7,12.0 L373.3,12.0 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,12.0 L186.7,12.0 L373.3,12.0 L560.0,12.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,130.4 L186.7,130.4 L373.3,130.4 L560.0,130.4 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,130.4 L186.7,130.4 L373.3,130.4 L560.0,130.4" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>Q1</span>
@@ -240,7 +246,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -260,19 +266,19 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
             <span class="badge">Scenario &amp; Sensitivity Matrix</span>
-            <h2>Sensitivity by Pre-tax Amount</h2>
+            <h2>Sensitivity by Quoted Amount</h2>
             <p>Hold other inputs constant to see how shifting this single driver changes the outcome.</p>
           </div>
         </div>
         <div class="table-shell">
           <table class="data-table">
             <thead>
-              <tr><th>Pre-tax Amount</th><th>Pre-tax Amount</th><th>VAT Amount</th><th>Tax-inclusive Total</th></tr>
+              <tr><th>Quoted Amount</th><th>Pre-tax Amount</th><th>VAT Amount</th><th>Tax-inclusive Total</th></tr>
             </thead>
             <tbody>
               <tr><td>1,020</td><td>$1,020.00</td><td>$204.00</td><td>$1,224.00</td></tr><tr><td>1,200</td><td>$1,200.00</td><td>$240.00</td><td>$1,440.00</td></tr><tr><td>1,380</td><td>$1,380.00</td><td>$276.00</td><td>$1,656.00</td></tr>
@@ -295,24 +301,24 @@
           <div class="insight-box"><strong>Executive Takeaway</strong><p>Separating the tax component often prevents confusion better than quoting only one total price.</p></div><div class="insight-box"><strong>Primary decision use</strong><p>Useful for invoicing, quoting, contract pricing, and tax estimation.</p></div><div class="insight-box"><strong>Key sensitivity driver</strong><p>Whenever rates, quotes, or costs change, users have a reason to recalculate.</p></div>
         </div>
         <div class="article-stack">
-          
+
             <article class="article-subcard">
               <h3>Why VAT should be separated in pricing</h3>
               <p>If a client or partner does not know how much of the total is tax, pricing discussions often become more confusing later.</p>
-              
+
             </article>
-          
+
             <article class="article-subcard">
               <h3>Step-by-step verification checklist</h3>
-              
+
               <ul><li>Confirm whether the quote is pre-tax or tax-inclusive first.</li><li>Then confirm the applicable rate.</li><li>Finally list both the tax amount and the total price.</li></ul>
             </article>
-          
+
         </div>
       </section>
     </div>
 
-          
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -321,27 +327,27 @@
           </div>
         </div>
         <div class="faq-list">
-          
+
             <details class="faq-item" open>
               <summary>Can I use it for different VAT rates?</summary>
               <p>Yes. Just enter the applicable VAT rate for your case.</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>What is the difference between Profit Margin and Markup?</summary>
               <p>Margin divides profit by selling price, whereas markup divides profit by cost. A $100 item sold for $150 has a 50% markup, but only a 33.33% gross margin.</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>Why convert gross pay or quotes into net after-tax figures before committing?</summary>
               <p>Progressive tax brackets, payroll deductions, and VAT/sales tax compress headline raises; comparing net cash retained prevents mispricing offers or contracts.</p>
             </details>
-          
+
         </div>
       </section>
-    
 
-          
+
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -350,55 +356,27 @@
           </div>
         </div>
         <div class="calc-grid">
-          
-              <a class="calc-card" href="/calculators/paycheck/">
+
+              <a class="calc-card" href="/calculators/sales-tax/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Tax</span>
                   </div>
-                  <h3>Paycheck Calculator</h3>
-                  <p>Estimate net paycheck from hourly pay, weekly hours, and withholding assumptions.</p>
+                  <h3>Sales Tax &amp; Out-the-Door Price Calculator</h3>
+                  <p>Enter a pre-tax amount and tax rate to calculate sales tax and the final total.</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>Formula + Sensitivity Matrix</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/calculators/income-tax/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">Tax / Payroll</span>
-                  </div>
-                  <h3>Income Tax Calculator</h3>
-                  <p>Estimate take-home pay quickly to evaluate compensation changes, negotiations, or relocation.</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>Formula + Sensitivity Matrix</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
-              <a class="calc-card" href="/calculators/profit-margin/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">Business / Margin</span>
-                  </div>
-                  <h3>Profit Margin Calculator</h3>
-                  <p>Calculate revenue, cost, profit, and margin for pricing and operations.</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>Formula + Sensitivity Matrix</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
+
               <a class="calc-card" href="/calculators/gross-margin/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">Business / Margin</span>
                   </div>
-                  <h3>Gross Margin Calculator</h3>
+                  <h3>Gross Margin &amp; Unit COGS Profit Calculator</h3>
                   <p>Calculate selling price, cost, gross profit, and gross margin.</p>
                 </div>
                 <div class="calc-card__foot">
@@ -406,10 +384,38 @@
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
+              <a class="calc-card" href="/calculators/profit-margin/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">Business / Margin</span>
+                  </div>
+                  <h3>Profit Margin &amp; Markup Percentage Calculator</h3>
+                  <p>Calculate revenue, cost, profit, and margin for pricing and operations.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
+              <a class="calc-card" href="/calculators/exchange-rate/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">FX / Cross-border</span>
+                  </div>
+                  <h3>Currency Exchange Rate &amp; FX Conversion Calculator</h3>
+                  <p>Useful for travel spending, cross-border payments, study-abroad budgets, and global commerce.</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>Formula + Sensitivity Matrix</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
         </div>
       </section>
-    
+
         </div>
 
         <aside class="calc-side-col">
@@ -419,22 +425,27 @@
               <span class="status-pill"><span class="dot pulse"></span>LIVE</span>
             </h2>
             <div class="side-kpi-list" data-side-kpis>
-              
+
       <div class="side-kpi-item">
         <small>Pre-tax Amount</small>
         <strong>$1,200.00</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>VAT Amount</small>
         <strong>$240.00</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>Tax-inclusive Total</small>
         <strong>$1,440.00</strong>
       </div>
-    
+
+      <div class="side-kpi-item">
+        <small>VAT Rate</small>
+        <strong>20.00%</strong>
+      </div>
+
             </div>
             <p class="side-note" data-side-note>Separating the tax component often prevents confusion better than quoting only one total price.</p>
             <div class="disclaimer-box">
@@ -444,7 +455,7 @@
           </div>
         </aside>
       </div>
-    
+
       </main>
 
       <footer class="site-footer">
@@ -459,18 +470,14 @@
                 </span>
               </a>
               <p class="site-footer__desc">
-                 precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
+                Explore calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser.
               </p>
             </div>
 
             <div class="site-footer__col">
               <h3>Calculator Pillars</h3>
               <div class="site-footer__links">
-                <a href="/calculators/loan/">Mortgage & Loan Calculator</a>
-                <a href="/calculators/prepayment/">Mortgage Prepayment Calculator</a>
-                <a href="/calculators/sip-compound/">Compound Interest & SIP</a>
-                <a href="/calculators/401k/">401(k) & Employer Match</a>
-                <a href="/calculators/profit-margin/">Profit Margin & Markup</a>
+                <a href="/calculators/loan/">Loan Amortization &amp; Monthly Payment Calculator</a><a href="/calculators/prepayment/">Early Mortgage Payoff Calculator (Extra Payments)</a><a href="/calculators/sip-compound/">Monthly Compound Interest &amp; Contribution Calculator</a><a href="/calculators/credit-card-interest/">Credit Card Monthly Interest &amp; APR Calculator</a><a href="/calculators/profit-margin/">Profit Margin &amp; Markup Percentage Calculator</a>
               </div>
             </div>
 
@@ -478,6 +485,7 @@
               <h3>Methodology & Governance</h3>
               <div class="site-footer__links">
                 <a href="/guide/">Formula Methodology</a>
+                <a href="/for-agents/">AI / Agent Guide</a>
                 <a href="/about/">About CalcwiseHub</a>
                 <a href="/privacy/">Privacy & Cookies</a>
                 <a href="/terms/">Terms of Use</a>
@@ -490,7 +498,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
             <span>
-              Partners: 
+              Partners:
               <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
               <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
               <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>

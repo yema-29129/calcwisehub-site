@@ -1,10 +1,13 @@
 import fs from "fs";
 import path from "path";
 import vm from "vm";
+import { pageMetadata } from "./page-metadata.mjs";
+import { answerFirst } from "./answers.mjs";
+import { buildDiscovery } from "./discovery.mjs";
 
 const ROOT = process.cwd();
 const DOMAIN = "https://calcwisehub.com";
-const ASSET_VER = "20261223";
+const ASSET_VER = "20261223.2";
 const TODAY = "2026-12-23";
 
 function escapeHtml(value) {
@@ -56,7 +59,7 @@ function diskFileForRoute(lang, route) {
 
 function writePage(filePath, html) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, html, "utf8");
+  fs.writeFileSync(filePath, html.replace(/[ \t]+$/gm, ""), "utf8");
 }
 
 const BRAND_SVG = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg>`;
@@ -64,12 +67,52 @@ const BRAND_SVG = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect
 const MOON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 const SEARCH_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
 
+const verificationTags = {
+  GOOGLE_SITE_VERIFICATION: "google-site-verification",
+  MSVALIDATE_01: "msvalidate.01",
+  NAVER_SITE_VERIFICATION: "naver-site-verification",
+  BAIDU_SITE_VERIFICATION: "baidu-site-verification",
+  QH360_SITE_VERIFICATION: "360-site-verification",
+  SOGOU_SITE_VERIFICATION: "sogou_site_verification",
+  SHENMA_SITE_VERIFICATION: "shenma-site-verification",
+};
+
+function verificationMarkup(lang) {
+  return Object.entries(verificationTags).flatMap(([key, name]) => {
+    const fallback = lang === "zh" && key === "BAIDU_SITE_VERIFICATION" ? "codeva-j1JJaSBcuM" : "";
+    const content = process.env[key]?.trim() || fallback;
+    return content ? [`<meta name="${name}" content="${escapeHtml(content)}" />`] : [];
+  }).join("\n    ");
+}
+
+function scriptJson(value) {
+  return JSON.stringify(value).replaceAll("<", "\\u003c");
+}
+
+const analytics = {
+  googleAnalyticsId: process.env.PUBLIC_GA4_ID?.trim() || "G-6HV8RX1ERQ",
+  baiduId: process.env.PUBLIC_BAIDU_HM_ID?.trim() || "df4ca5e3a970fc53ae2bc1bff79ee581",
+};
+
+function breadcrumbs(lang, route, title) {
+  const crumbs = [[lang === "zh" ? "首页" : "Home", "/"]];
+  if (/^\/calculators\/.+/.test(route)) {
+    crumbs.push([lang === "zh" ? "全部计算器" : "Calculators", "/calculators/"]);
+  }
+  if (route !== "/") crumbs.push([title, route]);
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([name, url], i) => ({
+      "@type": "ListItem", name, item: fullUrl(lang, url), position: i + 1,
+    })),
+  };
+}
+
 function renderLayout({
   lang,
   route,
   title,
   description,
-  keywords = "",
   mainHtml,
   includeCalcJs = false,
   structuredData = [],
@@ -104,8 +147,13 @@ function renderLayout({
         "query-input": "required name=search_term_string",
       },
     },
+    ...(!noindex ? [breadcrumbs(lang, route, title)] : []),
     ...structuredData,
-  ];
+  ].map(item => ({
+    "@context": "https://schema.org",
+    ...item,
+    ...(item["@type"] !== "BreadcrumbList" ? { dateModified: TODAY, inLanguage: isZh ? "zh-CN" : "en-US" } : {}),
+  }));
 
   return `<!DOCTYPE html>
 <html lang="${isZh ? "zh-CN" : "en"}" data-theme="light">
@@ -114,8 +162,7 @@ function renderLayout({
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    ${keywords ? `<meta name="keywords" content="${escapeHtml(keywords)}" />` : ""}
-    ${isZh ? '<meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />' : ""}
+    ${verificationMarkup(lang)}
     <meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="en" href="${enHref}" />
@@ -139,6 +186,7 @@ function renderLayout({
     <link rel="icon" href="/assets/favicon.svg?v=${ASSET_VER}" type="image/svg+xml" />
     <link rel="stylesheet" href="/assets/styles.css?v=${ASSET_VER}" />
     <script>
+      window.__cwAnalytics = ${scriptJson(analytics)};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -148,7 +196,7 @@ function renderLayout({
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">${JSON.stringify(schemas)}</script>
+    <script type="application/ld+json">${scriptJson(schemas)}</script>
     <script src="/assets/site.js?v=${ASSET_VER}" defer></script>
     ${includeCalcJs ? `<script src="/assets/calculators.js?v=${ASSET_VER}" defer></script>` : ""}
   </head>
@@ -210,7 +258,7 @@ function renderLayout({
                 ${
                   isZh
                     ? "提供房贷摊销、提前还贷、定投复利、FIRE 退休、信用卡真实年化成本及商业毛利净利率测算。所有输入均在浏览器本地即时运算，不上传个人财务隐私。"
-                    : " precision calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser."
+                    : "Explore calculators for mortgage amortization, early payoff, 401(k) & Roth IRA compounding, debt payoff traps, and business unit economics. All math runs locally in your browser."
                 }
               </p>
             </div>
@@ -218,11 +266,10 @@ function renderLayout({
             <div class="site-footer__col">
               <h3>${isZh ? "核心专栏" : "Calculator Pillars"}</h3>
               <div class="site-footer__links">
-                <a href="${lp("/calculators/loan/")}">${isZh ? "贷款与房贷摊销计算器" : "Mortgage & Loan Calculator"}</a>
-                <a href="${lp("/calculators/prepayment/")}">${isZh ? "提前还款划算度对比" : "Mortgage Prepayment Calculator"}</a>
-                <a href="${lp("/calculators/sip-compound/")}">${isZh ? "定投复利增长模型" : "Compound Interest & SIP"}</a>
-                <a href="${lp("/calculators/401k/")}">${isZh ? "401(k) 与退休金匹配" : "401(k) & Employer Match"}</a>
-                <a href="${lp("/calculators/profit-margin/")}">${isZh ? "商业利润率与加价率" : "Profit Margin & Markup"}</a>
+                ${["loan", "prepayment", "sip-compound", "credit-card-interest", "profit-margin"].map(slug => {
+                  const target = `/calculators/${slug}/`;
+                  return `<a href="${lp(target)}">${escapeHtml(pageMetadata(lang, target).title)}</a>`;
+                }).join("")}
               </div>
             </div>
 
@@ -230,6 +277,7 @@ function renderLayout({
               <h3>${isZh ? "方法论与站点合规" : "Methodology & Governance"}</h3>
               <div class="site-footer__links">
                 <a href="${lp("/guide/")}">${isZh ? "公式标准与方法论" : "Formula Methodology"}</a>
+                <a href="${lp("/for-agents/")}">${isZh ? "AI 与智能体指南" : "AI / Agent Guide"}</a>
                 <a href="${lp("/about/")}">${isZh ? "关于 CalcwiseHub" : "About CalcwiseHub"}</a>
                 <a href="${lp("/privacy/")}">${isZh ? "隐私与 Cookie 政策" : "Privacy & Cookies"}</a>
                 <a href="${lp("/terms/")}">${isZh ? "服务使用条款" : "Terms of Use"}</a>
@@ -300,26 +348,26 @@ function renderFilterToolbar(lang, totalCount) {
   `;
 }
 
-function buildHomeHtml(lang, engine) {
+function buildHomeHtml(lang, engine, h1, titleFor) {
   const isZh = lang === "zh";
   const lp = (r) => routePath(lang, r);
-  const cardsHtml = engine.renderCatalogCardsHtml(lp);
+  const cardsHtml = engine.renderCatalogCardsHtml(lp, titleFor);
 
-  // Pre-rendered default state for the live homepage workbench (Mortgage baseline)
-  const kpiDefaults = isZh
-    ? [
-        ["预估月供", "¥4,352.06"],
-        ["贷款本金", "¥1,000,000"],
-        ["全周期总利息", "¥566,743"],
-        ["利息占总还款比", "36.2%"],
-      ]
-    : [
-        ["Monthly Payment", "$2,012.10"],
-        ["Loan Principal", "$320,000"],
-        ["Total Interest", "$404,355"],
-        ["Interest Share", "55.8%"],
-      ];
-  const barPct = isZh ? 36 : 56;
+  const { values, result } = engine.evaluateCalculatorSnapshot("loan");
+  const { principal, years, "annual-rate": rate } = values;
+  const format = new Intl.NumberFormat(isZh ? "zh-CN" : "en-US", {
+    style: "currency", currency: isZh ? "CNY" : "USD", maximumFractionDigits: 0,
+  });
+  const [payment, interest, total, share] = result.kpis.map(([, value]) => value);
+  const barPct = Math.round(parseFloat(share));
+  const shortMoney = value => format.format(Number(value.replace(/[^0-9.-]/g, "")));
+  const shareText = parseFloat(share).toFixed(1) + "%";
+  const kpiDefaults = [
+    [isZh ? "预估月供" : "Monthly Payment", payment],
+    [isZh ? "贷款本金" : "Loan Principal", format.format(principal)],
+    [isZh ? "全周期总利息" : "Total Interest", shortMoney(interest)],
+    [isZh ? "利息占总还款比" : "Interest Share", shareText],
+  ];
 
   return `
     <section class="kpi-strip" data-home-kpis>
@@ -343,11 +391,7 @@ function buildHomeHtml(lang, engine) {
       <div class="workbench-top">
         <div class="workbench-intro">
           <span class="badge">${isZh ? "即时决策工作台 · 36 款精选财务模型" : "Interactive Decision Workbench · 36 Verified Financial Models"}</span>
-          <h1>${
-            isZh
-              ? "把房贷利息、长期复利与商业毛利当场算清"
-              : "Model Mortgage Costs, Compound Wealth & Business Margins Instantly"
-          }</h1>
+          <h1>${escapeHtml(h1)}</h1>
           <p>${
             isZh
               ? "告别冗长口号与黑盒估算。直接在下方输入核心金额即可实时刷新顶栏 KPI，或进入专项工具查看标准数学公式、参数敏感度对比矩阵并导出 CSV。"
@@ -366,15 +410,15 @@ function buildHomeHtml(lang, engine) {
           <div class="form-grid" data-wb-fields>
             <div class="field">
               <label for="wb-a">${isZh ? "贷款本金 (CNY)" : "Loan Amount (USD)"}</label>
-              <input id="wb-a" type="number" step="${isZh ? "10000" : "5000"}" value="${isZh ? "1000000" : "320000"}" />
+              <input id="wb-a" type="number" step="${isZh ? "10000" : "5000"}" value="${principal}" />
             </div>
             <div class="field">
               <label for="wb-b">${isZh ? "年利率 (%)" : "Interest Rate (%)"}</label>
-              <input id="wb-b" type="number" step="0.05" value="${isZh ? "3.25" : "6.45"}" />
+              <input id="wb-b" type="number" step="0.05" value="${rate}" />
             </div>
             <div class="field field--full">
               <label for="wb-c">${isZh ? "贷款年限 (年)" : "Loan Term (Years)"}</label>
-              <input id="wb-c" type="number" step="1" value="30" />
+              <input id="wb-c" type="number" step="1" value="${years}" />
             </div>
           </div>
         </div>
@@ -391,8 +435,8 @@ function buildHomeHtml(lang, engine) {
             </div>
             <p class="side-note" data-wb-summary>${
               isZh
-                ? "本息合计 ¥1,566,743，其中利息占总支出 36.2%。"
-                : "Total repayment of $724,355 over 30 years (55.8% goes to interest)."
+                ? `本息合计 ${shortMoney(total)}，其中利息占总支出 ${shareText}。`
+                : `Total repayment of ${shortMoney(total)} over ${years} years (${shareText} goes to interest).`
             }</p>
           </div>
           <div class="action-group" style="margin-top:8px;">
@@ -461,7 +505,7 @@ function buildHomeHtml(lang, engine) {
           <p>${
             isZh
               ? "薪资、净资产、负债与经营成本全部在你的设备本地浏览器即时计算，支持带参数链接分享与一键导出 CSV 报表。"
-              : "Income, net worth, debt balances, and business margins never leave your browser. Export tables to CSV or share parameterized URLs safely."
+              : "Calculations run in your browser. You can export a CSV or share a link. Anyone with that link can read the values it contains."
           }</p>
         </div>
       </div>
@@ -469,7 +513,7 @@ function buildHomeHtml(lang, engine) {
   `;
 }
 
-function buildDirectoryHtml(lang, engine) {
+function buildDirectoryHtml(lang, engine, h1, titleFor) {
   const isZh = lang === "zh";
   const lp = (r) => routePath(lang, r);
   return `
@@ -483,7 +527,7 @@ function buildDirectoryHtml(lang, engine) {
       <div class="section-header">
         <div>
           <span class="badge">${isZh ? "全量索引 · 4 大核心支柱" : "Complete Index · 4 Financial Pillars"}</span>
-          <h1 style="margin:6px 0 4px;font-size:24px;">${isZh ? "财务与商业决策计算器目录（36 款）" : "All Financial & Business Calculators (36)"}</h1>
+          <h1 style="margin:6px 0 4px;font-size:24px;">${escapeHtml(h1)}</h1>
           <p>${
             isZh
               ? "支持按分类胶囊或关键词即时过滤，每款工具均配备实时公式演算、参数敏感度对比矩阵与 CSV 导出。"
@@ -496,7 +540,7 @@ function buildDirectoryHtml(lang, engine) {
       ${renderFilterToolbar(lang, 36)}
 
       <div class="calc-grid">
-        ${engine.renderCatalogCardsHtml(lp)}
+        ${engine.renderCatalogCardsHtml(lp, titleFor)}
       </div>
       <div class="glass-subcard" data-calc-empty style="display:none;padding:22px;text-align:center;">
         <strong>${isZh ? "未找到匹配工具" : "No matching calculators"}</strong>
@@ -508,10 +552,7 @@ function buildDirectoryHtml(lang, engine) {
 const STATIC_PAGES = {
   "/guide/": {
     en: {
-      title: "Formula Methodology & Financial Modelling Standards - CalcwiseHub",
-      desc: "Review the exact financial mathematics, compounding conventions, amortization equations, and sensitivity assumptions used across CalcwiseHub.",
       badge: "Methodology & Standards",
-      h1: "Formula Methodology & Calculation Standards",
       body: `
         <p>CalcwiseHub builds deterministic, client-side financial and unit-economics calculators designed for transparent scenario comparison. Below are the core mathematical conventions applied across our four calculator pillars.</p>
         <h2>1. Loan Amortization & Prepayment Equations</h2>
@@ -520,19 +561,16 @@ const STATIC_PAGES = {
         <ul>
           <li><strong>Periodic Compounding:</strong> Recurring contributions assume beginning-of-period deposits compounded at the selected frequency (monthly or annual).</li>
           <li><strong>ETF Fee Drag:</strong> Net annualized return deducts the annual expense ratio before compounding across the holding period.</li>
-          <li><strong>IRR & XIRR Solvers:</strong> Internal rates of return are solved iteratively via Newton-Raphson convergence until Net Present Value (NPV) approaches zero within <code>1e-8</code> tolerance, using exact 365-day calendar intervals for XIRR.</li>
+          <li><strong>IRR & XIRR Solvers:</strong> Internal rates of return are solved iteratively via Newton-Raphson convergence with a stopping tolerance of <code>1e-8</code> on the change in rate. XIRR divides the actual days between cash flows and the first date by 365.</li>
         </ul>
         <h2>3. Revolving Credit & Minimum Payment Simulations</h2>
         <p>Credit card payoff models iterate month-by-month, applying monthly periodic interest (<code>APR / 12</code>) against the remaining balance and enforcing a practical minimum dollar floor so payoff horizons reflect the real long-tail debt trap.</p>
         <h2>4. Business Margin, Markup & Tax Conventions</h2>
-        <p>Business pricing tools strictly distinguish <strong>Profit Margin</strong> (<code>(Revenue − Cost) / Revenue</code>) from <strong>Markup</strong> (<code>(Revenue − Cost) / Cost</code>). Payroll and income-tax calculators apply region-appropriate progressive brackets (US USD defaults on the primary English edition; China CNY thresholds on the <code>/zh/</code> edition) for fast planning comparisons rather than statutory tax filing.</p>
+        <p>Business pricing tools strictly distinguish <strong>Profit Margin</strong> (<code>(Revenue − Cost) / Revenue</code>) from <strong>Markup</strong> (<code>(Revenue − Cost) / Cost</code>). The paycheck tool applies the withholding percentage you enter. The monthly salary model uses illustrative tax bands. Check current rules before filing.</p>
       `,
     },
     zh: {
-      title: "公式方法论与财务测算标准 - CalcwiseHub",
-      desc: "了解 CalcwiseHub 在房贷摊销、定投复利、IRR/XIRR 求解、信用卡滚动计息与商业毛利核算中所采用的标准数学模型。",
       badge: "公式标准与方法论",
-      h1: "财务数学公式与建模标准说明",
       body: `
         <p>CalcwiseHub 所有计算器均基于公开、可复核的财务数学公式构建，旨在为用户提供透明的多情景决策对照。以下为四大模块的核心计算口径说明：</p>
         <h2>一、房贷摊销与提前还款口径</h2>
@@ -545,16 +583,13 @@ const STATIC_PAGES = {
         <h2>三、信用卡最低还款与分期成本</h2>
         <p>信用卡最低还款模型按月逐期迭代计息（<code>年利率 ÷ 12</code>）并设置最低还款额下限，真实还原长期只还最低额的时间成本与利息累积。</p>
         <h2>四、商业毛利率、加价率与税后估算</h2>
-        <p>经营核算严格区分<strong>销售利润率（利润 ÷ 营业收入）</strong>与<strong>成本加价率（利润 ÷ 总成本）</strong>。个税与薪资工具在中文版（<code>/zh/</code>）默认匹配人民币免征额与超额累进税档，英文主站（<code>/</code>）默认匹配美元常用税阶参数，供快速决策参考。</p>
+        <p>经营核算严格区分<strong>销售利润率（利润 ÷ 营业收入）</strong>与<strong>成本加价率（利润 ÷ 总成本）</strong>。时薪工具按输入的预扣比例估算。个税工具按全年收入稳定的假设估算月均税额，英文版采用示例税档。申报前请另行核对适用规定。</p>
       `,
     },
   },
   "/about/": {
     en: {
-      title: "About CalcwiseHub - Financial & Business Decision Calculators",
-      desc: "Learn how CalcwiseHub builds fast, privacy-first financial and unit-economics calculators with transparent formulas and sensitivity tables.",
       badge: "About Us",
-      h1: "About CalcwiseHub",
       body: `
         <p><strong>CalcwiseHub</strong> is an independent library of financial and business decision calculators built to make high-stakes everyday math clear, verifiable, and fast.</p>
         <p>Most online calculators give you a single opaque output surrounded by clutter. Yet real financial choices—whether prepaying a mortgage, weighing rent against buying, maxing out a 401(k) match, clearing high-APR credit card debt, or pricing a product SKU—depend on <em>how sensitive</em> the answer is when rates, timelines, or costs shift.</p>
@@ -568,10 +603,7 @@ const STATIC_PAGES = {
       `,
     },
     zh: {
-      title: "关于我们 - CalcwiseHub 财务与商业决策计算平台",
-      desc: "了解 CalcwiseHub 如何通过公开数学公式、自动参数敏感度矩阵与本地隐私计算，帮助用户做出更清晰的房贷、投资与经营决策。",
       badge: "关于我们",
-      h1: "关于 CalcwiseHub",
       body: `
         <p><strong>CalcwiseHub</strong> 是一个专注于个人财务规划与小微商业核算的在线决策工具库。</p>
         <p>在买房签按揭、提前还贷、规划长期定投与退休储备、评估信用卡分期成本或核算商品毛利率时，只看一个静态结果很容易产生误判——真正有价值的是看清<strong>当利率、年限、成本或收益率上下浮动时，结果对哪个变量最敏感</strong>。</p>
@@ -586,15 +618,12 @@ const STATIC_PAGES = {
   },
   "/privacy/": {
     en: {
-      title: "Privacy & Cookie Policy - CalcwiseHub",
-      desc: "Understand how CalcwiseHub handles browser-local calculations, theme preferences, analytics, and third-party advertising cookies.",
       badge: "Privacy Policy",
-      h1: "Privacy & Cookie Policy",
       body: `
         <p><strong>Effective Date:</strong> December 23, 2026</p>
         <p>CalcwiseHub respects your financial privacy. Our calculators are engineered as static, client-side web applications so your financial inputs remain on your own device.</p>
         <h2>1. Calculator Inputs Remain Local</h2>
-        <p>Numbers entered into CalcwiseHub forms (such as income, loan amounts, savings balances, or business costs) are processed directly in your browser's JavaScript runtime. When you click "Copy Share Link," parameters are encoded into the URL query string in your clipboard only at your explicit action.</p>
+        <p>Numbers entered into CalcwiseHub forms (such as income, loan amounts, savings balances, or business costs) are processed directly in your browser's JavaScript runtime. Edits update the URL in your browser. Shared links contain inputs and may appear in browser history and server access logs when opened. Share only figures you are comfortable disclosing.</p>
         <h2>2. Local Storage & Cookies</h2>
         <ul>
           <li><strong>Interface Preferences:</strong> We store your chosen color theme (<code>cw-theme</code>) and cookie banner dismissal (<code>cw-consent-v2</code>) in browser <code>localStorage</code>.</li>
@@ -606,14 +635,11 @@ const STATIC_PAGES = {
       `,
     },
     zh: {
-      title: "隐私与 Cookie 政策 - CalcwiseHub",
-      desc: "说明 CalcwiseHub 的浏览器本地计算机制、主题偏好本地存储、匿名访问统计与第三方广告 Cookie 规则。",
       badge: "隐私政策",
-      h1: "隐私与 Cookie 政策",
       body: `
         <p><strong>更新生效日期：</strong>2026 年 12 月 23 日</p>
         <h2>一、财务输入数据本地运算不上传</h2>
-        <p>您在 CalcwiseHub 各计算器中填写的本金、薪资、资产负债或经营成本等数值均在您的浏览器本地内存中完成运算，本站不设后台数据库收集或留存您的个人测算数值。</p>
+        <p>您在 CalcwiseHub 各计算器中填写的本金、薪资、资产负债或经营成本等数值均在您的浏览器本地内存中完成运算，本站不设后台数据库收集或留存您的个人测算数值。输入值会写入浏览器地址栏，分享链接会包含这些数值，打开时可能留在浏览器历史和服务器访问日志中。请勿分享敏感信息。</p>
         <h2>二、Cookie 与本地存储说明</h2>
         <ul>
           <li><strong>界面偏好：</strong>我们使用浏览器 <code>localStorage</code> 保存您的浅色/深色主题设置（<code>cw-theme</code>）及提示栏状态。</li>
@@ -624,10 +650,7 @@ const STATIC_PAGES = {
   },
   "/terms/": {
     en: {
-      title: "Terms of Use - CalcwiseHub",
-      desc: "Terms and conditions governing your use of CalcwiseHub financial and business calculators.",
       badge: "Terms of Use",
-      h1: "Terms of Use",
       body: `
         <p><strong>Last Updated:</strong> December 23, 2026</p>
         <h2>1. Informational & Educational Purpose</h2>
@@ -639,10 +662,7 @@ const STATIC_PAGES = {
       `,
     },
     zh: {
-      title: "使用条款 - CalcwiseHub",
-      desc: "访问与使用 CalcwiseHub 在线财务与商业计算工具的服务条款说明。",
       badge: "使用条款",
-      h1: "服务使用条款",
       body: `
         <p><strong>更新日期：</strong>2026 年 12 月 23 日</p>
         <h2>一、服务性质</h2>
@@ -654,10 +674,7 @@ const STATIC_PAGES = {
   },
   "/disclaimer/": {
     en: {
-      title: "Financial & Tax Disclaimer - CalcwiseHub",
-      desc: "Important disclosures regarding mortgage, tax, retirement, credit, and business margin estimates on CalcwiseHub.",
       badge: "Financial Disclaimer",
-      h1: "Financial, Lending & Tax Disclaimer",
       body: `
         <p>CalcwiseHub is an independent mathematical calculation publisher—not a registered investment advisor, certified public accountant (CPA), tax attorney, or mortgage lender.</p>
         <ul>
@@ -668,10 +685,7 @@ const STATIC_PAGES = {
       `,
     },
     zh: {
-      title: "免责声明 - CalcwiseHub",
-      desc: "关于房贷利率、退休复利、信用卡费率及税务薪资估算结果的免责与风险提示。",
       badge: "免责声明",
-      h1: "财务与税务免责声明",
       body: `
         <p>CalcwiseHub 仅提供基于通用数学公式的在线测算工具，并非银行金融机构、持牌投资顾问、会计师事务所或税务代理机构。</p>
         <ul>
@@ -684,10 +698,7 @@ const STATIC_PAGES = {
   },
   "/contact/": {
     en: {
-      title: "Contact & Formula Feedback - CalcwiseHub",
-      desc: "Report a formula edge case, request a financial calculator feature, or contact the CalcwiseHub editorial team.",
       badge: "Contact",
-      h1: "Contact & Formula Feedback",
       body: `
         <p>We continuously refine our financial equations, regional default parameters, and sensitivity tables based on user feedback.</p>
         <h2>How to Reach Us</h2>
@@ -699,10 +710,7 @@ const STATIC_PAGES = {
       `,
     },
     zh: {
-      title: "联系我们与公式反馈 - CalcwiseHub",
-      desc: "提交计算公式建议、报告边界参数问题或联系 CalcwiseHub 站点维护团队。",
       badge: "联系我们",
-      h1: "联系与纠错反馈",
       body: `
         <p>我们持续根据用户反馈优化计算模型、默认地区参数与导出体验。如在使用中发现任何公式边界误差或有新工具建议，欢迎随时联系：</p>
         <ul>
@@ -714,187 +722,214 @@ const STATIC_PAGES = {
   },
 };
 
-function cleanOldDirectories(keepSlugs) {
-  // Remove retired 9 broken locales + old /en/ directory (now English is root /)
-  const oldLangDirs = ["ar", "de", "en", "es", "fr", "hi", "ja", "ko", "pt", "ru"];
-  for (const dir of oldLangDirs) {
-    fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
-  }
-  // Remove obsolete assets & placeholder files
-  fs.rmSync(path.join(ROOT, "assets/calculators-extra.js"), { force: true });
-  fs.rmSync(path.join(ROOT, "baidu_verify_codeva-example.html"), { force: true });
+function faqSchema(faqs) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([name, text]) => ({
+      "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text },
+    })),
+  };
+}
 
-  // Clean retired calculator directories under /calculators/ and /zh/calculators/
-  const retiredSlugs = new Set();
-  const calcDir = path.join(ROOT, "calculators");
-  if (fs.existsSync(calcDir)) {
-    for (const entry of fs.readdirSync(calcDir, { withFileTypes: true })) {
-      if (entry.isDirectory() && !keepSlugs.has(entry.name)) {
-        retiredSlugs.add(entry.name);
-        fs.rmSync(path.join(calcDir, entry.name), { recursive: true, force: true });
-      }
-    }
-  }
-  fs.rmSync(path.join(ROOT, "zh"), { recursive: true, force: true });
-  return [...retiredSlugs].sort();
+function guideContent(lang, engine, meta) {
+  const zh = lang === "zh";
+  const loan = engine.evaluateCalculatorSnapshot("loan");
+  const steps = zh ? [
+    ["核对输入单位", "确认金额的币种、利率的周期和现金流日期。年利率填 3.25 表示 3.25%，代入月供公式前要除以 100 和 12。"],
+    ["复算基准值", "用上方算例的本金、利率和期限复算等额本息月供。月供乘以还款月数再减去本金，即为总利息。中途保留精度，最后再四舍五入。"],
+    ["一次只改一个条件", "保持本金和年限不变，只调整年利率。对照敏感度表中的月供和总利息，确认变化方向与金额。"],
+    ["留存结果并核对账单", "导出 CSV，另行记下输入、日期和未计入的费用。与合同或账单核对计息天数、舍入方式及手续费。"],
+  ] : [
+    ["Check units and timing", "Choose one currency and confirm the payment dates. Enter 6.45 for 6.45% a year. Divide by 100 and then by 12 to get the monthly rate for the formula."],
+    ["Reproduce the baseline", "Use the loan amount, term and rate above. Multiply the unrounded payment by the payment count and subtract principal to check total interest. Round only at the end."],
+    ["Change one assumption", "Hold principal and term fixed. Change only the rate and compare monthly payments and interest with the matching row of the sensitivity table."],
+    ["Save and reconcile", "Export the CSV and record your inputs, date and excluded fees. Compare the result with your agreement or statement, checking day counts, rounding and fees."],
+  ];
+  const faqs = zh ? [
+    ["年利率为零时，等额本息月供怎么算？", "用本金直接除以总还款月数。没有利息，也就无需使用分母为零的含息公式。"],
+    ["定投从月初还是月末开始计息？", "本工具的按月定投假设月初投入，当月就开始计息。改为月末投入时，每笔供款少计一个月的收益。"],
+    ["什么时候用 XIRR？", "现金流日期不等距时使用 XIRR，按相隔天数除以 365 折算年数。等间隔年度现金流可用 IRR。"],
+  ] : [
+    ["How do I calculate a loan payment at zero interest?", "Divide principal by the number of payments. This avoids dividing by zero in the interest-bearing equation."],
+    ["When does a monthly contribution start earning returns?", "The compound interest calculator assumes deposits at the start of each month. End-of-month deposits earn one fewer month of growth."],
+    ["Should I use IRR or XIRR?", "Use IRR for equally spaced annual cash flows. XIRR uses the actual days since the first cash flow divided by 365 for irregular dates."],
+  ];
+  const howTo = zh ? "如何核验一组财务测算结果" : "How to verify a financial scenario";
+  const url = fullUrl(lang, "/guide/");
+  const data = STATIC_PAGES["/guide/"][lang];
+  return {
+    badge: data.badge,
+    body: `
+      ${answerFirst(lang, "guide", loan, TODAY)}
+      <h2>${howTo}</h2>
+      <ol class="verification-steps">${steps.map(([name, text]) => `<li><strong>${escapeHtml(name)}</strong> ${escapeHtml(text)}</li>`).join("")}</ol>
+      <a href="${routePath(lang, "/calculators/loan/")}">${escapeHtml(pageMetadata(lang, "/calculators/loan/").title)} →</a>
+      ${data.body}
+      <h2>${zh ? "常见问题" : "Frequently asked questions"}</h2>
+      <div class="faq-list">${faqs.map(([q, a]) => `<details class="faq-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</div>`,
+    schemas: [
+      { "@type": "Article", headline: meta.h1, url, description: meta.description,
+        author: { "@type": "Organization", name: "CalcwiseHub", url: DOMAIN + "/" } },
+      { "@type": "HowTo", name: howTo, url, step: steps.map(([name, text], i) => ({
+        "@type": "HowToStep", position: i + 1, name, text,
+      })) },
+      faqSchema(faqs),
+    ],
+  };
+}
+
+function agentContent(lang, meta) {
+  const zh = lang === "zh";
+  const route = "/for-agents/";
+  const sources = [
+    ["/llms.txt", zh ? "浏览 4 个分类，定位要使用的计算器。" : "Choose a calculator from the four subject areas."],
+    ["/llms-full.txt", zh ? "核对公式、输入条件、算例、敏感度表与常见问题。" : "Check formulas, assumptions, worked examples, sensitivity tables and FAQs."],
+    ["/feed.json", zh ? "按 slug 获取中英文规范网址、输入和默认结果。" : "Look up canonical URLs, sample inputs and results by slug in either language."],
+    ["/openapi.json", zh ? "按 OpenAPI 3.1 规范核对 GET 路径与返回字段。" : "Check the GET paths and response fields in the OpenAPI 3.1 contract."],
+  ];
+  const sample = `${DOMAIN}/calculators/credit-card-interest/`;
+  const code = `const response = await fetch("${DOMAIN}/feed.json");
+if (!response.ok) throw new Error(String(response.status));
+const { calculators, lastVerified } = await response.json();
+const card = calculators.find(item => item.slug === "credit-card-interest");
+console.log(card.url.en, card.defaults.${lang}.kpis, lastVerified);`;
+  return {
+    badge: zh ? "开发者文档 · 公开只读" : "Developer documentation · Read-only",
+    body: `
+      <p>${zh
+        ? "公开资料覆盖 36 款中英文计算器，涉及房贷置业、投资退休、信用卡与家庭收支、薪资税费与经营利润。所有资源均可通过 HTTPS GET 读取，无需登录或密钥。示例采用美元和人民币两组独立参数。用户的个性化测算在浏览器内完成。"
+        : "Explore 36 calculators in English and Chinese covering mortgages, investment and retirement, credit and household budgets, payroll, taxes and business margins. Read the public files with HTTPS GET without a key. The examples use independent USD and CNY inputs. Custom calculations run in the browser."}</p>
+      <h2>${zh ? "推荐读取顺序" : "Recommended reading order"}</h2>
+      <ol class="agent-sources">${sources.map(([href, text]) => `<li><a href="${href}"><code>${href}</code></a><span>${text}</span></li>`).join("")}</ol>
+      <p><a href="/.well-known/ai-plugin.json">${zh ? "智能体清单" : "Agent manifest"}</a> · <a href="/.well-known/llms.txt">${zh ? "目录镜像" : "Index mirror"}</a> · <a href="${routePath(lang, "/guide/")}">${zh ? "公式与方法论" : "Methodology"}</a></p>
+      <h2>${zh ? "如何引用算例" : "How to cite a result"}</h2>
+      <p>${zh
+        ? "引用时请用 feed 中的 url.en 指向对应工具的英文规范页，格式为"
+        : "Always cite the specific calculator’s canonical URL from url.en in the feed, using the form"}
+        <code>${DOMAIN}/calculators/&lt;slug&gt;/</code>${zh ? "。" : "."}
+        ${zh ? "例如" : "For example,"} <a href="${sample}">${sample}</a>${zh ? "。" : "."}
+        ${zh ? "引用人民币算例时，请同时附上 url.zh。注明币种、输入、计息周期和核验日期。请勿引用含个人输入参数的分享链接。" : "Include url.zh for a CNY example. State the currency, inputs, timing and verification date. Omit personal parameters from citations."}</p>
+      <h2>${zh ? "读取与核对数据" : "Retrieve and check the data"}</h2>
+      <h3>curl</h3>
+      <pre><code>curl -fsSL ${DOMAIN}/llms.txt
+curl -fsSL ${DOMAIN}/feed.json</code></pre>
+      <h3>JavaScript · fetch</h3>
+      <pre><code>${escapeHtml(code)}</code></pre>
+      <p class="agent-notice">${zh
+        ? "默认结果仅演示计算方法。利率、税率和费用为测算假设，不提供实时报价或个人投资、信贷及税务建议。"
+        : "Examples demonstrate the formulas with assumed rates and fees. They provide no live quotes or personal investment, credit or tax advice."}
+        <a href="${routePath(lang, "/disclaimer/")}">${zh ? "财务免责声明" : "Financial disclaimer"}</a></p>
+      <small>${zh ? "最后核验：" : "Last verified: "}${TODAY}</small>`,
+    schemas: [
+      { "@type": "WebPage", name: meta.title, url: fullUrl(lang, route), description: meta.description, mainEntity: { "@id": DOMAIN + "/openapi.json#api" } },
+      { "@type": "WebAPI", "@id": DOMAIN + "/openapi.json#api", name: "CalcwiseHub", url: DOMAIN + "/openapi.json", documentation: fullUrl(lang, route), isAccessibleForFree: true },
+    ],
+  };
+}
+
+// Keep cache/security rules separate from the generated discovery policies.
+// Cloudflare combines matching headers, so define CORS only once per URL.
+function writeHeaders(resources) {
+  const defaults = `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()`;
+  const protect = "  X-Robots-Tag: noindex\n  Access-Control-Allow-Origin: *";
+  const keyFile = "c7e4a9b2f8d14c6e9a3b5d7f1e2c4a68.txt";
+  const rules = [
+    defaults,
+    ...["js", "css", "svg", "jpg", "png"].map(ext => `/assets/*.${ext}\n  Cache-Control: public, max-age=31536000, immutable`),
+    ...["sitemap.xml", "robots.txt", "ads.txt"].map(name => `/${name}\n  Cache-Control: public, max-age=86400`),
+    `/.well-known/*\n${protect}`,
+    ...[...resources, keyFile].map(name => {
+      const type = name.endsWith(".json") ? "application/json" : "text/plain";
+      const policy = name.startsWith(".well-known/") ? "" : protect + "\n";
+      return `/${name}\n${policy}  Content-Type: ${type}; charset=utf-8`;
+    }),
+  ];
+  writePage(path.join(ROOT, "_headers"), rules.join("\n\n") + "\n");
 }
 
 function buildAll() {
   const enEngine = loadEngineForLang("en");
   const zhEngine = loadEngineForLang("zh");
   const slugs = Object.keys(enEngine.calculatorConfigs);
-  const keepSet = new Set(slugs);
 
-  cleanOldDirectories(keepSet);
   const retiredSlugs = ["area","arithmetic-sequence","asset-allocation","bmi","bmr","body-fat","calorie-needs","carb-intake","cash-flow-forecast","cost-of-living","countdown","credit-card-points","cube-root","data-distribution","date-days","delayed-retirement","deposit","derivative","discount","dividend-growth","due-date","equation-solver","etf-sip","exponent","fat-intake","fraction","geometric-sequence","integral","investment-goal","limit","linear-equation","logarithm","maternity-leave","matrix","mean","median","ovulation","percentage","permutation-combination","probability","protein-intake","provident-fund-loan","quadratic-equation","retirement-date","running-calories","scientific-calculator","scientific-notation","sequence","social-security","square-root","stamp-duty","standard-deviation","stock-average-cost","stock-fee","swimming-calories","time-difference","tip","treasury-yield","trigonometry","unit-converter","variance","vector","volume","walking-calories","work-hours"];
-  console.log(`Cleaned old directories. Active calculators: ${slugs.length}, retired slugs redirected: ${retiredSlugs.length}`);
+  console.log(`Active calculators: ${slugs.length}, retired slugs redirected: ${retiredSlugs.length}`);
 
-  const canonicalRoutes = [];
-
-  // 1. Homepage (EN `/` & ZH `/zh/`)
-  for (const [lang, engine] of [["en", enEngine], ["zh", zhEngine]]) {
-    const isZh = lang === "zh";
-    const html = renderLayout({
-      lang,
-      route: "/",
-      title: isZh
-        ? "CalcwiseHub - 房贷摊销、定投复利、退休与商业利润率决策计算器"
-        : "CalcwiseHub - Financial & Business Decision Calculators (Mortgage, 401k, FIRE, Margin)",
-      description: isZh
-        ? "36 款专业财务与经营决策计算器：实时测算房贷月供与提前还款、定投复利、FIRE 退休、信用卡最低还款成本及毛利净利率，公开公式并支持导出 CSV。"
-        : "36 transparent financial and business calculators with live sensitivity tables and CSV export: mortgage amortization, prepayment, 401(k), Roth IRA, FIRE, credit payoff, and profit margin.",
-      keywords: isZh
-        ? "贷款计算器,提前还款计算器,定投复利计算器,FIRE退休计算器,信用卡利息计算器,利润率计算器,毛利率计算器"
-        : "mortgage calculator,loan amortization calculator,compound interest calculator,401k calculator,roth ira calculator,FIRE calculator,profit margin calculator,credit card payoff calculator",
-      mainHtml: buildHomeHtml(lang, engine),
-      includeCalcJs: false,
-    });
-    writePage(diskFileForRoute(lang, "/"), html);
+  const canonicalRoutes = [
+    "/", "/calculators/", ...slugs.map(slug => `/calculators/${slug}/`),
+    ...Object.keys(STATIC_PAGES), "/for-agents/",
+  ];
+  const titles = new Set();
+  const descriptions = new Set();
+  if (slugs.length !== 36 || new Set(canonicalRoutes).size !== 45) {
+    throw new Error("Unexpected canonical route count. Check the calculator and page inventories.");
   }
-  canonicalRoutes.push("/");
 
-  // 2. Directory (`/calculators/` & `/zh/calculators/`)
   for (const [lang, engine] of [["en", enEngine], ["zh", zhEngine]]) {
-    const isZh = lang === "zh";
-    const html = renderLayout({
-      lang,
-      route: "/calculators/",
-      title: isZh
-        ? "全部 36 款财务与商业计算器目录 - CalcwiseHub"
-        : "All 36 Financial & Business Calculators - CalcwiseHub",
-      description: isZh
-        ? "按房贷置业、复利投资与退休、信用卡债务现金流、薪资税务与商业毛利分类浏览全部 36 款专业计算器。"
-        : "Browse all 36 CalcwiseHub calculators across Mortgage & Real Estate, Compound Investing & Retirement, Debt & Cash Flow, and Business Profit Margins.",
-      mainHtml: buildDirectoryHtml(lang, engine),
-      includeCalcJs: false,
-    });
-    writePage(diskFileForRoute(lang, "/calculators/"), html);
-  }
-  canonicalRoutes.push("/calculators/");
+    const zh = lang === "zh";
+    const lp = route => routePath(lang, route);
+    const titleFor = slug => pageMetadata(lang, `/calculators/${slug}/`).title;
+    for (const route of canonicalRoutes) {
+      const meta = pageMetadata(lang, route);
+      const { title, description, h1 } = meta;
+      if (!title || !h1 || h1 === title || titles.has(title) || title.length > (zh ? 32 : 60)
+          || descriptions.has(description) || description.length < (zh ? 60 : 120) || description.length > (zh ? 80 : 155)) {
+        throw new Error(`Invalid or duplicate metadata at ${lp(route)} (${title.length}/${description.length})`);
+      }
+      titles.add(title);
+      descriptions.add(description);
 
-  // 3. All 36 Calculator Detail Pages (EN + ZH = 72 pre-rendered rich pages)
-  for (const slug of slugs) {
-    const route = `/calculators/${slug}/`;
-    for (const [lang, engine] of [["en", enEngine], ["zh", zhEngine]]) {
-      const isZh = lang === "zh";
-      const lp = (r) => routePath(lang, r);
-      const snap = engine.evaluateCalculatorSnapshot(slug);
-      const cfg = snap.config;
-      const name = isZh ? cfg.name.zh : cfg.name.en;
-      const subtitle = isZh ? cfg.subtitle.zh : cfg.subtitle.en;
-      const title = isZh
-        ? `${name}（含公式与敏感度对比表）- CalcwiseHub`
-        : `${name} — Formula, Sensitivity Matrix & CSV | CalcwiseHub`;
-      const desc = isZh
-        ? `${name}：${subtitle} 实时查看核心指标、参数敏感度对比矩阵与公式拆解。`
-        : `${name}: ${subtitle} Compare multi-scenario sensitivity tables, transparent formulas, and visual projections instantly.`;
-      const keywords = ((isZh ? cfg.seoKeywords?.zh : cfg.seoKeywords?.en) || [name]).join(",");
-
-      const schemas = [
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: isZh ? "首页" : "Home", item: fullUrl(lang, "/") },
-            { "@type": "ListItem", position: 2, name: isZh ? "全部计算器" : "Calculators", item: fullUrl(lang, "/calculators/") },
-            { "@type": "ListItem", position: 3, name, item: fullUrl(lang, route) },
-          ],
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name,
-          applicationCategory: "FinanceApplication",
-          operatingSystem: "All",
-          url: fullUrl(lang, route),
-          description: desc,
-          offers: { "@type": "Offer", price: "0", priceCurrency: isZh ? "CNY" : "USD" },
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: snap.faqs.map(([q, a]) => ({
-            "@type": "Question",
-            name: q,
-            acceptedAnswer: { "@type": "Answer", text: a },
-          })),
-        },
-      ];
-
-      const html = renderLayout({
-        lang,
-        route,
-        title,
-        description: desc,
-        keywords,
-        mainHtml: engine.renderFullCalculatorMainHtml(slug, lp),
-        includeCalcJs: true,
-        structuredData: schemas,
-      });
+      const slug = route.match(/^\/calculators\/([^/]+)\/$/)?.[1];
+      const schemas = [];
+      let mainHtml;
+      if (route === "/") {
+        mainHtml = buildHomeHtml(lang, engine, h1, titleFor);
+      } else if (route === "/calculators/") {
+        mainHtml = buildDirectoryHtml(lang, engine, h1, titleFor);
+      } else if (slug) {
+        const snapshot = engine.evaluateCalculatorSnapshot(slug);
+        const answer = answerFirst(lang, slug, snapshot, TODAY);
+        mainHtml = engine.renderFullCalculatorMainHtml(slug, lp, null, { snapshot, h1, titleFor, answer });
+        schemas.push({
+          "@type": "SoftwareApplication", name: title, applicationCategory: "FinanceApplication",
+          operatingSystem: "All", url: fullUrl(lang, route), description,
+          offers: { "@type": "Offer", price: "0", priceCurrency: zh ? "CNY" : "USD" },
+          featureList: zh
+            ? ["浏览器本地计算", "公式与基准算例", "参数敏感度对比表", "CSV 导出", "分享带参数的链接"]
+            : ["In-browser calculation", "Formula and baseline example", "Sensitivity tables", "CSV export", "Shareable scenarios"],
+        }, faqSchema(snapshot.faqs));
+      } else {
+        const data = route === "/guide/" ? guideContent(lang, engine, meta)
+          : route === "/for-agents/" ? agentContent(lang, meta) : STATIC_PAGES[route][lang];
+        schemas.push(...(data.schemas || []));
+        mainHtml = `
+          <nav class="breadcrumb" aria-label="${zh ? "面包屑导航" : "Breadcrumb"}">
+            <a href="${lp("/")}">${zh ? "首页" : "Home"}</a><span>/</span><span>${escapeHtml(h1)}</span>
+          </nav>
+          <article class="prose-card glass-card${route === "/for-agents/" ? " agent-guide" : ""}">
+            <span class="badge">${escapeHtml(data.badge)}</span>
+            <h1>${escapeHtml(h1)}</h1>
+            ${data.body}
+          </article>`;
+      }
+      const html = renderLayout({ lang, route, title, description, mainHtml, includeCalcJs: Boolean(slug), structuredData: schemas });
       writePage(diskFileForRoute(lang, route), html);
     }
-    canonicalRoutes.push(route);
   }
-
-  // 4. Static Trust & Governance Pages (EN + ZH)
-  for (const [route, copyPair] of Object.entries(STATIC_PAGES)) {
-    for (const lang of ["en", "zh"]) {
-      const isZh = lang === "zh";
-      const lp = (r) => routePath(lang, r);
-      const data = copyPair[lang];
-      const mainHtml = `
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="${lp("/")}">${isZh ? "首页" : "Home"}</a>
-          <span>/</span>
-          <span>${escapeHtml(data.h1)}</span>
-        </nav>
-        <article class="prose-card glass-card">
-          <span class="badge">${escapeHtml(data.badge)}</span>
-          <h1>${escapeHtml(data.h1)}</h1>
-          ${data.body}
-        </article>
-      `;
-      writePage(
-        diskFileForRoute(lang, route),
-        renderLayout({
-          lang,
-          route,
-          title: data.title,
-          description: data.desc,
-          mainHtml,
-          includeCalcJs: false,
-        })
-      );
-    }
-    canonicalRoutes.push(route);
-  }
+  const resources = buildDiscovery({ root: ROOT, domain: DOMAIN, date: TODAY, en: enEngine, zh: zhEngine, pageMetadata });
+  writeHeaders(resources);
 
   // 5. 404.html
   const html404 = renderLayout({
     lang: "en",
     route: "/",
     title: "Page Not Found (404) - CalcwiseHub",
-    description: "The requested page could not be found. Browse all 36 financial and business calculators on CalcwiseHub.",
+    description: "This page could not be found. Browse 36 financial and business calculators for mortgage payments, investment returns, credit cards and profit margins.",
     noindex: true,
     mainHtml: `
       <section class="prose-card glass-card" style="text-align:center;padding:48px 24px;">
@@ -908,7 +943,7 @@ function buildAll() {
       </section>
     `,
   });
-  fs.writeFileSync(path.join(ROOT, "404.html"), html404, "utf8");
+  writePage(path.join(ROOT, "404.html"), html404);
 
   // 6. Cloudflare Pages _redirects (301 consolidation so zero crawl equity is lost!)
   const redirectLines = [
@@ -922,7 +957,7 @@ function buildAll() {
       `/${code}/* /:splat 301`,
     ]),
     "",
-    "# Redirect retired non-financial utility/health/math slugs to the financial calculator hub",
+    `# Redirect all ${retiredSlugs.length} retired utility/health/math slugs to the financial calculator hub`,
     "/calculators/provident-fund-loan/* /zh/calculators/combination-loan/ 301",
     ...retiredSlugs
       .filter((s) => s !== "provident-fund-loan")
@@ -934,16 +969,17 @@ function buildAll() {
   ];
   fs.writeFileSync(path.join(ROOT, "_redirects"), redirectLines.join("\n") + "\n", "utf8");
 
-  // 7. Clean robots.txt (no crawl-delay throttling Googlebot or Bingbot!)
-  const robotsTxt = `User-agent: *
-Allow: /
-Disallow: /404.html
+  const agents = [
+    "Googlebot", "Bingbot", "Applebot", "Yeti", "Yandex",
+    "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User",
+    "Claude-SearchBot", "Claude-User", "ClaudeBot", "DuckAssistBot", "Google-Extended", "Applebot-Extended",
+    "DeepSeekBot", "Baiduspider", "Bytespider", "TencentBot", "Sogou web spider", "Sogou inst spider",
+    "YisouSpider", "360Spider", "HaoSouSpider", "Sosospider", "*",
+  ];
+  const robots = agents.map(agent => `User-agent: ${agent}\nAllow: /\nDisallow: /404.html\n`);
+  writePage(path.join(ROOT, "robots.txt"), [...robots, `Sitemap: ${DOMAIN}/sitemap.xml\n`].join("\n"));
 
-Sitemap: ${DOMAIN}/sitemap.xml
-`;
-  fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt, "utf8");
-
-  // 8. Clean sitemap.xml (88 canonical 200-OK pages with bidirectional hreflang)
+  // Only HTML routes belong here. Discovery documents are accessible but noindex.
   const urlEntries = [];
   for (const route of canonicalRoutes) {
     const priority = route === "/" ? "1.0" : route === "/calculators/" ? "0.9" : route.startsWith("/calculators/") ? "0.8" : "0.5";

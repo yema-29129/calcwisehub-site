@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>负债收入比计算器（含公式与敏感度对比表）- CalcwiseHub</title>
-    <meta name="description" content="负债收入比计算器：快速判断每月债务压力是否处于安全区、偏高区还是高风险区。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
-    <meta name="keywords" content="负债收入比计算器" />
+    <title>负债收入比（DTI）安全线计算器</title>
+    <meta name="description" content="把每月还款总额除以税前月收入，算出负债收入比和扣除还款后的余额。对照不同收入与债务水平下的结果，判断新增贷款会给每月预算带来多大压力。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/debt-ratio/" />
@@ -16,20 +15,21 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="负债收入比计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta property="og:description" content="负债收入比计算器：快速判断每月债务压力是否处于安全区、偏高区还是高风险区。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta property="og:title" content="负债收入比（DTI）安全线计算器" />
+    <meta property="og:description" content="把每月还款总额除以税前月收入，算出负债收入比和扣除还款后的余额。对照不同收入与债务水平下的结果，判断新增贷款会给每月预算带来多大压力。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/debt-ratio/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="负债收入比计算器（含公式与敏感度对比表）- CalcwiseHub" />
-    <meta name="twitter:description" content="负债收入比计算器：快速判断每月债务压力是否处于安全区、偏高区还是高风险区。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。" />
+    <meta name="twitter:title" content="负债收入比（DTI）安全线计算器" />
+    <meta name="twitter:description" content="把每月还款总额除以税前月收入，算出负债收入比和扣除还款后的余额。对照不同收入与债务水平下的结果，判断新增贷款会给每月预算带来多大压力。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
     <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcwisehub.com/zh/"},{"@type":"ListItem","position":2,"name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/"},{"@type":"ListItem","position":3,"name":"负债收入比计算器","item":"https://calcwisehub.com/zh/calculators/debt-ratio/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"负债收入比计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/debt-ratio/","description":"负债收入比计算器：快速判断每月债务压力是否处于安全区、偏高区还是高风险区。 实时查看核心指标、参数敏感度对比矩阵与公式拆解。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"数值高就一定贷不到吗？","acceptedAnswer":{"@type":"Answer","text":"不一定，但通常意味着审批更严格，或者你的现金流安全边际偏低。"}},{"@type":"Question","name":"有信用卡欠款时，应该先存备用金还是先还卡债？","acceptedAnswer":{"@type":"Answer","text":"通常建议先留出 1 个月基础生活费作为极小应急垫，随后优先消灭年化 18%+ 的高息滚动卡债，清零后再补齐 3～6 个月完整备用金。"}},{"@type":"Question","name":"负债收入比（DTI）控制在多少以内比较安全？","acceptedAnswer":{"@type":"Answer","text":"一般建议总债务月供占税前月收入不超过 36%（其中住房月供不超过 28%）；超过 43% 时新申请房贷和周转抗风险能力都会明显收紧。"}}]}]</script>
-    <script src="/assets/site.js?v=20261223" defer></script>
-    <script src="/assets/calculators.js?v=20261223" defer></script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"负债收入比（DTI）安全线计算器","item":"https://calcwisehub.com/zh/calculators/debt-ratio/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"负债收入比（DTI）安全线计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/debt-ratio/","description":"把每月还款总额除以税前月收入，算出负债收入比和扣除还款后的余额。对照不同收入与债务水平下的结果，判断新增贷款会给每月预算带来多大压力。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"数值高就一定贷不到吗？","acceptedAnswer":{"@type":"Answer","text":"不一定，但通常意味着审批更严格，或者你的现金流安全边际偏低。"}},{"@type":"Question","name":"有信用卡欠款时，应该先存备用金还是先还卡债？","acceptedAnswer":{"@type":"Answer","text":"通常建议先留出 1 个月基础生活费作为极小应急垫，随后优先消灭年化 18%+ 的高息滚动卡债，清零后再补齐 3～6 个月完整备用金。"}},{"@type":"Question","name":"负债收入比（DTI）控制在多少以内比较安全？","acceptedAnswer":{"@type":"Answer","text":"一般建议总债务月供占税前月收入不超过 36%（其中住房月供不超过 28%）；超过 43% 时新申请房贷和周转抗风险能力都会明显收紧。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <script src="/assets/calculators.js?v=20261223.2" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -78,7 +78,7 @@
       </header>
 
       <main class="page-stack">
-        
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/zh/">首页</a>
         <span>/</span>
@@ -88,7 +88,7 @@
       </nav>
 
       <section class="kpi-strip" data-kpi-strip>
-        
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>负债收入比</span>
@@ -97,34 +97,34 @@
         <div class="kpi-box__value is-accent">36.11%</div>
         <div class="bar-track"><div class="bar-fill" style="width:36%"></div></div>
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>风险等级</span>
-          
+
         </div>
         <div class="kpi-box__value ">偏高</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>月度可支配</span>
-          
+
         </div>
         <div class="kpi-box__value ">¥11,500.00</div>
-        
+
       </div>
-    
+
       <div class="kpi-box">
         <div class="kpi-box__label">
           <span>债务占收入</span>
-          
+
         </div>
         <div class="kpi-box__value ">36.11%</div>
-        
+
       </div>
-    
+
       </section>
 
       <div class="ad-slot" data-ad-slot="debt-ratio-top"></div>
@@ -137,35 +137,36 @@
                 <span class="badge">现金流风险</span>
                 <span class="badge badge--neutral">默认币种：CNY</span>
               </div>
-              <h1>负债收入比计算器</h1>
+              <h1>每月还债占收入多少？算一算负债收入比</h1>
               <p>快速判断每月债务压力是否处于安全区、偏高区还是高风险区。</p>
             </div>
+            <aside class="answer-first-box"><p>每月偿还各类债务共¥6,500，除以税前月收入1.8万元，负债收入比约为36.11%。还债后余下¥11,500.00，还需支付税费和生活开销。不同贷款机构采用的审批标准可能不同。</p> <div class="answer-first-meta"><span>最后核验：2026-12-23</span> <a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">中国人民银行</a></div></aside>
             <div class="calc-highlights">
               <span class="highlight-chip">适合办贷前自查</span><span class="highlight-chip">适合家庭预算评估</span><span class="highlight-chip">结果非常直观</span>
             </div>
 
             <form class="form-panel" data-calculator-form="debt-ratio" novalidate>
               <div class="form-grid" data-fields>
-                
+
         <div class="field ">
           <label for="monthly-income">月收入</label>
           <input id="monthly-income" name="monthly-income" type="number"  value="18000" />
         </div>
-      
+
         <div class="field ">
           <label for="monthly-debt">月债务支出</label>
           <input id="monthly-debt" name="monthly-debt" type="number"  value="6500" />
         </div>
-      
+
               </div>
-              
+
                 <div class="preset-bar">
                   <span class="preset-bar__label">快捷情景预设：</span>
                   <div class="pill-row" data-preset-row>
                     <button type="button" class="pill " data-preset-index="0">紧缩模式</button><button type="button" class="pill is-active" data-preset-index="1">当前基准</button><button type="button" class="pill " data-preset-index="2">高压负载</button>
                   </div>
                 </div>
-              
+
               <div class="action-bar">
                 <div class="action-group">
                   <button type="submit" class="glass-btn primary">重新计算</button>
@@ -196,18 +197,18 @@
           </div>
           <div class="chart-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>债务支出</span>
-      
+
         <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>收入总额</span>
       </div>
           <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="收入与债务占比">
             <line x1="0" y1="123.0" x2="560" y2="123.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="86.0" x2="560" y2="86.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" /><line x1="0" y1="49.0" x2="560" y2="49.0" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-            
+
           <path d="M0.0,158.9 L80.0,155.9 L160.0,151.3 L240.0,145.2 L320.0,137.6 L400.0,128.6 L480.0,118.3 L560.0,106.6 L560.0,160.0 L0,160.0 Z" fill="#2563eb" fill-opacity="0.11"></path>
           <path d="M0.0,158.9 L80.0,155.9 L160.0,151.3 L240.0,145.2 L320.0,137.6 L400.0,128.6 L480.0,118.3 L560.0,106.6" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           <path d="M0.0,156.8 L80.0,148.6 L160.0,135.9 L240.0,118.9 L320.0,98.0 L400.0,73.1 L480.0,44.4 L560.0,12.0 L560.0,160.0 L0,160.0 Z" fill="#16a34a" fill-opacity="0.11"></path>
           <path d="M0.0,156.8 L80.0,148.6 L160.0,135.9 L240.0,118.9 L320.0,98.0 L400.0,73.1 L480.0,44.4 L560.0,12.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-        
+
           </svg>
           <div class="chart-axis-row">
             <span>第1年</span>
@@ -240,7 +241,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -260,7 +261,7 @@
           </table>
         </div>
       </div>
-    
+
       <div class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -295,18 +296,18 @@
           <div class="insight-box"><strong>核心结论速读</strong><p>很多借款问题不是额度问题，而是收入和固定债务之间已经没有安全余地。</p></div><div class="insight-box"><strong>适合什么场景</strong><p>适合贷款前自查、准备买房买车或规划家庭预算的人群。</p></div><div class="insight-box"><strong>为什么用户愿意留存</strong><p>每增加一笔月供或每次收入变化，用户都会回来重新判断自己的压力区间。</p></div>
         </div>
         <div class="article-stack">
-          
+
             <article class="article-subcard">
               <h3>为什么负债收入比是高频工具</h3>
               <p>它的输入极少，但结果非常接近现实决策。无论是贷款审批、自我预算还是家庭财务讨论，这个比例都非常有参考价值。</p>
-              
+
             </article>
-          
+
         </div>
       </section>
     </div>
 
-          
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -315,27 +316,27 @@
           </div>
         </div>
         <div class="faq-list">
-          
+
             <details class="faq-item" open>
               <summary>数值高就一定贷不到吗？</summary>
               <p>不一定，但通常意味着审批更严格，或者你的现金流安全边际偏低。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>有信用卡欠款时，应该先存备用金还是先还卡债？</summary>
               <p>通常建议先留出 1 个月基础生活费作为极小应急垫，随后优先消灭年化 18%+ 的高息滚动卡债，清零后再补齐 3～6 个月完整备用金。</p>
             </details>
-          
+
             <details class="faq-item" >
               <summary>负债收入比（DTI）控制在多少以内比较安全？</summary>
               <p>一般建议总债务月供占税前月收入不超过 36%（其中住房月供不超过 28%）；超过 43% 时新申请房贷和周转抗风险能力都会明显收紧。</p>
             </details>
-          
+
         </div>
       </section>
-    
 
-          
+
+
       <section class="section-block glass-card">
         <div class="section-header">
           <div>
@@ -344,66 +345,66 @@
           </div>
         </div>
         <div class="calc-grid">
-          
-              <a class="calc-card" href="/zh/calculators/credit-card-minimum/">
+
+              <a class="calc-card" href="/zh/calculators/mortgage-affordability/">
                 <div>
                   <div class="calc-card__top">
-                    <span class="badge">生活 / 消费</span>
+                    <span class="badge">贷款 / 房产</span>
                   </div>
-                  <h3>信用卡最低还款计算器</h3>
-                  <p>估算只按最低还款额还款时，需要多久还清以及总共要多付多少利息。</p>
+                  <h3>买房预算与购房承受力计算器</h3>
+                  <p>根据收入、现有债务、利率和首付估算大致可承受的房屋价格。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
-              <a class="calc-card" href="/zh/calculators/credit-card-interest/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">生活 / 消费</span>
-                  </div>
-                  <h3>信用卡利息计算器</h3>
-                  <p>估算信用卡欠款在高利率下滚动几个月后会变成多少。</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>含公式与敏感度对比表</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
-              <a class="calc-card" href="/zh/calculators/credit-card-installment/">
-                <div>
-                  <div class="calc-card__top">
-                    <span class="badge">生活 / 消费</span>
-                  </div>
-                  <h3>信用卡分期计算器</h3>
-                  <p>估算信用卡分期后的每月还款、总手续费和分期总成本，判断分期到底值不值。</p>
-                </div>
-                <div class="calc-card__foot">
-                  <span>含公式与敏感度对比表</span>
-                  <span class="calc-card__arrow">→</span>
-                </div>
-              </a>
-            
-              <a class="calc-card" href="/zh/calculators/emergency-fund/">
+
+              <a class="calc-card" href="/zh/calculators/monthly-budget/">
                 <div>
                   <div class="calc-card__top">
                     <span class="badge">储蓄 / 现金流</span>
                   </div>
-                  <h3>紧急备用金计算器</h3>
-                  <p>根据月支出和希望覆盖的月数，算出应急金目标和当前差距。</p>
+                  <h3>月度收支预算与储蓄率计算器</h3>
+                  <p>把收入和主要支出分类放进同一页，快速看清剩余结余和储蓄空间。</p>
                 </div>
                 <div class="calc-card__foot">
                   <span>含公式与敏感度对比表</span>
                   <span class="calc-card__arrow">→</span>
                 </div>
               </a>
-            
+
+              <a class="calc-card" href="/zh/calculators/loan/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">贷款 / 房贷 / 车贷</span>
+                  </div>
+                  <h3>贷款月供与总利息计算器</h3>
+                  <p>输入本金、利率与期限，马上看清月供压力、总利息成本和总还款规模。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
+              <a class="calc-card" href="/zh/calculators/net-worth/">
+                <div>
+                  <div class="calc-card__top">
+                    <span class="badge">储蓄 / 现金流</span>
+                  </div>
+                  <h3>个人与家庭净资产负债表计算器</h3>
+                  <p>把现金、投资、房产和负债放到一起，快速知道自己真正拥有多少净资产。</p>
+                </div>
+                <div class="calc-card__foot">
+                  <span>含公式与敏感度对比表</span>
+                  <span class="calc-card__arrow">→</span>
+                </div>
+              </a>
+
         </div>
       </section>
-    
+
         </div>
 
         <aside class="calc-side-col">
@@ -413,22 +414,27 @@
               <span class="status-pill"><span class="dot pulse"></span>实时</span>
             </h2>
             <div class="side-kpi-list" data-side-kpis>
-              
+
       <div class="side-kpi-item">
         <small>负债收入比</small>
         <strong>36.11%</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>风险等级</small>
         <strong>偏高</strong>
       </div>
-    
+
       <div class="side-kpi-item">
         <small>月度可支配</small>
         <strong>¥11,500.00</strong>
       </div>
-    
+
+      <div class="side-kpi-item">
+        <small>债务占收入</small>
+        <strong>36.11%</strong>
+      </div>
+
             </div>
             <p class="side-note" data-side-note>很多借款问题不是额度问题，而是收入和固定债务之间已经没有安全余地。</p>
             <div class="disclaimer-box">
@@ -438,7 +444,7 @@
           </div>
         </aside>
       </div>
-    
+
       </main>
 
       <footer class="site-footer">
@@ -460,11 +466,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款与房贷摊销计算器</a>
-                <a href="/zh/calculators/prepayment/">提前还款划算度对比</a>
-                <a href="/zh/calculators/sip-compound/">定投复利增长模型</a>
-                <a href="/zh/calculators/401k/">401(k) 与退休金匹配</a>
-                <a href="/zh/calculators/profit-margin/">商业利润率与加价率</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与滚动计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
               </div>
             </div>
 
@@ -472,6 +474,7 @@
               <h3>方法论与站点合规</h3>
               <div class="site-footer__links">
                 <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/for-agents/">AI 与智能体指南</a>
                 <a href="/zh/about/">关于 CalcwiseHub</a>
                 <a href="/zh/privacy/">隐私与 Cookie 政策</a>
                 <a href="/zh/terms/">服务使用条款</a>
