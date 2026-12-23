@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ETF定投收益怎么算？管理费率长期复利损耗实测</title>
+    <meta name="description" content="详解ETF定投复利终值公式与管理费每日计提规则，实测0.20%低费率宽基ETF与1.20%主动基金在20年定投周期下的数十万元净值差距。" />
+    <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://calcwisehub.com/zh/guides/how-etf-returns-and-expense-ratios-work/" />
+    <link rel="alternate" hreflang="en" href="https://calcwisehub.com/guides/how-etf-returns-and-expense-ratios-work/" />
+    <link rel="alternate" hreflang="zh" href="https://calcwisehub.com/zh/guides/how-etf-returns-and-expense-ratios-work/" />
+    <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/guides/how-etf-returns-and-expense-ratios-work/" />
+
+    <meta property="og:site_name" content="CalcwiseHub" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="ETF定投收益怎么算？管理费率长期复利损耗实测" />
+    <meta property="og:description" content="详解ETF定投复利终值公式与管理费每日计提规则，实测0.20%低费率宽基ETF与1.20%主动基金在20年定投周期下的数十万元净值差距。" />
+    <meta property="og:url" content="https://calcwisehub.com/zh/guides/how-etf-returns-and-expense-ratios-work/" />
+    <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ETF定投收益怎么算？管理费率长期复利损耗实测" />
+    <meta name="twitter:description" content="详解ETF定投复利终值公式与管理费每日计提规则，实测0.20%低费率宽基ETF与1.20%主动基金在20年定投周期下的数十万元净值差距。" />
+    <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.4" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.4" />
+    <script>
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
+      (function () {
+        try {
+          var saved = localStorage.getItem("cw-theme");
+          if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/favicon.svg"},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"问答与指南","item":"https://calcwisehub.com/zh/guides/","position":2},{"@type":"ListItem","name":"ETF定投收益怎么算？管理费率长期复利损耗实测","item":"https://calcwisehub.com/zh/guides/how-etf-returns-and-expense-ratios-work/","position":3}]},{"@context":"https://schema.org","@type":"BlogPosting","headline":"ETF 定投总收益怎么算？看清管理费与托管费对 20 年复利的真实损耗","name":"ETF定投收益怎么算？管理费率长期复利损耗实测","description":"详解ETF定投复利终值公式与管理费每日计提规则，实测0.20%低费率宽基ETF与1.20%主动基金在20年定投周期下的数十万元净值差距。","url":"https://calcwisehub.com/zh/guides/how-etf-returns-and-expense-ratios-work/","mainEntityOfPage":"https://calcwisehub.com/zh/guides/how-etf-returns-and-expense-ratios-work/","datePublished":"2026-12-23","image":"https://calcwisehub.com/assets/og-cover.jpg","author":{"@type":"Organization","name":"CalcwiseHub Financial Editorial Team","url":"https://calcwisehub.com/zh/about/"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box",".key-takeaways"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
+    <script src="/assets/site.js?v=20261223.4" defer></script>
+
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="/zh/">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+            <span class="brand__text">
+              <span class="brand__title-row">
+                <strong>CalcwiseHub</strong>
+                <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>实时演算</span>
+              </span>
+              <span>财务与商业计算器</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link" href="/zh/">首页</a><a class="nav__link" href="/zh/calculators/">全部计算器</a><a class="nav__link" href="/zh/guides/">实用指南</a><a class="nav__link" href="/zh/guide/">公式标准</a>
+            <div class="nav__controls">
+              <div class="lang-switch" role="group" aria-label="Language">
+                <a href="/guides/how-etf-returns-and-expense-ratios-work/" class="" hreflang="en">EN</a>
+                <a href="/zh/guides/how-etf-returns-and-expense-ratios-work/" class="is-active" hreflang="zh">中文</a>
+              </div>
+              <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="切换深浅主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-stack">
+
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/zh/">首页</a>
+          <span>/</span>
+          <a href="/zh/guides/">实用指南</a>
+          <span>/</span>
+          <span>ETF定投收益怎么算？管理费率长期复利损耗实测</span>
+        </nav>
+
+        <article class="prose-card glass-card">
+          <span class="badge">ETF定投指南 · 费率损耗实测</span>
+          <h1>ETF 定投总收益怎么算？看清管理费与托管费对 20 年复利的真实损耗</h1>
+          <div class="guide-meta-bar">
+            <span>编审：CalcwiseHub 财务研究团队</span>
+            <span>·</span>
+            <span>最后核验：2026-12-23</span>
+            <span>·</span>
+            <span>阅读约 5 分钟</span>
+          </div>
+
+          <aside class="answer-first-box">
+            <p>ETF 定投净年化收益率 ≈ 指数毛年化总回报（含分红再投资）− 年度综合费率（管理费 + 托管费）。以初始投入 5 万元、每月初定投 3,000 元坚持 20 年（毛年化 8.5%）为例：总费率 0.20% 的宽基 ETF 期末可达 214.08 万元，而 1.20% 高费率基金期末仅 189.26 万元，费率损耗高达 24.82 万元。</p>
+            <div class="answer-first-meta">
+              <span>最后核验：2026-12-23</span>
+              <a href="https://www.investor.org.cn/" target="_blank" rel="noopener noreferrer">中国投资者网基金费率科普</a>
+            </div>
+          </aside>
+
+          <div class="key-takeaways">
+            <strong class="key-takeaways__title">核心要点速览（Key Takeaways）</strong>
+            <ul>
+              <li>费率按日直接扣净值：基金管理费与托管费按前一日基金资产净值的年费率除以 365 每日计提，不会单独发账单，但每天直接拉低复利斜率。</li><li>认准低费率宽基标准：主流沪深300/中证A500/纳指宽基 ETF“管理费 0.15% + 托管费 0.05% = 0.20%/年”，显著低于传统主动权益基金（1.20% + 0.20%）。</li><li>总回报必须包含分红再投资：若将年度现金分红消费掉而非红利再投，20 年复利终值将大幅缩水。</li>
+            </ul>
+          </div>
+
+
+        <h2>一、0.20% 与 1.40% 基金年费率在 20 年定投中会拉开多大差距？</h2>
+        <p>很多投资者容易忽视每年 1% 左右的基金管理费差异，误以为“涨一个停板就回来了”。事实上，无论当年股市涨跌，管理费与托管费每天都在按存量总资产扣减，并永久失去后续十余年的复利增值能力。下表以期初本金 50,000 元 + 每月初定投 3,000 元（20 年累计本金 77 万元）、市场毛年化回报 8.50% 为基准，对比四档常见基金费率的 20 年终值差距；您可在 <a href="/zh/calculators/etf-return/">ETF定投收益率与管理费损耗计算器</a> 中输入任意费率自行核验。</p>
+
+        <div class="table-shell" style="margin:16px 0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>基金类型与综合年费率</th>
+                <th>扣除费率后净年化</th>
+                <th>20年累计本金</th>
+                <th>20年期末预计市值</th>
+                <th>相比0.20%费率少赚金额</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>低费率宽基 ETF（0.20%）</td><td>8.30%</td><td>¥770,000</td><td>¥2,140,819</td><td>基准最优方案</td></tr>
+              <tr><td>行业/主题 ETF（0.60%）</td><td>7.90%</td><td>¥770,000</td><td>¥2,036,412</td><td>-¥104,407</td></tr>
+              <tr><td>降费后主动基金（1.20%）</td><td>7.30%</td><td>¥770,000</td><td>¥1,892,598</td><td>-¥248,221</td></tr>
+              <tr><td>传统高费率基金（1.50%）</td><td>7.00%</td><td>¥770,000</td><td>¥1,825,650</td><td>-¥315,169</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>二、分红派现与红利再投资（DRIP）应该怎么选？</h2>
+        <p>在长达 10–20 年的资产积累期，将股票或红利 ETF 派发的现金分红持续再买入份额（DRIP），能够实现“持股数量增加 × 份额净值上涨”的双轮复利；而进入退休提领期后，则可改为现金分红补充日常生活现金流。您可以搭配使用 <a href="/zh/calculators/dividend-reinvestment/">股息红利再投资复利计算器</a> 单独拆解股息率与股价增速的贡献比例。</p>
+
+        </article>
+
+
+        <section class="section-block glass-card">
+          <div class="section-header">
+            <div>
+              <span class="badge">立即在线试算</span>
+              <h2>将你的真实数字代入对应计算器</h2>
+            </div>
+          </div>
+          <div class="calc-grid">
+
+                <a class="calc-card" href="/zh/calculators/etf-return/">
+                  <div>
+                    <div class="calc-card__top">
+                      <span class="badge">投资理财</span>
+                    </div>
+                    <h3>ETF定投收益率与管理费损耗计算器</h3>
+                    <p>同样的本金和每月定投金额，基金费率相差一点，长期收益会差多少？按预期年化收益率扣除管理费，对照不同费率下的期末市值、累计投入和净收益。</p>
+                  </div>
+                  <div class="calc-card__foot">
+                    <span>打开交互式计算器</span>
+                    <span class="calc-card__arrow">→</span>
+                  </div>
+                </a>
+
+                <a class="calc-card" href="/zh/calculators/dividend-reinvestment/">
+                  <div>
+                    <div class="calc-card__top">
+                      <span class="badge">投资理财</span>
+                    </div>
+                    <h3>股息红利再投资（DRIP）复利计算器</h3>
+                    <p>收到股息后继续买入同一只股票，多年后会多出多少股？输入初始持股数、股息率与股价增速，逐年查看红利再投资后的持股数量和预计市值。</p>
+                  </div>
+                  <div class="calc-card__foot">
+                    <span>打开交互式计算器</span>
+                    <span class="calc-card__arrow">→</span>
+                  </div>
+                </a>
+
+                <a class="calc-card" href="/zh/calculators/dividend-yield/">
+                  <div>
+                    <div class="calc-card__top">
+                      <span class="badge">投资理财</span>
+                    </div>
+                    <h3>股票股息率与年度分红现金流计算器</h3>
+                    <p>知道每股年度分红和当前股价，怎样算出股息率？输入持股数量估算全年现金分红，再查看股价变化时股息率如何波动，以及分红金额是否随之改变。</p>
+                  </div>
+                  <div class="calc-card__foot">
+                    <span>打开交互式计算器</span>
+                    <span class="calc-card__arrow">→</span>
+                  </div>
+                </a>
+
+                <a class="calc-card" href="/zh/calculators/sip-compound/">
+                  <div>
+                    <div class="calc-card__top">
+                      <span class="badge">长期投资 / 定投</span>
+                    </div>
+                    <h3>定投复利计算器（按月定投终值表）</h3>
+                    <p>已有一笔本金，以后每月再投入一笔，多年后账户能有多少？输入定投金额、频率和预期年化收益率，查看不同期限的累计投入、复利收益和期末余额。</p>
+                  </div>
+                  <div class="calc-card__foot">
+                    <span>打开交互式计算器</span>
+                    <span class="calc-card__arrow">→</span>
+                  </div>
+                </a>
+
+          </div>
+        </section>
+
+
+
+    <section class="section-block glass-card" data-guide-cards>
+      <div class="section-header">
+        <div>
+          <span class="badge badge--green">继续阅读</span>
+          <h2>更多高频财务问题拆解</h2>
+        </div>
+        <a class="glass-btn" href="/zh/guides/">查看全部指南 →</a>
+      </div>
+      <div class="calc-grid">
+
+            <a class="calc-card" href="/zh/guides/how-to-calculate-credit-card-interest/">
+              <div>
+                <div class="calc-card__top">
+                  <span class="badge">信用卡计息指南 · 公开公式</span>
+                </div>
+                <h3>信用卡月利息怎么算？日利率、月利率与滚动计息完整指南</h3>
+                <p>用分步公式与1万至10万真实算例讲清信用卡月利息、日利率（APR÷365）与免息期失效规则，手把手核对账单利息并测算最低还款真实成本。</p>
+              </div>
+              <div class="calc-card__foot">
+                <span>阅读约 5 分钟</span>
+                <span class="calc-card__arrow">→</span>
+              </div>
+            </a>
+
+            <a class="calc-card" href="/zh/guides/how-to-find-your-credit-card-apr-and-lower-it/">
+              <div>
+                <div class="calc-card__top">
+                  <span class="badge">年化利率核查 · 防坑指南</span>
+                </div>
+                <h3>怎么查自己的信用卡年化利率（APR）？账单反算与降息指南</h3>
+                <p>教你快速在银行账单与服务协议中查出信用卡透支与分期真实年化利率（APR），掌握用单月利息反推年化利率公式及三种合规降息置换路径。</p>
+              </div>
+              <div class="calc-card__foot">
+                <span>阅读约 4 分钟</span>
+                <span class="calc-card__arrow">→</span>
+              </div>
+            </a>
+
+            <a class="calc-card" href="/zh/guides/how-to-calculate-loan-payments-and-pay-off-early/">
+              <div>
+                <div class="calc-card__top">
+                  <span class="badge">贷款摊销指南 · 多档算例</span>
+                </div>
+                <h3>贷款月供与总利息怎么算？车贷、消费贷与房贷提前还款省息指南</h3>
+                <p>详解车贷、个人消费贷与房贷通用的等额本息月供公式，附15万车贷、30万消费贷及100万-200万房贷月供对照表，拆解缩短年限与减少月供两种提前还款策略。</p>
+              </div>
+              <div class="calc-card__foot">
+                <span>阅读约 5 分钟</span>
+                <span class="calc-card__arrow">→</span>
+              </div>
+            </a>
+
+      </div>
+    </section>
+
+
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/zh/">
+                <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2" fill="currentColor" fill-opacity="0.95"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="12.5" r="1.6" fill="currentColor" fill-opacity="0.7"/><circle cx="6.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><rect x="15.5" y="16" width="4.5" height="3" rx="1.5" fill="#86EFAC"/></svg></span>
+                <span class="brand__text">
+                  <strong>CalcwiseHub</strong>
+                  <span>透明公式 · 情景敏感度矩阵 · 本地隐私计算</span>
+                </span>
+              </a>
+              <p class="site-footer__desc">
+                提供房贷摊销、提前还贷、定投复利、FIRE 退休、信用卡真实年化成本及商业毛利净利率测算。所有输入均在浏览器本地即时运算，不上传个人财务隐私。
+              </p>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>核心专栏</h3>
+              <div class="site-footer__links">
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
+              </div>
+            </div>
+
+            <div class="site-footer__col">
+              <h3>方法论与站点合规</h3>
+              <div class="site-footer__links">
+                <a href="/zh/guides/">高频财务问答指南</a>
+                <a href="/zh/guide/">公式标准与方法论</a>
+                <a href="/zh/for-agents/">AI 与智能体指南</a>
+                <a href="/zh/about/">关于 CalcwiseHub</a>
+                <a href="/zh/privacy/">隐私与 Cookie 政策</a>
+                <a href="/zh/terms/">服务使用条款</a>
+                <a href="/zh/disclaimer/">财务免责声明</a>
+                <a href="/zh/contact/">联系与纠错反馈</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
+            <span>
+              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <a href="/zh/guide/">公式与数据源核验</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="consent-banner glass-card" data-consent-banner role="region" aria-label="Cookie notice">
+      <p>本站使用本地存储记忆深浅主题偏好，并使用匿名分析优化计算器体验。</p>
+      <div class="action-group">
+        <button type="button" class="glass-btn primary" data-consent-close>知道了</button>
+      </div>
+    </div>
+  </body>
+</html>

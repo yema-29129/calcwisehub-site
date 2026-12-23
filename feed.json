@@ -40,11 +40,11 @@
         "zh": "https://calcwisehub.com/zh/calculators/loan/"
       },
       "title": {
-        "en": "Loan Amortization & Monthly Payment Calculator",
+        "en": "Loan Calculator: Monthly Payment & Total Interest",
         "zh": "贷款月供与总利息计算器"
       },
       "description": {
-        "en": "Estimate your monthly loan payment and total interest from the principal, rate and term. Compare repayment costs across terms and export a CSV.",
+        "en": "Free loan calculator for personal, auto and home loans. Enter amount, APR and term to see your exact monthly payment, total interest and CSV schedule.",
         "zh": "输入贷款本金、年利率和期限，算出每月应还金额、本息合计与利息占比。用不同还款年限和利率的对照表，比较车贷或个人贷款的月供与总成本。"
       },
       "formula": {
@@ -1116,11 +1116,11 @@
         "zh": "https://calcwisehub.com/zh/calculators/retirement/"
       },
       "title": {
-        "en": "Retirement Nest Egg & Savings Gap Calculator",
-        "zh": "退休养老金目标与储蓄缺口计算器"
+        "en": "Retirement Calculator: Nest Egg, Age & Savings Gap",
+        "zh": "退休养老金目标与退休年龄储蓄缺口计算器"
       },
       "description": {
-        "en": "Estimate your retirement nest egg in future dollars. Compare inflation-adjusted expenses with projected savings and see how retirement age affects the gap.",
+        "en": "Free retirement calculator to test your target retirement age, inflation-adjusted monthly spending, pension or savings gap, and safe nest egg needed.",
         "zh": "退休后想维持现在的生活水平，需要准备多少养老金？考虑通胀、退休年龄与退休前后的收益率，对照所需资产和预计储蓄，算出退休资金缺口。"
       },
       "formula": {
@@ -1206,11 +1206,11 @@
         "zh": "https://calcwisehub.com/zh/calculators/etf-return/"
       },
       "title": {
-        "en": "ETF Return & Expense Ratio Fee Drag Calculator",
+        "en": "ETF Investment & Return Calculator (Expense Ratio Drag)",
         "zh": "ETF定投收益率与管理费损耗计算器"
       },
       "description": {
-        "en": "See how an ETF expense ratio reduces your projected balance. Compare fund fees, monthly contributions and net gains over your investment horizon.",
+        "en": "Free ETF investment and return calculator. Project monthly ETF contributions, compound growth and how annual expense ratios affect your ending balance.",
         "zh": "同样的本金和每月定投金额，基金费率相差一点，长期收益会差多少？按预期年化收益率扣除管理费，对照不同费率下的期末市值、累计投入和净收益。"
       },
       "formula": {
@@ -1848,11 +1848,11 @@
         "zh": "https://calcwisehub.com/zh/calculators/credit-card-interest/"
       },
       "title": {
-        "en": "Credit Card Monthly Interest & APR Calculator",
-        "zh": "信用卡月利息与滚动计息计算器"
+        "en": "Credit Card Interest Calculator: Monthly Charge & APR",
+        "zh": "信用卡月利息与年化APR计息计算器"
       },
       "description": {
-        "en": "Calculate monthly credit card interest from your balance and APR. Compare APR divided by 12 with a 30-day charge at the daily rate and track unpaid debt.",
+        "en": "Calculate monthly and 30-day credit card interest from your balance and APR. Compare daily periodic rate math, unpaid balance growth and APR rules.",
         "zh": "信用卡欠款一个月要付多少利息？用账单余额和年利率分别按月利率与日利率试算，比较按月计息和按日计息30天的差额，再看多月未还的累计利息。"
       },
       "formula": {
@@ -2260,11 +2260,11 @@
         "zh": "https://calcwisehub.com/zh/calculators/net-worth/"
       },
       "title": {
-        "en": "Personal Net Worth & Debt-to-Asset Calculator",
+        "en": "Net Worth Calculator: Assets, Liabilities & Debt Ratio",
         "zh": "个人与家庭净资产负债表计算器"
       },
       "description": {
-        "en": "Add cash, investments, property and other assets, then subtract your debts. See your personal net worth and how much of your asset value is offset by debt.",
+        "en": "Calculate your personal net worth by adding cash, investments and property minus all debts. Track your debt-to-asset ratio and export a clean CSV.",
         "zh": "把家庭现金、存款、投资和房产等资产逐项汇总，再扣除房贷及其他负债，算出家庭净资产和资产负债率。调整投资市值，查看资产负债表如何变化。"
       },
       "formula": {
@@ -2342,11 +2342,11 @@
         "zh": "https://calcwisehub.com/zh/calculators/savings-goal/"
       },
       "title": {
-        "en": "Savings Goal Monthly Deposit Calculator",
+        "en": "Savings Goal & Target Calculator: Monthly Deposit Plan",
         "zh": "存钱目标每月需存多少钱计算器"
       },
       "description": {
-        "en": "Work backward from your savings goal and deadline to find the monthly deposit. Compare timelines and interest rates using your current savings balance.",
+        "en": "Set a savings goal and deadline to calculate your exact monthly deposit. Factor in current savings and APY compound interest across timelines.",
         "zh": "为首付、旅行或学费定好金额和期限后，每月要存多少钱？结合已有存款和预期年化收益率倒推月储蓄额，比较提前或推迟达标时间对预算的影响。"
       },
       "formula": {
@@ -2502,11 +2502,11 @@
         "zh": "https://calcwisehub.com/zh/calculators/income-tax/"
       },
       "title": {
-        "en": "Monthly Salary Tax & Net Income Estimator",
+        "en": "Income Tax & Salary Calculator: Monthly Take-Home Pay",
         "zh": "个人所得税与税后到手月薪计算器"
       },
       "description": {
-        "en": "Estimate income tax on a monthly salary after benefits and deductions. Review taxable income, estimated tax and net pay under a simplified bracket model.",
+        "en": "Free salary tax calculator to estimate monthly income tax and net take-home pay after pre-tax benefits and deductions under illustrative tax brackets.",
         "zh": "输入税前月薪、个人承担的五险一金与专项附加扣除，按简化累进税率估算个人所得税。对照应纳税所得额、预估税额和预计到手工资，比较调薪前后差异。"
       },
       "formula": {

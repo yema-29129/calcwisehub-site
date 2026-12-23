@@ -6,7 +6,7 @@ Read the [methodology](https://calcwisehub.com/guide/) or [中文计算公式与
 
 ## Mortgage & Real Estate
 
-- [Loan Amortization & Monthly Payment Calculator](https://calcwisehub.com/calculators/loan/): Calculate the level payment M = P × r / (1 − (1 + r)^−n) and lifetime interest n × M − P.
+- [Loan Calculator: Monthly Payment & Total Interest](https://calcwisehub.com/calculators/loan/): Calculate the level payment M = P × r / (1 − (1 + r)^−n) and lifetime interest n × M − P.
 - [Early Mortgage Payoff Calculator (Extra Payments)](https://calcwisehub.com/calculators/prepayment/): Subtract a lump sum from outstanding principal, then compare a lower monthly payment with the payoff time at the original payment.
 - [Home Affordability Calculator by Income & DTI](https://calcwisehub.com/calculators/mortgage-affordability/): Use gross monthly income × target DTI − other debt as a payment ceiling to estimate loan size and home price.
 - [Rent vs Buy Break-Even Calculator](https://calcwisehub.com/calculators/rent-vs-buy/): Subtract ending equity from the down payment plus mortgage payments and divide by months to estimate break-even rent.
@@ -22,8 +22,8 @@ Read the [methodology](https://calcwisehub.com/guide/) or [中文计算公式与
 - [401(k) Growth & Employer Match Calculator](https://calcwisehub.com/calculators/401k/): Compound monthly deferrals × (1 + match rate) with the starting balance to separate employee deposits, employer match and gains.
 - [Roth IRA Tax-Free Growth Calculator](https://calcwisehub.com/calculators/roth-ira/): Grow the balance plus each annual contribution at the assumed return and subtract total contributions to estimate gains.
 - [FIRE Early Retirement & 4% Rule Calculator](https://calcwisehub.com/calculators/fire-retirement/): Divide annual spending by the withdrawal rate to find a portfolio target and project years to reach it.
-- [Retirement Nest Egg & Savings Gap Calculator](https://calcwisehub.com/calculators/retirement/): Compare projected savings with the present value of inflation-adjusted retirement spending to find any funding gap.
-- [ETF Return & Expense Ratio Fee Drag Calculator](https://calcwisehub.com/calculators/etf-return/): Subtract the expense ratio from gross annual return before monthly compounding to measure the impact on gains and final value.
+- [Retirement Calculator: Nest Egg, Age & Savings Gap](https://calcwisehub.com/calculators/retirement/): Compare projected savings with the present value of inflation-adjusted retirement spending to find any funding gap.
+- [ETF Investment & Return Calculator (Expense Ratio Drag)](https://calcwisehub.com/calculators/etf-return/): Subtract the expense ratio from gross annual return before monthly compounding to measure the impact on gains and final value.
 - [DRIP Dividend Reinvestment Growth Calculator](https://calcwisehub.com/calculators/dividend-reinvestment/): Divide annual dividends by share price to find additional shares and project portfolio value after price growth.
 - [Dividend Yield & Annual Income Calculator](https://calcwisehub.com/calculators/dividend-yield/): Divide dividends per share by price for yield and multiply dividends per share by shares held for annual income.
 - [CAGR Compound Annual Growth Rate Calculator](https://calcwisehub.com/calculators/cagr/): Compare total return with annualized growth using CAGR = (ending value / initial value)^(1 / years) − 1.
@@ -34,18 +34,18 @@ Read the [methodology](https://calcwisehub.com/guide/) or [中文计算公式与
 ## Credit, Debt & Cash Flow
 
 - [Credit Card Minimum Payment Payoff Calculator](https://calcwisehub.com/calculators/credit-card-minimum/): Apply interest to the outstanding balance, subtract the larger of the percentage payment and the floor, and track payoff time and interest.
-- [Credit Card Monthly Interest & APR Calculator](https://calcwisehub.com/calculators/credit-card-interest/): Compare balance × APR / 12 with balance × APR / 365 × 30 and project cumulative interest on an unpaid balance.
+- [Credit Card Interest Calculator: Monthly Charge & APR](https://calcwisehub.com/calculators/credit-card-interest/): Compare balance × APR / 12 with balance × APR / 365 × 30 and project cumulative interest on an unpaid balance.
 - [Credit Card Installment Fee & True Cost Calculator](https://calcwisehub.com/calculators/credit-card-installment/): Add principal per installment to the flat monthly fee and include any upfront fee in the total cost and fee ratio.
 - [Debt-to-Income (DTI) Ratio Calculator](https://calcwisehub.com/calculators/debt-ratio/): Divide monthly debt obligations by gross monthly income to estimate DTI and check income left after debt payments.
 - [Emergency Fund Runway & Target Calculator](https://calcwisehub.com/calculators/emergency-fund/): Multiply essential monthly spending by months of coverage to find a reserve target and estimate the time to close the gap.
 - [Monthly Budget & Savings Rate Calculator](https://calcwisehub.com/calculators/monthly-budget/): Subtract housing, food, transport and other costs from income and divide the surplus by income to calculate the savings rate.
-- [Personal Net Worth & Debt-to-Asset Calculator](https://calcwisehub.com/calculators/net-worth/): Subtract liabilities from total assets for net worth and divide debt by assets to assess leverage.
-- [Savings Goal Monthly Deposit Calculator](https://calcwisehub.com/calculators/savings-goal/): Divide the gap after growth of existing savings by the future value of unit monthly deposits to find the required deposit.
+- [Net Worth Calculator: Assets, Liabilities & Debt Ratio](https://calcwisehub.com/calculators/net-worth/): Subtract liabilities from total assets for net worth and divide debt by assets to assess leverage.
+- [Savings Goal & Target Calculator: Monthly Deposit Plan](https://calcwisehub.com/calculators/savings-goal/): Divide the gap after growth of existing savings by the future value of unit monthly deposits to find the required deposit.
 
 ## Paycheck, Tax & Business Margin
 
 - [Hourly Paycheck & Net Take-Home Pay Calculator](https://calcwisehub.com/calculators/paycheck/): Multiply hourly pay by hours per week and weeks per month, then deduct estimated withholding to compare gross and net pay.
-- [Monthly Salary Tax & Net Income Estimator](https://calcwisehub.com/calculators/income-tax/): Annualize monthly taxable pay after deductions and divide modeled annual tax by 12 to estimate monthly take-home pay.
+- [Income Tax & Salary Calculator: Monthly Take-Home Pay](https://calcwisehub.com/calculators/income-tax/): Annualize monthly taxable pay after deductions and divide modeled annual tax by 12 to estimate monthly take-home pay.
 - [Profit Margin & Markup Percentage Calculator](https://calcwisehub.com/calculators/profit-margin/): Divide revenue minus cost by revenue for profit margin or by cost for markup.
 - [Gross Margin & Unit COGS Profit Calculator](https://calcwisehub.com/calculators/gross-margin/): Subtract unit cost from selling price and divide the resulting gross profit by price to assess gross margin.
 - [Sales Tax & Out-the-Door Price Calculator](https://calcwisehub.com/calculators/sales-tax/): Multiply the pre-tax price by the combined tax rate and add the tax to get the final price.
@@ -77,6 +77,14 @@ Read the [methodology](https://calcwisehub.com/guide/) or [中文计算公式与
 - [Maxing Out a Roth IRA ($7,000/Yr) for 25 Years at 8%](https://calcwisehub.com/calculators/roth-ira/maxing-out-roth-ira-7000-a-year-for-25-years/): Maxing out a Roth IRA at $7,000/year for 25 years at 8% turns $175,000 in contributions into $552,680.91—including $377,680.91 in tax-free gains.
 - [Retire on $5,000 a Month: How Much You Need (4% Rule)](https://calcwisehub.com/calculators/fire-retirement/retire-on-5000-a-month-4-percent-rule/): To retire on $5,000/month ($60k/year), the 4% rule requires a $1,500,000 portfolio ($1.71M at 3.5% SWR or $1.33M at 4.5%). Project years to FIRE live.
 - [30% Margin vs 30% Markup on a $50 Cost ($71.43 vs $65.00)](https://calcwisehub.com/calculators/profit-margin/30-percent-margin-vs-30-percent-markup-on-50-product/): On a $50 product cost, a 30% profit margin requires a $71.43 price ($21.43 profit), while a 30% markup yields $65.00 ($15.00 profit, only 23.08% margin).
+
+## Practical Financial Q&A Guides
+
+- [How to Calculate Credit Card Interest Per Month (APR Guide)](https://calcwisehub.com/guides/how-to-calculate-credit-card-interest/): Learn how to calculate monthly credit card interest using your daily periodic rate (APR ÷ 365) and average daily balance, with worked $1k–$15k examples.
+- [How to Find Your Credit Card Interest Rate (APR) & Lower It](https://calcwisehub.com/guides/how-to-find-your-credit-card-apr-and-lower-it/): Find your exact credit card interest rate (APR) on any monthly statement, reverse-calculate APR from a finance charge, and compare ways to lower high APR.
+- [How to Calculate Loan Payments & Pay Off Any Loan Early](https://calcwisehub.com/guides/how-to-calculate-loan-payments-and-pay-off-early/): Master the standard loan payment formula for $35k auto, $70k personal and $250k–$500k home loans, and see how extra principal cuts total interest.
+- [How to Calculate ETF Returns & Expense Ratio Fee Drag](https://calcwisehub.com/guides/how-etf-returns-and-expense-ratios-work/): Calculate net ETF returns after expense ratios and reinvested dividends. Compare a 0.03% index ETF vs 0.75% active fund fees over 10, 20 and 30 years.
+- [When Can I Retire? Retirement Age, Pension & Nest Egg Guide](https://calcwisehub.com/guides/when-can-i-retire-nest-egg-and-age-guide/): Find out when you can retire by combining Social Security age milestones (59½, 62, 65, 67), pension offsets, inflation math and the 3.5%–4% rule.
 
 ## Agent resources
 

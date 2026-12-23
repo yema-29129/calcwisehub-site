@@ -36,7 +36,7 @@ Last verified: 2026-12-23
 - **等额本息与缩短年限怎么取舍？** 如果家庭现金流有波动或有更高回报的低风险去处，可优先保证月供安全垫；如果利率偏高且现金充裕，缩短年限或提前还本能显著削减总利息。
 - **结果包含房产税、物业费和房屋保险吗？** 基础本息计算仅涵盖银行贷款本金与利息，实际买房月度持有支出还应预留物业费、维修基金及当地房产税费。
 
-### [Loan Amortization & Monthly Payment Calculator](https://calcwisehub.com/calculators/loan/) / [贷款月供与总利息计算器](https://calcwisehub.com/zh/calculators/loan/)
+### [Loan Calculator: Monthly Payment & Total Interest](https://calcwisehub.com/calculators/loan/) / [贷款月供与总利息计算器](https://calcwisehub.com/zh/calculators/loan/)
 
 #### USD worked example
 
@@ -1038,7 +1038,7 @@ Next year's assets = current assets × (1 + annual return) + annual savings. Sto
 
 - **FIRE 只适合高收入人群吗？** 不一定。收入当然重要，但支出结构和储蓄率同样关键。
 
-### [Retirement Nest Egg & Savings Gap Calculator](https://calcwisehub.com/calculators/retirement/) / [退休养老金目标与储蓄缺口计算器](https://calcwisehub.com/zh/calculators/retirement/)
+### [Retirement Calculator: Nest Egg, Age & Savings Gap](https://calcwisehub.com/calculators/retirement/) / [退休养老金目标与退休年龄储蓄缺口计算器](https://calcwisehub.com/zh/calculators/retirement/)
 
 #### USD worked example
 
@@ -1118,7 +1118,7 @@ Let Y be years until retirement, N be months in retirement, E be monthly spendin
 - **退休后收益率应该填多少？** 建议更保守一些，因为退休后更重视稳定性和现金流，而不是高波动高收益。
 - **支出应该按现在的还是未来的？** 可以先填当前月支出，系统会结合通胀做退休时点的估算。
 
-### [ETF Return & Expense Ratio Fee Drag Calculator](https://calcwisehub.com/calculators/etf-return/) / [ETF定投收益率与管理费损耗计算器](https://calcwisehub.com/zh/calculators/etf-return/)
+### [ETF Investment & Return Calculator (Expense Ratio Drag)](https://calcwisehub.com/calculators/etf-return/) / [ETF定投收益率与管理费损耗计算器](https://calcwisehub.com/zh/calculators/etf-return/)
 
 #### USD worked example
 
@@ -1752,7 +1752,7 @@ Reinvest at each year's opening price, allowing fractional shares. After n years
 
 - **最低还款会影响信用吗？** 具体影响取决于规则和记录，但长期高负债通常不会是理想状态。
 
-### [Credit Card Monthly Interest & APR Calculator](https://calcwisehub.com/calculators/credit-card-interest/) / [信用卡月利息与滚动计息计算器](https://calcwisehub.com/zh/calculators/credit-card-interest/)
+### [Credit Card Interest Calculator: Monthly Charge & APR](https://calcwisehub.com/calculators/credit-card-interest/) / [信用卡月利息与年化APR计息计算器](https://calcwisehub.com/zh/calculators/credit-card-interest/)
 
 #### USD worked example
 
@@ -2136,7 +2136,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 
 - **预算是不是越细越好？** 不一定。先抓住几类大头支出，通常比把所有小额消费记得很细更有效。
 
-### [Personal Net Worth & Debt-to-Asset Calculator](https://calcwisehub.com/calculators/net-worth/) / [个人与家庭净资产负债表计算器](https://calcwisehub.com/zh/calculators/net-worth/)
+### [Net Worth Calculator: Assets, Liabilities & Debt Ratio](https://calcwisehub.com/calculators/net-worth/) / [个人与家庭净资产负债表计算器](https://calcwisehub.com/zh/calculators/net-worth/)
 
 #### USD worked example
 
@@ -2214,7 +2214,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 
 - **净资产是负数是不是很糟？** 不一定。买房初期、创业早期都可能出现负数，关键是趋势是否在改善。
 
-### [Savings Goal Monthly Deposit Calculator](https://calcwisehub.com/calculators/savings-goal/) / [存钱目标每月需存多少钱计算器](https://calcwisehub.com/zh/calculators/savings-goal/)
+### [Savings Goal & Target Calculator: Monthly Deposit Plan](https://calcwisehub.com/calculators/savings-goal/) / [存钱目标每月需存多少钱计算器](https://calcwisehub.com/zh/calculators/savings-goal/)
 
 #### USD worked example
 
@@ -2374,7 +2374,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 
 - **结果是精确工资单吗？** 不是，它更适合作为快速估算和比较。
 
-### [Monthly Salary Tax & Net Income Estimator](https://calcwisehub.com/calculators/income-tax/) / [个人所得税与税后到手月薪计算器](https://calcwisehub.com/zh/calculators/income-tax/)
+### [Income Tax & Salary Calculator: Monthly Take-Home Pay](https://calcwisehub.com/calculators/income-tax/) / [个人所得税与税后到手月薪计算器](https://calcwisehub.com/zh/calculators/income-tax/)
 
 #### USD worked example
 

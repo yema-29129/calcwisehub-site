@@ -37,6 +37,18 @@ const pages = {
       description: "从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。",
     },
   },
+  "/guides/": {
+    en: {
+      title: "Financial Calculation Guides & Practical Q&A",
+      h1: "Practical Guides to Credit Card APR, Loans, ETFs and Retirement",
+      description: "Step-by-step answers to common money questions: how credit card interest works, where to find your APR, ETF fee drag, loan payoff math and retirement age.",
+    },
+    zh: {
+      title: "个人财务测算指南与高频问题解答",
+      h1: "信用卡计息、贷款提前还款、ETF费率与退休测算实战指南",
+      description: "围绕日常高频财务疑问，用公开公式、真实账单规则和分步算例讲清信用卡月息与年化利率、贷款摊销省息、ETF管理费损耗及退休年龄资产测算。",
+    },
+  },
   "/for-agents/": {
     en: {
       title: "CalcwiseHub AI Agent & LLM Citation Guide",
@@ -111,9 +123,9 @@ const pages = {
   },
   "/calculators/loan/": {
     en: {
-      title: "Loan Amortization & Monthly Payment Calculator",
+      title: "Loan Calculator: Monthly Payment & Total Interest",
       h1: "Calculate Monthly Loan Payments and Total Interest",
-      description: "Estimate your monthly loan payment and total interest from the principal, rate and term. Compare repayment costs across terms and export a CSV.",
+      description: "Free loan calculator for personal, auto and home loans. Enter amount, APR and term to see your exact monthly payment, total interest and CSV schedule.",
     },
     zh: {
       title: "贷款月供与总利息计算器",
@@ -267,21 +279,21 @@ const pages = {
   },
   "/calculators/retirement/": {
     en: {
-      title: "Retirement Nest Egg & Savings Gap Calculator",
-      h1: "Will Your Retirement Savings Cover Your Spending?",
-      description: "Estimate your retirement nest egg in future dollars. Compare inflation-adjusted expenses with projected savings and see how retirement age affects the gap.",
+      title: "Retirement Calculator: Nest Egg, Age & Savings Gap",
+      h1: "Will Your Retirement Savings Cover Your Target Retirement Age?",
+      description: "Free retirement calculator to test your target retirement age, inflation-adjusted monthly spending, pension or savings gap, and safe nest egg needed.",
     },
     zh: {
-      title: "退休养老金目标与储蓄缺口计算器",
-      h1: "考虑通胀后，养老金还差多少钱？",
+      title: "退休养老金目标与退休年龄储蓄缺口计算器",
+      h1: "考虑通胀与目标退休年龄后，养老金还差多少钱？",
       description: "退休后想维持现在的生活水平，需要准备多少养老金？考虑通胀、退休年龄与退休前后的收益率，对照所需资产和预计储蓄，算出退休资金缺口。",
     },
   },
   "/calculators/etf-return/": {
     en: {
-      title: "ETF Return & Expense Ratio Fee Drag Calculator",
-      h1: "How Much Do ETF Fees Reduce Your Return?",
-      description: "See how an ETF expense ratio reduces your projected balance. Compare fund fees, monthly contributions and net gains over your investment horizon.",
+      title: "ETF Investment & Return Calculator (Expense Ratio Drag)",
+      h1: "How Much Do ETF Fees Reduce Your Investment Return?",
+      description: "Free ETF investment and return calculator. Project monthly ETF contributions, compound growth and how annual expense ratios affect your ending balance.",
     },
     zh: {
       title: "ETF定投收益率与管理费损耗计算器",
@@ -363,12 +375,12 @@ const pages = {
   },
   "/calculators/credit-card-interest/": {
     en: {
-      title: "Credit Card Monthly Interest & APR Calculator",
+      title: "Credit Card Interest Calculator: Monthly Charge & APR",
       h1: "How Much Credit Card Interest Will You Pay Each Month?",
-      description: "Calculate monthly credit card interest from your balance and APR. Compare APR divided by 12 with a 30-day charge at the daily rate and track unpaid debt.",
+      description: "Calculate monthly and 30-day credit card interest from your balance and APR. Compare daily periodic rate math, unpaid balance growth and APR rules.",
     },
     zh: {
-      title: "信用卡月利息与滚动计息计算器",
+      title: "信用卡月利息与年化APR计息计算器",
       h1: "信用卡月利息怎么算，滚动计息会多付多少？",
       description: "信用卡欠款一个月要付多少利息？用账单余额和年利率分别按月利率与日利率试算，比较按月计息和按日计息30天的差额，再看多月未还的累计利息。",
     },
@@ -435,9 +447,9 @@ const pages = {
   },
   "/calculators/net-worth/": {
     en: {
-      title: "Personal Net Worth & Debt-to-Asset Calculator",
+      title: "Net Worth Calculator: Assets, Liabilities & Debt Ratio",
       h1: "Calculate Household Net Worth and Debt as a Share of Assets",
-      description: "Add cash, investments, property and other assets, then subtract your debts. See your personal net worth and how much of your asset value is offset by debt.",
+      description: "Calculate your personal net worth by adding cash, investments and property minus all debts. Track your debt-to-asset ratio and export a clean CSV.",
     },
     zh: {
       title: "个人与家庭净资产负债表计算器",
@@ -447,9 +459,9 @@ const pages = {
   },
   "/calculators/savings-goal/": {
     en: {
-      title: "Savings Goal Monthly Deposit Calculator",
-      h1: "How Much Should You Save Each Month for Your Goal?",
-      description: "Work backward from your savings goal and deadline to find the monthly deposit. Compare timelines and interest rates using your current savings balance.",
+      title: "Savings Goal & Target Calculator: Monthly Deposit Plan",
+      h1: "How Much Should You Save Each Month to Hit Your Target?",
+      description: "Set a savings goal and deadline to calculate your exact monthly deposit. Factor in current savings and APY compound interest across timelines.",
     },
     zh: {
       title: "存钱目标每月需存多少钱计算器",
@@ -471,9 +483,9 @@ const pages = {
   },
   "/calculators/income-tax/": {
     en: {
-      title: "Monthly Salary Tax & Net Income Estimator",
+      title: "Income Tax & Salary Calculator: Monthly Take-Home Pay",
       h1: "Estimate Income Tax and Take-Home Pay on a Monthly Salary",
-      description: "Estimate income tax on a monthly salary after benefits and deductions. Review taxable income, estimated tax and net pay under a simplified bracket model.",
+      description: "Free salary tax calculator to estimate monthly income tax and net take-home pay after pre-tax benefits and deductions under illustrative tax brackets.",
     },
     zh: {
       title: "个人所得税与税后到手月薪计算器",

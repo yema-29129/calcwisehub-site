@@ -60,7 +60,7 @@ function endpointsFor(domain) {
   };
 }
 
-function indexMarkdown({ site, endpoints, lastVerified, calculators }, groups, scenarios = []) {
+function indexMarkdown({ site, endpoints, lastVerified, calculators }, groups, scenarios = [], guides = []) {
   const lines = [
     "# CalcwiseHub",
     "",
@@ -79,6 +79,12 @@ function indexMarkdown({ site, endpoints, lastVerified, calculators }, groups, s
     lines.push("", "## Worked Numeric Scenarios", "");
     for (const sc of scenarios) {
       lines.push(`- [${sc.en.title}](${site.url.en}calculators/${sc.tool}/${sc.slug}/): ${sc.en.description}`);
+    }
+  }
+  if (guides.length) {
+    lines.push("", "## Practical Financial Q&A Guides", "");
+    for (const g of guides) {
+      lines.push(`- [${g.en.title}](${site.url.en}guides/${g.slug}/): ${g.en.description}`);
     }
   }
   lines.push(
@@ -328,7 +334,7 @@ function openApi(domain, date) {
   };
 }
 
-export function buildDiscovery({ root, domain, date, en, zh, pageMetadata, scenarios = [] }) {
+export function buildDiscovery({ root, domain, date, en, zh, pageMetadata, scenarios = [], guides = [] }) {
   const engines = { en, zh };
   const site = {
     name: "CalcwiseHub",
@@ -387,7 +393,7 @@ export function buildDiscovery({ root, domain, date, en, zh, pageMetadata, scena
     }
   }
 
-  const index = indexMarkdown(feed, en.CATALOG_GROUPS, scenarios);
+  const index = indexMarkdown(feed, en.CATALOG_GROUPS, scenarios, guides);
   const files = {
     "llms.txt": index,
     ".well-known/llms.txt": index,

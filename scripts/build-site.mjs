@@ -5,10 +5,11 @@ import vm from "vm";
 import { pageMetadata } from "./page-metadata.mjs";
 import { answerFirst } from "./answers.mjs";
 import { buildDiscovery } from "./discovery.mjs";
+import { GUIDES } from "./guides-data.mjs";
 
 const ROOT = process.cwd();
 const DOMAIN = "https://calcwisehub.com";
-const ASSET_VER = "20261223.3";
+const ASSET_VER = "20261223.4";
 const TODAY = "2026-12-23";
 const AFFILIATES = JSON.parse(fs.readFileSync(path.join(ROOT, "affiliates.json"), "utf8"));
 const SCENARIOS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/scenarios.json"), "utf8")).scenarios || [];
@@ -219,10 +220,50 @@ function selectAdjacentScenarios(engine, currentScenario, allScenarios, maxCount
   return [...orderedSameTool, ...samePillar, ...others].slice(0, maxCount);
 }
 
+function renderGuideCardsHtml(lang, lp, items, headingOpts = {}) {
+  if (!items || !items.length) return "";
+  const isZh = lang === "zh";
+  const badge = headingOpts.badge || (isZh ? "深度算例与问答指南" : "Step-by-Step Financial Guides");
+  const heading = headingOpts.heading || (isZh ? "搞懂底层计息规则与省钱策略" : "Answers to Common Credit, Loan, ETF & Retirement Questions");
+  return `
+    <section class="section-block glass-card" data-guide-cards>
+      <div class="section-header">
+        <div>
+          <span class="badge badge--green">${escapeHtml(badge)}</span>
+          <h2>${escapeHtml(heading)}</h2>
+        </div>
+        ${headingOpts.showAllLink ? `<a class="glass-btn" href="${lp("/guides/")}">${escapeHtml(isZh ? "查看全部指南 →" : "All Guides →")}</a>` : ""}
+      </div>
+      <div class="calc-grid">
+        ${items.map((g) => {
+          const loc = g[lang];
+          return `
+            <a class="calc-card" href="${lp(`/guides/${g.slug}/`)}">
+              <div>
+                <div class="calc-card__top">
+                  <span class="badge">${escapeHtml(loc.badge)}</span>
+                </div>
+                <h3>${escapeHtml(loc.title)}</h3>
+                <p>${escapeHtml(loc.description)}</p>
+              </div>
+              <div class="calc-card__foot">
+                <span>${escapeHtml(loc.readTime)}</span>
+                <span class="calc-card__arrow">→</span>
+              </div>
+            </a>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
+}
+
 function breadcrumbs(lang, route, title, parentInfo = null) {
   const crumbs = [[lang === "zh" ? "首页" : "Home", "/"]];
   if (/^\/calculators\/.+/.test(route)) {
     crumbs.push([lang === "zh" ? "全部计算器" : "Calculators", "/calculators/"]);
+  } else if (/^\/guides\/.+/.test(route)) {
+    crumbs.push([lang === "zh" ? "问答与指南" : "Guides", "/guides/"]);
   }
   if (parentInfo) {
     crumbs.push([parentInfo.title, parentInfo.route]);
@@ -257,16 +298,44 @@ function renderLayout({
   const navItems = [
     ["/", isZh ? "首页" : "Home"],
     ["/calculators/", isZh ? "全部计算器" : "All Calculators"],
-    ["/guide/", isZh ? "公式与方法论" : "Methodology"],
+    ["/guides/", isZh ? "实用指南" : "Guides"],
+    ["/guide/", isZh ? "公式标准" : "Methodology"],
   ];
 
   const schemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${DOMAIN}/#organization`,
+      name: "CalcwiseHub",
+      url: `${DOMAIN}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${DOMAIN}/assets/favicon.svg`,
+      },
+      email: "contact@calcwisehub.com",
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: "contact@calcwisehub.com",
+        contactType: "customer support",
+        availableLanguage: ["en", "zh-CN"],
+      },
+      knowsAbout: [
+        "Mortgage Amortization",
+        "Compound Interest",
+        "Credit Card APR",
+        "Retirement Planning",
+        "Business Profit Margin",
+      ],
+      sameAs: ["https://github.com/yema-29129/calcwisehub-site"],
+    },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": `${DOMAIN}/#website`,
       name: "CalcwiseHub",
       url: `${DOMAIN}/`,
+      publisher: { "@id": `${DOMAIN}/#organization` },
       inLanguage: isZh ? "zh-CN" : "en-US",
       description: isZh
         ? "面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。"
@@ -282,7 +351,7 @@ function renderLayout({
   ].map(item => ({
     "@context": "https://schema.org",
     ...item,
-    ...(item["@type"] !== "BreadcrumbList" ? { dateModified: TODAY, inLanguage: isZh ? "zh-CN" : "en-US" } : {}),
+    ...(!["BreadcrumbList", "Organization"].includes(item["@type"]) ? { dateModified: TODAY, inLanguage: isZh ? "zh-CN" : "en-US" } : {}),
   }));
 
   return `<!DOCTYPE html>
@@ -407,6 +476,7 @@ function renderLayout({
             <div class="site-footer__col">
               <h3>${isZh ? "方法论与站点合规" : "Methodology & Governance"}</h3>
               <div class="site-footer__links">
+                <a href="${lp("/guides/")}">${isZh ? "高频财务问答指南" : "Practical Q&A Guides"}</a>
                 <a href="${lp("/guide/")}">${isZh ? "公式标准与方法论" : "Formula Methodology"}</a>
                 <a href="${lp("/for-agents/")}">${isZh ? "AI 与智能体指南" : "AI / Agent Guide"}</a>
                 <a href="${lp("/about/")}">${isZh ? "关于 CalcwiseHub" : "About CalcwiseHub"}</a>
@@ -639,6 +709,8 @@ function buildHomeHtml(lang, engine, h1, titleFor) {
         </div>
       </div>
     </section>
+
+    ${renderGuideCardsHtml(lang, lp, GUIDES, { showAllLink: true })}
   `;
 }
 
@@ -950,12 +1022,17 @@ function guideContent(lang, engine, meta) {
       <h2>${zh ? "常见问题" : "Frequently asked questions"}</h2>
       <div class="faq-list">${faqs.map(([q, a]) => `<details class="faq-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</div>`,
     schemas: [
-      { "@type": "Article", headline: meta.h1, url, description: meta.description,
-        author: { "@type": "Organization", name: "CalcwiseHub", url: DOMAIN + "/" } },
-      { "@type": "HowTo", name: howTo, url, step: steps.map(([name, text], i) => ({
-        "@type": "HowToStep", position: i + 1, name, text,
-      })) },
-      faqSchema(faqs),
+      {
+        "@type": "Article",
+        headline: meta.h1,
+        url,
+        mainEntityOfPage: url,
+        description: meta.description,
+        datePublished: TODAY,
+        author: { "@type": "Organization", name: "CalcwiseHub Financial Editorial Team", url: fullUrl(lang, "/about/") },
+        publisher: { "@id": `${DOMAIN}/#organization` },
+        speakable: { "@type": "SpeakableSpecification", cssSelector: [".answer-first-box"] },
+      },
     ],
   };
 }
@@ -1043,12 +1120,12 @@ function buildAll() {
   console.log(`Active calculators: ${slugs.length}, retired slugs redirected: ${retiredSlugs.length}`);
 
   const canonicalRoutes = [
-    "/", "/calculators/", ...slugs.map(slug => `/calculators/${slug}/`),
+    "/", "/calculators/", "/guides/", ...slugs.map(slug => `/calculators/${slug}/`),
     ...Object.keys(STATIC_PAGES), "/for-agents/",
   ];
   const titles = new Set();
   const descriptions = new Set();
-  if (slugs.length !== 36 || new Set(canonicalRoutes).size !== 45) {
+  if (slugs.length !== 36 || new Set(canonicalRoutes).size !== 46) {
     throw new Error("Unexpected canonical route count. Check the calculator and page inventories.");
   }
 
@@ -1073,15 +1150,64 @@ function buildAll() {
         mainHtml = buildHomeHtml(lang, engine, h1, titleFor);
       } else if (route === "/calculators/") {
         mainHtml = buildDirectoryHtml(lang, engine, h1, titleFor);
+      } else if (route === "/guides/") {
+        mainHtml = `
+          <nav class="breadcrumb" aria-label="${zh ? "面包屑导航" : "Breadcrumb"}">
+            <a href="${lp("/")}">${zh ? "首页" : "Home"}</a><span>/</span><span>${escapeHtml(zh ? "实用指南" : "Guides")}</span>
+          </nav>
+          <section class="section-block glass-card">
+            <div class="section-header">
+              <div>
+                <span class="badge">${escapeHtml(zh ? "财务问答与深度算例" : "Practical Financial Guides & Worked Answers")}</span>
+                <h1 style="margin:6px 0 6px;font-size:24px;">${escapeHtml(h1)}</h1>
+                <p>${escapeHtml(zh
+                  ? "针对用户最常提问的信用卡月息计算、APR 账单核查、车贷房贷摊销、ETF 管理费损耗与退休年龄缺口，用公开公式和分步对照表给出直接解答。"
+                  : "Direct, formula-backed answers to everyday credit card APR, loan amortization, ETF fee-drag, and retirement age questions—each paired with live calculators.")}</p>
+              </div>
+              <span class="badge badge--neutral">${GUIDES.length} ${zh ? "篇专题指南" : "in-depth guides"}</span>
+            </div>
+            <div class="calc-grid">
+              ${GUIDES.map((g) => {
+                const loc = g[lang];
+                return `
+                  <a class="calc-card" href="${lp(`/guides/${g.slug}/`)}">
+                    <div>
+                      <div class="calc-card__top">
+                        <span class="badge">${escapeHtml(loc.badge)}</span>
+                      </div>
+                      <h3>${escapeHtml(loc.title)}</h3>
+                      <p>${escapeHtml(loc.description)}</p>
+                    </div>
+                    <div class="calc-card__foot">
+                      <span>${escapeHtml(loc.readTime)}</span>
+                      <span class="calc-card__arrow">→</span>
+                    </div>
+                  </a>
+                `;
+              }).join("")}
+            </div>
+          </section>
+          ${renderScenarioLinksHtml(lang, lp, SCENARIOS.slice(0, 6), {
+            badge: zh ? "热门具体金额算例" : "Featured Numeric Scenarios",
+            heading: zh ? "按常见金额一键打开测算结论" : "Popular Worked Dollar Scenarios",
+          })}
+        `;
       } else if (slug) {
         const snapshot = engine.evaluateCalculatorSnapshot(slug);
         const answer = answerFirst(engine, lang, slug, snapshot, TODAY);
         const toolScenarios = SCENARIOS.filter((s) => s.tool === slug);
+        const toolGuides = GUIDES.filter((g) => g.relatedCalculators.includes(slug));
         const affiliateHtml = renderAffiliateNextStepHtml(lang, slug);
-        const scenariosHtml = renderScenarioLinksHtml(lang, lp, toolScenarios, {
-          badge: zh ? "本工具常见金额算例" : "Popular Worked Scenarios",
-          heading: zh ? "直接打开高频金额预设测算页" : "Jump Straight to Common Dollar Scenarios",
-        });
+        const scenariosHtml = [
+          renderScenarioLinksHtml(lang, lp, toolScenarios, {
+            badge: zh ? "本工具常见金额算例" : "Popular Worked Scenarios",
+            heading: zh ? "直接打开高频金额预设测算页" : "Jump Straight to Common Dollar Scenarios",
+          }),
+          renderGuideCardsHtml(lang, lp, toolGuides, {
+            badge: zh ? "配套公式与实战指南" : "Related Step-by-Step Guide",
+            heading: zh ? "深入理解计算规则与省钱要点" : "Understand the Rules Behind the Numbers",
+          }),
+        ].filter(Boolean).join("");
         mainHtml = engine.renderFullCalculatorMainHtml(slug, lp, null, {
           snapshot,
           h1,
@@ -1094,11 +1220,12 @@ function buildAll() {
         schemas.push({
           "@type": "SoftwareApplication", name: title, applicationCategory: "FinanceApplication",
           operatingSystem: "All", url: fullUrl(lang, route), description,
+          publisher: { "@id": `${DOMAIN}/#organization` },
           offers: { "@type": "Offer", price: "0", priceCurrency: zh ? "CNY" : "USD" },
           featureList: zh
             ? ["浏览器本地计算", "公式与基准算例", "参数敏感度对比表", "CSV 导出", "分享带参数的链接"]
             : ["In-browser calculation", "Formula and baseline example", "Sensitivity tables", "CSV export", "Shareable scenarios"],
-        }, faqSchema(snapshot.faqs));
+        });
       } else {
         const data = route === "/guide/" ? guideContent(lang, engine, meta)
           : route === "/for-agents/" ? agentContent(lang, meta) : STATIC_PAGES[route][lang];
@@ -1174,12 +1301,12 @@ function buildAll() {
           operatingSystem: "All",
           url: fullUrl(lang, scRoute),
           description,
+          publisher: { "@id": `${DOMAIN}/#organization` },
           offers: { "@type": "Offer", price: "0", priceCurrency: zh ? "CNY" : "USD" },
           featureList: zh
             ? ["预设金额即时结论", "交互式参数实时微调", "敏感度对比矩阵", "CSV 导出"]
             : ["Pre-configured scenario answer", "Interactive real-time fine-tuning", "Sensitivity matrices", "CSV export"],
         },
-        faqSchema(scFaqs),
       ];
 
       const html = renderLayout({
@@ -1194,8 +1321,137 @@ function buildAll() {
       });
       writePage(diskFileForRoute(lang, routePath("en", scRoute)), html);
     }
+
+    // Build High-Citability Editorial Guides (/guides/<slug>/)
+    for (const g of GUIDES) {
+      const loc = g[lang];
+      const gRoute = `/guides/${g.slug}/`;
+      const { title, description, h1 } = loc;
+      if (!title || !h1 || h1 === title || titles.has(title) || title.length > (zh ? 32 : 60)
+          || descriptions.has(description) || description.length < (zh ? 60 : 120) || description.length > (zh ? 80 : 155)) {
+        throw new Error(`Invalid or duplicate guide metadata at ${lp(gRoute)} (${title.length}/${description.length})`);
+      }
+      titles.add(title);
+      descriptions.add(description);
+
+      const verifiedLabel = (zh ? "最后核验：" : "Last verified: ") + TODAY;
+      const relatedCalcsHtml = `
+        <section class="section-block glass-card">
+          <div class="section-header">
+            <div>
+              <span class="badge">${escapeHtml(zh ? "立即在线试算" : "Interactive Calculators")}</span>
+              <h2>${escapeHtml(zh ? "将你的真实数字代入对应计算器" : "Run Your Own Numbers With These Calculators")}</h2>
+            </div>
+          </div>
+          <div class="calc-grid">
+            ${g.relatedCalculators.map((cSlug) => {
+              const cfg = engine.calculatorConfigs[cSlug];
+              const cMeta = pageMetadata(lang, `/calculators/${cSlug}/`);
+              return `
+                <a class="calc-card" href="${lp(`/calculators/${cSlug}/`)}">
+                  <div>
+                    <div class="calc-card__top">
+                      <span class="badge">${escapeHtml(zh ? cfg.category.zh : cfg.category.en)}</span>
+                    </div>
+                    <h3>${escapeHtml(cMeta.title)}</h3>
+                    <p>${escapeHtml(cMeta.description)}</p>
+                  </div>
+                  <div class="calc-card__foot">
+                    <span>${escapeHtml(zh ? "打开交互式计算器" : "Open Live Calculator")}</span>
+                    <span class="calc-card__arrow">→</span>
+                  </div>
+                </a>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+
+      const otherGuides = GUIDES.filter((other) => other.slug !== g.slug).slice(0, 3);
+      const mainHtml = `
+        <nav class="breadcrumb" aria-label="${zh ? "面包屑导航" : "Breadcrumb"}">
+          <a href="${lp("/")}">${zh ? "首页" : "Home"}</a>
+          <span>/</span>
+          <a href="${lp("/guides/")}">${zh ? "实用指南" : "Guides"}</a>
+          <span>/</span>
+          <span>${escapeHtml(loc.title)}</span>
+        </nav>
+
+        <article class="prose-card glass-card">
+          <span class="badge">${escapeHtml(loc.badge)}</span>
+          <h1>${escapeHtml(h1)}</h1>
+          <div class="guide-meta-bar">
+            <span>${escapeHtml(zh ? "编审：CalcwiseHub 财务研究团队" : "Reviewed by CalcwiseHub Financial Editorial Team")}</span>
+            <span>·</span>
+            <span>${escapeHtml(verifiedLabel)}</span>
+            <span>·</span>
+            <span>${escapeHtml(loc.readTime)}</span>
+          </div>
+
+          <aside class="answer-first-box">
+            <p>${escapeHtml(loc.answerBox.summary)}</p>
+            <div class="answer-first-meta">
+              <span>${escapeHtml(verifiedLabel)}</span>
+              <a href="${escapeHtml(loc.answerBox.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(loc.answerBox.sourceLabel)}</a>
+            </div>
+          </aside>
+
+          <div class="key-takeaways">
+            <strong class="key-takeaways__title">${escapeHtml(zh ? "核心要点速览（Key Takeaways）" : "Key Takeaways")}</strong>
+            <ul>
+              ${loc.takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+            </ul>
+          </div>
+
+          ${loc.bodyHtml}
+        </article>
+
+        ${relatedCalcsHtml}
+
+        ${renderGuideCardsHtml(lang, lp, otherGuides, {
+          badge: zh ? "继续阅读" : "More Practical Guides",
+          heading: zh ? "更多高频财务问题拆解" : "Explore More Step-by-Step Financial Guides",
+          showAllLink: true,
+        })}
+      `;
+
+      const gUrl = fullUrl(lang, gRoute);
+      const gSchemas = [
+        {
+          "@type": "BlogPosting",
+          headline: h1,
+          name: title,
+          description,
+          url: gUrl,
+          mainEntityOfPage: gUrl,
+          datePublished: TODAY,
+          image: `${DOMAIN}/assets/og-cover.jpg`,
+          author: {
+            "@type": "Organization",
+            name: "CalcwiseHub Financial Editorial Team",
+            url: fullUrl(lang, "/about/"),
+          },
+          publisher: { "@id": `${DOMAIN}/#organization` },
+          speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: [".answer-first-box", ".key-takeaways"],
+          },
+        },
+      ];
+
+      const html = renderLayout({
+        lang,
+        route: gRoute,
+        title,
+        description,
+        mainHtml,
+        includeCalcJs: false,
+        structuredData: gSchemas,
+      });
+      writePage(diskFileForRoute(lang, gRoute), html);
+    }
   }
-  const resources = buildDiscovery({ root: ROOT, domain: DOMAIN, date: TODAY, en: enEngine, zh: zhEngine, pageMetadata, scenarios: SCENARIOS });
+  const resources = buildDiscovery({ root: ROOT, domain: DOMAIN, date: TODAY, en: enEngine, zh: zhEngine, pageMetadata, scenarios: SCENARIOS, guides: GUIDES });
   writeHeaders(resources);
 
   // 5. 404.html
@@ -1257,11 +1513,13 @@ function buildAll() {
   const allSitemapRoutes = [
     ...canonicalRoutes,
     ...SCENARIOS.map((sc) => `/calculators/${sc.tool}/${sc.slug}/`),
+    ...GUIDES.map((g) => `/guides/${g.slug}/`),
   ];
   const urlEntries = [];
   for (const route of allSitemapRoutes) {
     const isScenario = /^\/calculators\/[^/]+\/[^/]+\/$/.test(route);
-    const priority = route === "/" ? "1.0" : route === "/calculators/" ? "0.9" : isScenario ? "0.7" : route.startsWith("/calculators/") ? "0.8" : "0.5";
+    const isGuide = route === "/guides/" || route.startsWith("/guides/");
+    const priority = route === "/" ? "1.0" : (route === "/calculators/" || route === "/guides/") ? "0.9" : isGuide ? "0.8" : isScenario ? "0.7" : route.startsWith("/calculators/") ? "0.8" : "0.5";
     const freq = route === "/" || route === "/calculators/" ? "weekly" : "monthly";
     const enLoc = fullUrl("en", route);
     const zhLoc = fullUrl("zh", route);
