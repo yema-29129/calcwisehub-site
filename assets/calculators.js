@@ -600,18 +600,59 @@
     { id: "annual-rate", type: "number", step: "0.01", label: { zh: "剩余贷款年利率 (%)", en: "Annual Rate (%)" }, default: () => 4.1 },
     { id: "remaining-years", type: "number", label: { zh: "剩余年限", en: "Remaining Years" }, default: () => 25 },
     { id: "prepay-amount", type: "number", label: { zh: "提前还款金额", en: "Prepayment Amount" }, default: () => 100000 },
+    { id: "extra-monthly", type: "number", label: { zh: "每月额外多还", en: "Extra Monthly Payment" }, default: () => 0 },
   ],
   compute(values) {
     const original = monthlyPayment(values["remaining-balance"], values["annual-rate"], values["remaining-years"]);
     const newBalance = Math.max(values["remaining-balance"] - values["prepay-amount"], 0);
     const reduced = monthlyPayment(newBalance, values["annual-rate"], values["remaining-years"]);
+    const extraMonthly = Math.max(values["extra-monthly"] || 0, 0);
     const r = values["annual-rate"] / 100 / 12;
-    const termBase = original - newBalance * r;
-    const months = newBalance <= 0 ? 0 : r === 0 ? Math.ceil(newBalance / original) : termBase <= 0 ? 0 : Math.ceil(Math.log(original / termBase) / Math.log(1 + r));
+    const totalOrigMonths = Math.max(Math.round(values["remaining-years"] * 12), 1);
+
+    let months = 0;
+    let interestSaved = 0;
+    if (extraMonthly > 0) {
+      let bal = newBalance;
+      let accelInterest = 0;
+      const targetPay = original + extraMonthly;
+      while (bal > 0.005 && months < 1200) {
+        const mInt = bal * r;
+        if (targetPay <= mInt) {
+          months = totalOrigMonths;
+          break;
+        }
+        accelInterest += mInt;
+        const pay = Math.min(bal + mInt, targetPay);
+        bal = Math.max(bal + mInt - pay, 0);
+        months += 1;
+      }
+      const baselineInterest = Math.max(original * totalOrigMonths - values["remaining-balance"], 0);
+      interestSaved = Math.max(baselineInterest - accelInterest, 0);
+    } else {
+      const termBase = original - newBalance * r;
+      months = newBalance <= 0 ? 0 : r === 0 ? Math.ceil(newBalance / original) : termBase <= 0 ? 0 : Math.ceil(Math.log(original / termBase) / Math.log(1 + r));
+      const savedPerMonth = original - reduced;
+      interestSaved = savedPerMonth * values["remaining-years"] * 12 - (values["remaining-balance"] - newBalance);
+    }
     const savedPerMonth = original - reduced;
-    const interestSaved = savedPerMonth * values["remaining-years"] * 12 - (values["remaining-balance"] - newBalance);
+    const kpis = extraMonthly > 0
+      ? [
+          [tPair("原月供", "Original Payment"), money(original)],
+          [tPair("加速后月供", "Accelerated Payment"), money(original + extraMonthly)],
+          [tPair("缩短后结清期数", "Accelerated Payoff"), `${months}${tPair("月", " months")}`],
+          [tPair("提前结清月数", "Months Saved"), `${Math.max(totalOrigMonths - months, 0)}${tPair("月", " months")}`],
+          [tPair("累计节省总利息", "Total Interest Saved"), money(interestSaved)],
+        ]
+      : [
+          [tPair("原月供", "Original Payment"), money(original)],
+          [tPair("减少月供后", "New Lower Payment"), money(reduced)],
+          [tPair("保持月供剩余期数", "Months if Payment Unchanged"), `${months}${tPair("月", " months")}`],
+          [tPair("每月减少支出", "Monthly Relief"), money(savedPerMonth)],
+          [tPair("减少月供方案省息", "Interest Saved on Recast"), money(interestSaved)],
+        ];
     return {
-      kpis: [[tPair("原月供", "Original Payment"), money(original)], [tPair("减少月供后", "New Lower Payment"), money(reduced)], [tPair("保持月供剩余期数", "Months if Payment Unchanged"), `${months}${tPair("月", " months")}`], [tPair("每月减少支出", "Monthly Relief"), money(savedPerMonth)], [tPair("减少月供方案省息", "Interest Saved on Recast"), money(interestSaved)]],
+      kpis,
       note: tPair("提前还款不是只看能不能省钱，还要看你更需要现金流弹性还是更快无债一身轻。", "Prepayment is not just about saving money. It is also about whether you value lower monthly pressure or faster debt freedom."),
       charts: [
         { title: tPair("两种策略对比", "Two prepayment strategies"), desc: tPair("一张图看清减少月供与缩短期限的差异。", "A single chart makes the two strategies easy to compare."), legends: [tPair("降低月供", "Lower payment"), tPair("缩短期限", "Shorter term")], series: [createSeries(reduced * values["remaining-years"] * 12, values["remaining-years"]), createSeries(original * months, values["remaining-years"])] },
@@ -629,8 +670,8 @@
       en: ["Great for a first home-budget screen", "Check affordability before commitment", "Built for mortgage planning in English-speaking markets"],
     },
     features: [
-      { id: "monthly-income", type: "number", label: { zh: "月收入", en: "Monthly Income" }, default: () => 8000 },
-      { id: "other-debt", type: "number", label: { zh: "其他月债务", en: "Other Monthly Debt" }, default: () => 500 },
+      { id: "monthly-income", type: "number", step: "0.01", label: { zh: "月收入", en: "Monthly Income" }, default: () => 8000 },
+      { id: "other-debt", type: "number", step: "0.01", label: { zh: "其他月债务", en: "Other Monthly Debt" }, default: () => 500 },
       { id: "dti-limit", type: "number", step: "0.1", label: { zh: "目标债务收入比 (%)", en: "Target DTI (%)" }, default: () => 36 },
       { id: "annual-rate", type: "number", step: "0.01", label: { zh: "房贷利率 (%)", en: "Mortgage Rate (%)" }, default: () => 6.5 },
       { id: "years", type: "number", label: { zh: "贷款年限", en: "Mortgage Term (Years)" }, default: () => 30 },
@@ -1718,8 +1759,8 @@
     ...createSeoConfig("利润率计算器", "Profit Margin Calculator", "经营 / 成本", "Business / Margin", "快速计算收入、成本、利润和利润率，适合报价和经营分析。", "Calculate revenue, cost, profit, and margin for pricing and operations.", ["净利润率计算器"], ["profit ratio calculator"]),
     quick: { zh: ["适合报价与经营分析", "看收入与利润关系", "适合小团队和个体经营"], en: ["Useful for pricing and operations", "See revenue and profit relation", "Good for small businesses"] },
     features: [
-      { id: "revenue", type: "number", label: { zh: "营业收入", en: "Revenue" }, default: () => 100000 },
-      { id: "cost", type: "number", label: { zh: "总成本", en: "Total Cost" }, default: () => 68000 },
+      { id: "revenue", type: "number", step: "0.01", label: { zh: "营业收入", en: "Revenue" }, default: () => 100000 },
+      { id: "cost", type: "number", step: "0.01", label: { zh: "总成本", en: "Total Cost" }, default: () => 68000 },
     ],
     compute(values) {
       const profit = values.revenue - values.cost;
@@ -2402,8 +2443,20 @@
       zh: ["pbc", ({ v, m, k }) => `贷款${m(v.principal)}，年利率${v["annual-rate"]}%固定，分${v.years}年按月等额本息偿还，月供为${k[0]}，总利息约${k[1]}。每期按剩余本金乘月利率计息，月供扣除当期利息后，余款用于归还本金。`],
     },
     prepayment: {
-      en: ["mortgage", ({ v, m, k }) => `Paying ${m(v["prepay-amount"])} toward a ${m(v["remaining-balance"])} mortgage reduces the balance to ${m(Math.max(v["remaining-balance"] - v["prepay-amount"], 0))}. Recalculating over the remaining ${v["remaining-years"]} years at ${v["annual-rate"]}% cuts the monthly payment from ${k[0]} to ${k[1]} if the lender allows a recast. Keeping the original payment instead clears the loan in ${k[2]}.`],
-      zh: ["pbc", ({ v, m, k }) => `剩余本金${m(v["remaining-balance"])}，年利率${v["annual-rate"]}%，还需还款${v["remaining-years"]}年。提前还${m(v["prepay-amount"])}后，按新本金重算等额本息月供，期限不变时每月少还${k[3]}。若保持原月供，约${String(k[2]).replace("月", "个月")}可结清，未计违约金。`],
+      en: ["mortgage", ({ v, m, k }) => {
+        if ((v["extra-monthly"] || 0) > 0) {
+          const lumpNote = v["prepay-amount"] > 0 ? ` alongside a ${m(v["prepay-amount"])} lump-sum payment` : "";
+          return `Paying an extra ${m(v["extra-monthly"])} every month${lumpNote} on a ${m(v["remaining-balance"])} mortgage at ${v["annual-rate"]}% raises your payment from ${k[0]} to ${k[1]}. That extra principal clears the loan in ${k[2]} (cutting ${k[3]} off a ${v["remaining-years"]}-year schedule) and saves ${k[4]} in total interest.`;
+        }
+        return `Paying ${m(v["prepay-amount"])} toward a ${m(v["remaining-balance"])} mortgage reduces the balance to ${m(Math.max(v["remaining-balance"] - v["prepay-amount"], 0))}. Recalculating over the remaining ${v["remaining-years"]} years at ${v["annual-rate"]}% cuts the monthly payment from ${k[0]} to ${k[1]} if the lender allows a recast. Keeping the original payment instead clears the loan in ${k[2]}.`;
+      }],
+      zh: ["pbc", ({ v, m, k }) => {
+        if ((v["extra-monthly"] || 0) > 0) {
+          const lumpNote = v["prepay-amount"] > 0 ? `并一次性提前还${m(v["prepay-amount"])}` : "";
+          return `剩余本金${m(v["remaining-balance"])}、年利率${v["annual-rate"]}%、原定${v["remaining-years"]}年，每月在原月供${k[0]}基础上额外多还${m(v["extra-monthly"])}${lumpNote}（合计月还${k[1]}），可将结清周期缩短至${String(k[2]).replace("月", "个月")}（少还${String(k[3]).replace("月", "个月")}），累计节省利息${k[4]}。`;
+        }
+        return `剩余本金${m(v["remaining-balance"])}，年利率${v["annual-rate"]}%，还需还款${v["remaining-years"]}年。提前还${m(v["prepay-amount"])}后，按新本金重算等额本息月供，期限不变时每月少还${k[3]}。若保持原月供，约${String(k[2]).replace("月", "个月")}可结清，未计违约金。`;
+      }],
     },
     "mortgage-affordability": {
       en: ["dti", ({ v, m, k }) => `Multiply ${m(v["monthly-income"])} in gross monthly income by a ${v["dti-limit"]}% debt limit and subtract ${m(v["other-debt"])} in other monthly debt. That leaves ${k[0]} for principal and interest. At ${v["annual-rate"]}% for ${v.years} years with ${m(v["down-payment"])} down, the estimated price is ${k[2]} before taxes and insurance.`],
@@ -2550,11 +2603,26 @@
     "scenario:50000-a-year-is-how-much-an-hour": {
       en: ["withholding", ({ v, m, k }) => {
         const annualGross = v["hourly-rate"] * v["hours-per-week"] * 52;
-        return `Working ${v["hours-per-week"]} hours per week for 52 weeks (${Math.round(v["hours-per-week"] * 52).toLocaleString("en-US")} hours/year) at ${m(v["hourly-rate"])}/hour equals ${m(Math.round(annualGross))} per year (${k[3]} weekly or ${k[0]} monthly gross). After an estimated ${v["tax-rate"]}% tax withholding, monthly take-home pay is ${k[2]}.`;
+        const biweeklyGross = v["hourly-rate"] * v["hours-per-week"] * 2;
+        return `Working ${v["hours-per-week"]} hours per week across 52 weeks (${Math.round(v["hours-per-week"] * 52).toLocaleString("en-US")} hours/year) at ${m(v["hourly-rate"])}/hour equals ${m(Math.round(annualGross))} per year (${k[3]} weekly, ${m(Number(biweeklyGross.toFixed(2)))} biweekly, or ${k[0]} monthly gross). After an estimated ${v["tax-rate"]}% tax withholding, monthly take-home pay is ${k[2]}.`;
       }],
       zh: ["taxCN", ({ v, m, k }) => {
         const annualGross = v["hourly-rate"] * v["hours-per-week"] * 52;
         return `按每周工作${v["hours-per-week"]}小时、全年52周（共${Math.round(v["hours-per-week"] * 52)}工时）折算，时薪${m(v["hourly-rate"])}对应税前年薪约${m(Math.round(annualGross))}（周薪${k[3]}、税前月薪${k[0]}）。扣除${v["tax-rate"]}%预估税费后，预计月到手${k[2]}。`;
+      }],
+    },
+    "scenario:margin-vs-markup": {
+      en: ["sba", ({ v, m, k }) => {
+        const c = Math.max(v.cost, 0);
+        const priceMargin30 = Number((c / 0.7).toFixed(2));
+        const priceMarkup30 = Number((c * 1.3).toFixed(2));
+        return `On a ${m(c)} unit cost, a 30% profit margin requires a ${m(priceMargin30)} selling price (${m(Number((priceMargin30 - c).toFixed(2)))} profit, or 42.86% markup), whereas a 30% markup sets the price at ${m(priceMarkup30)} (${m(Number((priceMarkup30 - c).toFixed(2)))} profit, or 23.08% margin). At your current ${m(v.revenue)} selling price below, unit profit is ${k[0]} (${k[1]} margin / ${k[4]} markup).`;
+      }],
+      zh: ["sba", ({ v, m, k }) => {
+        const c = Math.max(v.cost, 0);
+        const priceMargin30 = Number((c / 0.7).toFixed(2));
+        const priceMarkup30 = Number((c * 1.3).toFixed(2));
+        return `对于单件成本${m(c)}的商品，要达成30%销售利润率需定价${m(priceMargin30)}（单件赚${m(Number((priceMargin30 - c).toFixed(2)))}，对应42.86%加价率）；而按成本加价30%仅定价${m(priceMarkup30)}（实际利润率仅23.08%）。按下方当前售价${m(v.revenue)}测算，利润为${k[0]}（利润率${k[1]} / 加价率${k[4]}）。`;
       }],
     },
     "income-tax": {
@@ -2715,6 +2783,8 @@
             </div>
             <div data-charts>${renderChartSvgHtml(result.charts)}</div>
           </section>
+
+          ${page.scenarioTableHtml || ""}
 
           <div data-comparisons>${renderTablesHtml(tables)}</div>
 

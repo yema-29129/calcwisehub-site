@@ -144,6 +144,114 @@
         "ctaLabel": "查看商品毛利与进销存工具 →",
         "url": ""
       }
+    },
+    "mortgage-affordability": {
+      "slotType": "mortgage-rate-comparison",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Pre-Approval Check",
+        "title": "Compare Current Mortgage Pre-Approval Rates Before House Hunting",
+        "description": "Locking in a 0.50% lower APR can expand your home-buying budget by 5%–6% at the exact same monthly payment.",
+        "ctaLabel": "Compare Mortgage Pre-Approval Rates →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 购房利率比价",
+        "title": "对比不同银行首套与二套房贷年化利率方案",
+        "description": "相同月供预算下，更低的房贷年利率能显著降低总利息支出并留出更充裕的安全边际。",
+        "ctaLabel": "查看房贷利率对比 →",
+        "url": ""
+      }
+    },
+    "prepayment": {
+      "slotType": "mortgage-rate-comparison",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Prepay vs. Refinance",
+        "title": "Compare Refinancing vs. Extra Principal Payments on Your Balance",
+        "description": "If today's fixed refinance APR is meaningfully below your note rate, refinancing can cut interest even faster than extra monthly payments alone.",
+        "ctaLabel": "Check Refinance Rates →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 提前还贷与利率核对",
+        "title": "核对最新存量房贷利率重定价与提前还款细则",
+        "description": "提交提前还款申请前，同步对比最新重定价利率与稳健现金理财收益率差额。",
+        "ctaLabel": "查看存量利率对比 →",
+        "url": ""
+      }
+    },
+    "sip-compound": {
+      "slotType": "low-fee-brokerage",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Low-Fee Automated Investing",
+        "title": "Compare Commission-Free Brokerages for Recurring Index Investing",
+        "description": "Automate monthly fractional-share ETF contributions with ultra-low expense ratios so more of your return compounds undisturbed.",
+        "ctaLabel": "Compare Automated Investing Accounts →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 低费率指数定投",
+        "title": "对比低申购费与低管理费率的宽基指数定投渠道",
+        "description": "长达 15–20 年的定投复利对费率损耗敏感，优先选择费率透明、支持自动扣款的指数基金账户。",
+        "ctaLabel": "对比低费率定投平台 →",
+        "url": ""
+      }
+    },
+    "roth-ira": {
+      "slotType": "ira-brokerage-comparison",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Tax-Free Retirement Account",
+        "title": "Compare $0-Minimum Roth IRA Providers & IRA Match Offers",
+        "description": "Open or transfer a Roth IRA with $0 account minimums, automated annual contribution tracking, and low-cost broad index funds.",
+        "ctaLabel": "Compare Top Roth IRA Accounts →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 免税退休账户对比",
+        "title": "对比低成本退休养老投资账户与长期指数配置方案",
+        "description": "善用税收递延或免税增长账户额度，配合低费率指数基金提升长期复利净值。",
+        "ctaLabel": "查看退休投资账户对比 →",
+        "url": ""
+      }
+    },
+    "fire-retirement": {
+      "slotType": "portfolio-retirement-planner",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Portfolio & Fee Audit",
+        "title": "Track Your Net Worth, Asset Allocation & Safe Withdrawal Runway",
+        "description": "Monitor portfolio drift, investment fee drag, and projected retirement cash flows across all accounts in one dashboard.",
+        "ctaLabel": "Compare Retirement Tracking Tools →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 退休资产全景追踪",
+        "title": "统一追踪家庭净资产配置、费率损耗与退休提领安全垫",
+        "description": "动态管理股债现金配比与年度储蓄进度，稳步推进长期财务自由目标。",
+        "ctaLabel": "查看资产配置追踪工具 →",
+        "url": ""
+      }
+    },
+    "paycheck": {
+      "slotType": "direct-deposit-hysa",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Direct Deposit Yield",
+        "title": "Put Automated Paycheck Savings to Work in a High-Yield Account",
+        "description": "Route 10%–20% of every biweekly direct deposit straight into a high-APY savings bucket before discretionary spending.",
+        "ctaLabel": "Compare Direct-Deposit High-Yield Accounts →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 工资自动储蓄规划",
+        "title": "发薪日自动划转结余至高流动性稳健储蓄专户",
+        "description": "先储蓄后消费，将每月到手工资的固定比例自动归集到稳健增值账户。",
+        "ctaLabel": "查看工资理财专户对比 →",
+        "url": ""
+      }
     }
   }
 }

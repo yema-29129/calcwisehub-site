@@ -129,11 +129,40 @@ export function renderAffiliateNextStepHtml(lang, slug, configOverride = null) {
   `;
 }
 
+function renderScenarioTableHtml(lang, tbl) {
+  if (!tbl || !tbl.headers || !tbl.rows) return "";
+  const isZh = lang === "zh";
+  return `
+    <section class="section-block glass-card" data-scenario-table>
+      <div class="section-header">
+        <div>
+          <span class="badge badge--green">${escapeHtml(isZh ? "场景专项对比表" : "Scenario Benchmark Table")}</span>
+          <h2>${escapeHtml(tbl.title)}</h2>
+          ${tbl.desc ? `<p>${escapeHtml(tbl.desc)}</p>` : ""}
+        </div>
+      </div>
+      <div class="table-shell">
+        <table class="data-table">
+          <thead>
+            <tr>${tbl.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${tbl.rows.map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
 function renderScenarioLinksHtml(lang, lp, items, headingOpts = {}) {
   if (!items || !items.length) return "";
   const isZh = lang === "zh";
   const badge = headingOpts.badge || (isZh ? "高频实测算例" : "Worked Numeric Scenarios");
   const heading = headingOpts.heading || (isZh ? "按具体金额直接查看测算结论" : "Explore Step-by-Step Worked Scenarios");
+  const parentLinkHtml = headingOpts.parentHref && headingOpts.parentTitle
+    ? `<a class="glass-btn" href="${headingOpts.parentHref}">← ${escapeHtml(isZh ? `返回完整版：${headingOpts.parentTitle}` : `Back to Full ${headingOpts.parentTitle}`)}</a>`
+    : "";
   return `
     <section class="section-block glass-card" data-worked-scenarios>
       <div class="section-header">
@@ -141,6 +170,7 @@ function renderScenarioLinksHtml(lang, lp, items, headingOpts = {}) {
           <span class="badge">${escapeHtml(badge)}</span>
           <h2>${escapeHtml(heading)}</h2>
         </div>
+        ${parentLinkHtml}
       </div>
       <div class="calc-grid">
         ${items.map((sc) => {
@@ -165,6 +195,28 @@ function renderScenarioLinksHtml(lang, lp, items, headingOpts = {}) {
       </div>
     </section>
   `;
+}
+
+function selectAdjacentScenarios(engine, currentScenario, allScenarios, maxCount = 3) {
+  const groupForTool = (tool) => engine.CATALOG_GROUPS.find((g) => g.slugs.includes(tool))?.id || "";
+  const currentGroup = groupForTool(currentScenario.tool);
+  const sameTool = allScenarios.filter((s) => s.slug !== currentScenario.slug && s.tool === currentScenario.tool);
+  const samePillar = allScenarios.filter(
+    (s) => s.slug !== currentScenario.slug && s.tool !== currentScenario.tool && groupForTool(s.tool) === currentGroup
+  );
+  const others = allScenarios.filter(
+    (s) => s.slug !== currentScenario.slug && s.tool !== currentScenario.tool && groupForTool(s.tool) !== currentGroup
+  );
+  // Pick closest neighbors within the same tool first, then same financial pillar
+  const sameToolIdx = allScenarios.filter((s) => s.tool === currentScenario.tool).findIndex((s) => s.slug === currentScenario.slug);
+  const orderedSameTool = sameTool
+    .map((s) => {
+      const idx = allScenarios.filter((x) => x.tool === currentScenario.tool).findIndex((x) => x.slug === s.slug);
+      return { s, dist: Math.abs(idx - sameToolIdx) };
+    })
+    .sort((a, b) => a.dist - b.dist)
+    .map((x) => x.s);
+  return [...orderedSameTool, ...samePillar, ...others].slice(0, maxCount);
 }
 
 function breadcrumbs(lang, route, title, parentInfo = null) {
@@ -1085,11 +1137,14 @@ function buildAll() {
       });
       const parentRoute = `/calculators/${sc.tool}/`;
       const parentTitle = pageMetadata(lang, parentRoute).title;
-      const otherScenarios = SCENARIOS.filter((other) => other.slug !== sc.slug);
+      const adjacentScenarios = selectAdjacentScenarios(engine, sc, SCENARIOS, 3);
       const affiliateHtml = renderAffiliateNextStepHtml(lang, sc.tool);
-      const scenariosHtml = renderScenarioLinksHtml(lang, lp, otherScenarios, {
-        badge: zh ? "更多实测金额场景" : "More Worked Scenarios",
-        heading: zh ? "延伸阅读：其他高频财务测算场景" : "Explore More Specific Financial Scenarios",
+      const scenarioTableHtml = renderScenarioTableHtml(lang, loc.scenarioTable);
+      const scenariosHtml = renderScenarioLinksHtml(lang, lp, adjacentScenarios, {
+        badge: zh ? "相邻金额测算场景" : "Adjacent Worked Scenarios",
+        heading: zh ? "对比相邻金额与同主题测算方案" : "Compare Adjacent Amounts & Same-Topic Scenarios",
+        parentHref: lp(parentRoute),
+        parentTitle,
       });
       const scFaqs = loc.faqs?.length ? loc.faqs : snapshot.faqs;
 
@@ -1107,6 +1162,7 @@ function buildAll() {
         answerKey: sc.answerKey,
         date: TODAY,
         affiliateHtml,
+        scenarioTableHtml,
         scenariosHtml,
       });
 

@@ -136,7 +136,8 @@
             "remaining-balance": 280000,
             "annual-rate": 6.5,
             "remaining-years": 25,
-            "prepay-amount": 25000
+            "prepay-amount": 25000,
+            "extra-monthly": 0
           },
           "kpis": [
             {
@@ -167,7 +168,8 @@
             "remaining-balance": 850000,
             "annual-rate": 3.65,
             "remaining-years": 25,
-            "prepay-amount": 150000
+            "prepay-amount": 150000,
+            "extra-monthly": 0
           },
           "kpis": [
             {

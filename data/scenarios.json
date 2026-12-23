@@ -1,5 +1,5 @@
 {
-  "_comment": "Programmatic SEO long-tail numeric scenario pages. Each entry builds /calculators/<tool>/<slug>/ (and /zh/calculators/<tool>/<slug>/) with unique title/meta/H1, dynamic above-the-fold conclusion, pre-filled interactive calculator, scenario FAQs, and automatic sitemap inclusion.",
+  "_comment": "Programmatic SEO long-tail numeric scenario pages (23 total: 3 initial + 20 batch). Each entry builds /calculators/<tool>/<slug>/ and /zh/calculators/<tool>/<slug>/ with unique title/meta/H1, dynamic above-the-fold conclusion, pre-filled interactive calculator, bespoke comparison table, scenario FAQs, and automatic sitemap inclusion.",
   "scenarios": [
     {
       "slug": "50000-a-year-is-how-much-an-hour",
@@ -8,10 +8,10 @@
       "en": {
         "title": "$50,000 a Year Is How Much an Hour? ($24.04/hr Paycheck)",
         "h1": "$50,000 a Year Is How Much an Hour Before and After Tax?",
-        "crumbLabel": "$50,000 a Year to Hourly",
+        "crumbLabel": "$50,000/Year to Hourly",
         "badge": "Worked Salary Scenario · 2,080 Hours/Year",
-        "subtitle": "See the exact hourly rate, weekly gross paycheck, and monthly after-tax take-home pay for a $50,000 annual salary—and adjust hours or withholding live below.",
-        "description": "$50,000 a year equals $24.04 per hour at 40 hours a week (2,080 hours/year). Adjust hours or tax withholding to see weekly, biweekly and monthly net pay.",
+        "subtitle": "Exact hourly wage, biweekly gross paycheck, and estimated after-tax monthly take-home pay for a $50,000 annual salary—tweak hours or withholding live below.",
+        "description": "$50,000 a year equals $24.04 per hour at 40 hours/week (2,080 hrs/yr), or $1,923.20 biweekly gross. Adjust hours and tax withholding live.",
         "values": {
           "hourly-rate": 24.04,
           "hours-per-week": 40,
@@ -20,35 +20,65 @@
         },
         "highlights": [
           "$50,000 ÷ 2,080 hrs = $24.04/hr",
-          "$961.54 weekly / $1,923.08 biweekly gross",
-          "Interactive overtime & withholding tweaks"
+          "$961.60 weekly / $1,923.20 biweekly gross",
+          "Est. $3,330.98/mo net at 20% withholding"
         ],
+        "scenarioTable": {
+          "title": "$50,000 Salary Across 35h, 40h & 45h Workweeks",
+          "desc": "How weekly hours and a 20% combined tax withholding assumption alter your effective hourly rate and monthly take-home pay.",
+          "headers": [
+            "Work Schedule",
+            "Effective Hourly Rate",
+            "Biweekly Gross",
+            "Est. Monthly Net (20% Tax)"
+          ],
+          "rows": [
+            [
+              "35 hrs/week (1,820 hrs/yr)",
+              "$27.47/hr",
+              "$1,923.08",
+              "$3,330.46"
+            ],
+            [
+              "40 hrs/week (2,080 hrs/yr)",
+              "$24.04/hr",
+              "$1,923.08",
+              "$3,330.98"
+            ],
+            [
+              "45 hrs/week (2,340 hrs/yr)",
+              "$21.37/hr",
+              "$1,923.08",
+              "$3,331.16"
+            ]
+          ]
+        },
         "faqs": [
           [
             "How much is $50,000 a year per hour full-time?",
-            "A $50,000 annual salary divided by a standard 40-hour workweek across 52 weeks (2,080 paid hours per year) equals $24.0385 per hour, rounded to $24.04/hour."
+            "Dividing $50,000 by a standard 40-hour workweek over 52 paid weeks (2,080 hours per year) equals $24.04 per hour (rounded to $24.04/hr)."
           ],
           [
-            "What is the hourly rate for $50,000 if I work 37.5 or 45 hours a week?",
-            "At 37.5 hours per week (1,950 hours/year), $50,000 equals $25.64/hour. At 45 hours per week without overtime premium (2,340 hours/year), it drops to $21.37/hour. Change Hours per Week above to test your exact schedule."
+            "What is $50,000 a year biweekly and monthly before taxes?",
+            "Before taxes, $50,000 per year pays $1,923.08 every two weeks (26 biweekly paychecks), $961.54 per week, or $4,166.67 per calendar month ($4,163.73 using 4.33 weeks/month at $24.04/hr)."
           ],
           [
-            "How much is $50,000 a year per month after taxes?",
-            "Before taxes, $50,000 a year is about $4,166.67 per month ($4,163.73 using 4.33 weeks/month at $24.04/hr). With a typical 20% combined federal, FICA, and state withholding assumption, net take-home pay is roughly $3,331 per month."
+            "How much is $50,000 a year after taxes per month?",
+            "Under an illustrative 20% combined federal, FICA, and state withholding rate, $50,000 a year leaves roughly $3,330.98 per month (about $40,000.00/year). Change Estimated Tax / Withholding above to match your state."
           ],
           [
-            "How do unpaid vacation weeks change a $24.04/hour income?",
-            "Salaried workers paid for 52 weeks earn $50,000 even during paid time off. An hourly worker at $24.04/hr taking 2 weeks of unpaid leave (50 working weeks, or 2,000 hours) earns $48,080 gross per year."
+            "What is my real hourly rate on $50,000 if I work 35 or 45 hours a week?",
+            "At 35 hours/week (1,820 hours/year), $50,000 equals $27.47/hour. At 45 hours/week without overtime pay (2,340 hours/year), your effective wage drops to $21.37/hour."
           ]
         ]
       },
       "zh": {
-        "title": "年薪12万等于时薪多少钱（税前与月到手工资换算）",
+        "title": "年薪12万等于时薪多少钱（周薪与月到手工资换算）",
         "h1": "年薪 12 万元折算每小时多少钱、每月到手多少？",
         "crumbLabel": "年薪12万折算时薪",
         "badge": "典型薪资算例 · 全年2080工时",
         "subtitle": "按每周 40 小时、全年 52 周标准全职排班拆解税前年薪 12 万元对应的时薪、周薪与扣税后月到手金额，支持在下方实时微调工时和预扣比例。",
-        "description": "按每周工作40小时、全年52周共2080工时折算，税前年薪12万元约合时薪57.69元。可微调每周工时与预扣税率，实时对比税前月薪与预计到手收入。",
+        "description": "按每周40小时、全年52周共2080工时折算，税前年薪12万元约合时薪57.69元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。",
         "values": {
           "hourly-rate": 57.69,
           "hours-per-week": 40,
@@ -56,22 +86,910 @@
           "weeks-per-month": 4.33
         },
         "highlights": [
-          "120,000 ÷ 2080工时 ≈ 57.69元/小时",
-          "税前周薪 2,307.60 元 / 月均约 1 万元",
-          "支持实时调整工时与五险一金预扣比例"
+          "120,000 ÷ 2080工时 ≈ 57.69元/时",
+          "税前周薪 ¥2,307.60 / 月均 ¥9,991.91",
+          "按 15% 预扣后月到手 ¥8,493.12"
         ],
+        "scenarioTable": {
+          "title": "年薪 12 万元在 35h / 40h / 45h 周工时下的真实时薪对比",
+          "desc": "固定年总收入 12 万元时，不同每周实际工时与 15% 预扣税费下的收入拆解。",
+          "headers": [
+            "每周排班工时",
+            "折算真实时薪",
+            "税前周薪",
+            "预计月到手（扣15%）"
+          ],
+          "rows": [
+            [
+              "每周 35 小时（年 1820 工时）",
+              "¥65.93/时",
+              "¥2,307.69",
+              "¥8,492.94"
+            ],
+            [
+              "每周 40 小时（年 2080 工时）",
+              "¥57.69/时",
+              "¥2,307.69",
+              "¥8,493.12"
+            ],
+            [
+              "每周 45 小时（年 2340 工时）",
+              "¥51.28/时",
+              "¥2,307.69",
+              "¥8,493.12"
+            ]
+          ]
+        },
         "faqs": [
           [
             "税前年薪 12 万元按标准全职折算时薪是多少？",
             "按每周工作 40 小时、全年 52 周带薪计薪（共 2,080 小时）计算，120,000 ÷ 2,080 ≈ 57.69 元/小时。"
           ],
           [
-            "如果每周实际工作 45 小时或大小周，真实时薪会降到多少？",
-            "若年总收入仍为 12 万元但每周工作 45 小时（全年 2,340 小时），实际折算时薪会降至约 51.28 元/小时。您可以在上方修改“每周工时”直观对比。"
+            "如果每周加班到 45 小时且无加班费，真实时薪会降到多少？",
+            "若年总收入仍为 12 万元但每周工作 45 小时（全年 2,340 小时），真实时薪会降至约 51.28 元/小时。"
           ],
           [
-            "时薪 57.69 元扣除五险一金和个税后每月大概到手多少？",
-            "按每月平均 4.33 周折算，税前月薪约 9,991.91 元；若个人社保公积金加个税综合预扣约 15%，每月预计到手约 8,493 元。"
+            "年薪 12 万元扣除社保公积金与个税后每月大概到手多少？",
+            "按平均每月 4.33 周折算税前月薪约 ¥9,991.91；若五险一金个人部分加个税综合预扣约 15%，每月预计到手约 ¥8,493.12。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "60000-a-year-is-how-much-an-hour",
+      "tool": "paycheck",
+      "answerKey": "scenario:50000-a-year-is-how-much-an-hour",
+      "en": {
+        "title": "$60,000 a Year Is How Much an Hour? ($28.85/hr Paycheck)",
+        "h1": "$60,000 a Year Is How Much an Hour? (2026 Paycheck Breakdown)",
+        "crumbLabel": "$60,000/Year to Hourly",
+        "badge": "Worked Salary Scenario · 2,080 Hours/Year",
+        "subtitle": "Exact hourly wage, biweekly gross paycheck, and estimated after-tax monthly take-home pay for a $60,000 annual salary—tweak hours or withholding live below.",
+        "description": "$60,000 a year equals $28.85 per hour at 40 hours/week (2,080 hrs/yr), or $2,308.00 biweekly gross. Adjust hours and tax withholding live.",
+        "values": {
+          "hourly-rate": 28.85,
+          "hours-per-week": 40,
+          "tax-rate": 20,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "$60,000 ÷ 2,080 hrs = $28.85/hr",
+          "$1,154.00 weekly / $2,308.00 biweekly gross",
+          "Est. $3,997.46/mo net at 20% withholding"
+        ],
+        "scenarioTable": {
+          "title": "$60,000 Salary Across 35h, 40h & 45h Workweeks",
+          "desc": "How weekly hours and a 20% combined tax withholding assumption alter your effective hourly rate and monthly take-home pay.",
+          "headers": [
+            "Work Schedule",
+            "Effective Hourly Rate",
+            "Biweekly Gross",
+            "Est. Monthly Net (20% Tax)"
+          ],
+          "rows": [
+            [
+              "35 hrs/week (1,820 hrs/yr)",
+              "$32.97/hr",
+              "$2,307.69",
+              "$3,997.28"
+            ],
+            [
+              "40 hrs/week (2,080 hrs/yr)",
+              "$28.85/hr",
+              "$2,307.69",
+              "$3,997.46"
+            ],
+            [
+              "45 hrs/week (2,340 hrs/yr)",
+              "$25.64/hr",
+              "$2,307.69",
+              "$3,996.76"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much is $60,000 a year per hour full-time?",
+            "Dividing $60,000 by a standard 40-hour workweek over 52 paid weeks (2,080 hours per year) equals $28.85 per hour (rounded to $28.85/hr)."
+          ],
+          [
+            "What is $60,000 a year biweekly and monthly before taxes?",
+            "Before taxes, $60,000 per year pays $2,307.69 every two weeks (26 biweekly paychecks), $1,153.85 per week, or $5,000.00 per calendar month ($4,996.82 using 4.33 weeks/month at $28.85/hr)."
+          ],
+          [
+            "How much is $60,000 a year after taxes per month?",
+            "Under an illustrative 20% combined federal, FICA, and state withholding rate, $60,000 a year leaves roughly $3,997.46 per month (about $48,000.00/year). Change Estimated Tax / Withholding above to match your state."
+          ],
+          [
+            "What is my real hourly rate on $60,000 if I work 35 or 45 hours a week?",
+            "At 35 hours/week (1,820 hours/year), $60,000 equals $32.97/hour. At 45 hours/week without overtime pay (2,340 hours/year), your effective wage drops to $25.64/hour."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "年薪15万等于时薪多少钱（周薪与月到手工资换算）",
+        "h1": "年薪 15 万元折算每小时多少钱、每月到手多少？",
+        "crumbLabel": "年薪15万折算时薪",
+        "badge": "典型薪资算例 · 全年2080工时",
+        "subtitle": "按每周 40 小时、全年 52 周标准全职排班拆解税前年薪 15 万元对应的时薪、周薪与扣税后月到手金额，支持在下方实时微调工时和预扣比例。",
+        "description": "按每周40小时、全年52周共2080工时折算，税前年薪15万元约合时薪72.12元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。",
+        "values": {
+          "hourly-rate": 72.12,
+          "hours-per-week": 40,
+          "tax-rate": 16,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "150,000 ÷ 2080工时 ≈ 72.12元/时",
+          "税前周薪 ¥2,884.80 / 月均 ¥12,491.18",
+          "按 16% 预扣后月到手 ¥10,492.59"
+        ],
+        "scenarioTable": {
+          "title": "年薪 15 万元在 35h / 40h / 45h 周工时下的真实时薪对比",
+          "desc": "固定年总收入 15 万元时，不同每周实际工时与 16% 预扣税费下的收入拆解。",
+          "headers": [
+            "每周排班工时",
+            "折算真实时薪",
+            "税前周薪",
+            "预计月到手（扣16%）"
+          ],
+          "rows": [
+            [
+              "每周 35 小时（年 1820 工时）",
+              "¥82.42/时",
+              "¥2,884.62",
+              "¥10,492.23"
+            ],
+            [
+              "每周 40 小时（年 2080 工时）",
+              "¥72.12/时",
+              "¥2,884.62",
+              "¥10,492.59"
+            ],
+            [
+              "每周 45 小时（年 2340 工时）",
+              "¥64.10/时",
+              "¥2,884.62",
+              "¥10,491.50"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "税前年薪 15 万元按标准全职折算时薪是多少？",
+            "按每周工作 40 小时、全年 52 周带薪计薪（共 2,080 小时）计算，150,000 ÷ 2,080 ≈ 72.12 元/小时。"
+          ],
+          [
+            "如果每周加班到 45 小时且无加班费，真实时薪会降到多少？",
+            "若年总收入仍为 15 万元但每周工作 45 小时（全年 2,340 小时），真实时薪会降至约 64.10 元/小时。"
+          ],
+          [
+            "年薪 15 万元扣除社保公积金与个税后每月大概到手多少？",
+            "按平均每月 4.33 周折算税前月薪约 ¥12,491.18；若五险一金个人部分加个税综合预扣约 16%，每月预计到手约 ¥10,492.59。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "75000-a-year-is-how-much-an-hour",
+      "tool": "paycheck",
+      "answerKey": "scenario:50000-a-year-is-how-much-an-hour",
+      "en": {
+        "title": "$75,000 a Year Is How Much an Hour? ($36.06/hr Paycheck)",
+        "h1": "$75,000 a Year Is How Much an Hour? (Biweekly & Monthly Pay)",
+        "crumbLabel": "$75,000/Year to Hourly",
+        "badge": "Worked Salary Scenario · 2,080 Hours/Year",
+        "subtitle": "Exact hourly wage, biweekly gross paycheck, and estimated after-tax monthly take-home pay for a $75,000 annual salary—tweak hours or withholding live below.",
+        "description": "$75,000 a year equals $36.06 per hour at 40 hours/week (2,080 hrs/yr), or $2,884.80 biweekly gross. Adjust hours and tax withholding live.",
+        "values": {
+          "hourly-rate": 36.06,
+          "hours-per-week": 40,
+          "tax-rate": 20,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "$75,000 ÷ 2,080 hrs = $36.06/hr",
+          "$1,442.40 weekly / $2,884.80 biweekly gross",
+          "Est. $4,996.47/mo net at 20% withholding"
+        ],
+        "scenarioTable": {
+          "title": "$75,000 Salary Across 35h, 40h & 45h Workweeks",
+          "desc": "How weekly hours and a 20% combined tax withholding assumption alter your effective hourly rate and monthly take-home pay.",
+          "headers": [
+            "Work Schedule",
+            "Effective Hourly Rate",
+            "Biweekly Gross",
+            "Est. Monthly Net (20% Tax)"
+          ],
+          "rows": [
+            [
+              "35 hrs/week (1,820 hrs/yr)",
+              "$41.21/hr",
+              "$2,884.62",
+              "$4,996.30"
+            ],
+            [
+              "40 hrs/week (2,080 hrs/yr)",
+              "$36.06/hr",
+              "$2,884.62",
+              "$4,996.47"
+            ],
+            [
+              "45 hrs/week (2,340 hrs/yr)",
+              "$32.05/hr",
+              "$2,884.62",
+              "$4,995.95"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much is $75,000 a year per hour full-time?",
+            "Dividing $75,000 by a standard 40-hour workweek over 52 paid weeks (2,080 hours per year) equals $36.06 per hour (rounded to $36.06/hr)."
+          ],
+          [
+            "What is $75,000 a year biweekly and monthly before taxes?",
+            "Before taxes, $75,000 per year pays $2,884.62 every two weeks (26 biweekly paychecks), $1,442.31 per week, or $6,250.00 per calendar month ($6,245.59 using 4.33 weeks/month at $36.06/hr)."
+          ],
+          [
+            "How much is $75,000 a year after taxes per month?",
+            "Under an illustrative 20% combined federal, FICA, and state withholding rate, $75,000 a year leaves roughly $4,996.47 per month (about $60,000.00/year). Change Estimated Tax / Withholding above to match your state."
+          ],
+          [
+            "What is my real hourly rate on $75,000 if I work 35 or 45 hours a week?",
+            "At 35 hours/week (1,820 hours/year), $75,000 equals $41.21/hour. At 45 hours/week without overtime pay (2,340 hours/year), your effective wage drops to $32.05/hour."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "年薪20万等于时薪多少钱（周薪与月到手工资换算）",
+        "h1": "年薪 20 万元折算每小时多少钱、每月到手多少？",
+        "crumbLabel": "年薪20万折算时薪",
+        "badge": "典型薪资算例 · 全年2080工时",
+        "subtitle": "按每周 40 小时、全年 52 周标准全职排班拆解税前年薪 20 万元对应的时薪、周薪与扣税后月到手金额，支持在下方实时微调工时和预扣比例。",
+        "description": "按每周40小时、全年52周共2080工时折算，税前年薪20万元约合时薪96.15元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。",
+        "values": {
+          "hourly-rate": 96.15,
+          "hours-per-week": 40,
+          "tax-rate": 18,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "200,000 ÷ 2080工时 ≈ 96.15元/时",
+          "税前周薪 ¥3,846.00 / 月均 ¥16,653.18",
+          "按 18% 预扣后月到手 ¥13,655.61"
+        ],
+        "scenarioTable": {
+          "title": "年薪 20 万元在 35h / 40h / 45h 周工时下的真实时薪对比",
+          "desc": "固定年总收入 20 万元时，不同每周实际工时与 18% 预扣税费下的收入拆解。",
+          "headers": [
+            "每周排班工时",
+            "折算真实时薪",
+            "税前周薪",
+            "预计月到手（扣18%）"
+          ],
+          "rows": [
+            [
+              "每周 35 小时（年 1820 工时）",
+              "¥109.89/时",
+              "¥3,846.15",
+              "¥13,656.14"
+            ],
+            [
+              "每周 40 小时（年 2080 工时）",
+              "¥96.15/时",
+              "¥3,846.15",
+              "¥13,655.61"
+            ],
+            [
+              "每周 45 小时（年 2340 工时）",
+              "¥85.47/时",
+              "¥3,846.15",
+              "¥13,656.14"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "税前年薪 20 万元按标准全职折算时薪是多少？",
+            "按每周工作 40 小时、全年 52 周带薪计薪（共 2,080 小时）计算，200,000 ÷ 2,080 ≈ 96.15 元/小时。"
+          ],
+          [
+            "如果每周加班到 45 小时且无加班费，真实时薪会降到多少？",
+            "若年总收入仍为 20 万元但每周工作 45 小时（全年 2,340 小时），真实时薪会降至约 85.47 元/小时。"
+          ],
+          [
+            "年薪 20 万元扣除社保公积金与个税后每月大概到手多少？",
+            "按平均每月 4.33 周折算税前月薪约 ¥16,653.18；若五险一金个人部分加个税综合预扣约 18%，每月预计到手约 ¥13,655.61。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "85000-a-year-is-how-much-an-hour",
+      "tool": "paycheck",
+      "answerKey": "scenario:50000-a-year-is-how-much-an-hour",
+      "en": {
+        "title": "$85,000 a Year Is How Much an Hour? ($40.87/hr Paycheck)",
+        "h1": "$85,000 a Year Is How Much an Hour? (Weekly, Biweekly & Take-Home)",
+        "crumbLabel": "$85,000/Year to Hourly",
+        "badge": "Worked Salary Scenario · 2,080 Hours/Year",
+        "subtitle": "Exact hourly wage, biweekly gross paycheck, and estimated after-tax monthly take-home pay for a $85,000 annual salary—tweak hours or withholding live below.",
+        "description": "$85,000 a year equals $40.87 per hour at 40 hours/week (2,080 hrs/yr), or $3,269.60 biweekly gross. Adjust hours and tax withholding live.",
+        "values": {
+          "hourly-rate": 40.87,
+          "hours-per-week": 40,
+          "tax-rate": 20,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "$85,000 ÷ 2,080 hrs = $40.87/hr",
+          "$1,634.80 weekly / $3,269.60 biweekly gross",
+          "Est. $5,662.95/mo net at 20% withholding"
+        ],
+        "scenarioTable": {
+          "title": "$85,000 Salary Across 35h, 40h & 45h Workweeks",
+          "desc": "How weekly hours and a 20% combined tax withholding assumption alter your effective hourly rate and monthly take-home pay.",
+          "headers": [
+            "Work Schedule",
+            "Effective Hourly Rate",
+            "Biweekly Gross",
+            "Est. Monthly Net (20% Tax)"
+          ],
+          "rows": [
+            [
+              "35 hrs/week (1,820 hrs/yr)",
+              "$46.70/hr",
+              "$3,269.23",
+              "$5,661.91"
+            ],
+            [
+              "40 hrs/week (2,080 hrs/yr)",
+              "$40.87/hr",
+              "$3,269.23",
+              "$5,662.95"
+            ],
+            [
+              "45 hrs/week (2,340 hrs/yr)",
+              "$36.32/hr",
+              "$3,269.23",
+              "$5,661.56"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much is $85,000 a year per hour full-time?",
+            "Dividing $85,000 by a standard 40-hour workweek over 52 paid weeks (2,080 hours per year) equals $40.87 per hour (rounded to $40.87/hr)."
+          ],
+          [
+            "What is $85,000 a year biweekly and monthly before taxes?",
+            "Before taxes, $85,000 per year pays $3,269.23 every two weeks (26 biweekly paychecks), $1,634.62 per week, or $7,083.33 per calendar month ($7,078.68 using 4.33 weeks/month at $40.87/hr)."
+          ],
+          [
+            "How much is $85,000 a year after taxes per month?",
+            "Under an illustrative 20% combined federal, FICA, and state withholding rate, $85,000 a year leaves roughly $5,662.95 per month (about $68,000.00/year). Change Estimated Tax / Withholding above to match your state."
+          ],
+          [
+            "What is my real hourly rate on $85,000 if I work 35 or 45 hours a week?",
+            "At 35 hours/week (1,820 hours/year), $85,000 equals $46.70/hour. At 45 hours/week without overtime pay (2,340 hours/year), your effective wage drops to $36.32/hour."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "年薪25万等于时薪多少钱（周薪与月到手工资换算）",
+        "h1": "年薪 25 万元折算每小时多少钱、每月到手多少？",
+        "crumbLabel": "年薪25万折算时薪",
+        "badge": "典型薪资算例 · 全年2080工时",
+        "subtitle": "按每周 40 小时、全年 52 周标准全职排班拆解税前年薪 25 万元对应的时薪、周薪与扣税后月到手金额，支持在下方实时微调工时和预扣比例。",
+        "description": "按每周40小时、全年52周共2080工时折算，税前年薪25万元约合时薪120.19元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。",
+        "values": {
+          "hourly-rate": 120.19,
+          "hours-per-week": 40,
+          "tax-rate": 20,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "250,000 ÷ 2080工时 ≈ 120.19元/时",
+          "税前周薪 ¥4,807.60 / 月均 ¥20,816.91",
+          "按 20% 预扣后月到手 ¥16,653.53"
+        ],
+        "scenarioTable": {
+          "title": "年薪 25 万元在 35h / 40h / 45h 周工时下的真实时薪对比",
+          "desc": "固定年总收入 25 万元时，不同每周实际工时与 20% 预扣税费下的收入拆解。",
+          "headers": [
+            "每周排班工时",
+            "折算真实时薪",
+            "税前周薪",
+            "预计月到手（扣20%）"
+          ],
+          "rows": [
+            [
+              "每周 35 小时（年 1820 工时）",
+              "¥137.36/时",
+              "¥4,807.69",
+              "¥16,653.53"
+            ],
+            [
+              "每周 40 小时（年 2080 工时）",
+              "¥120.19/时",
+              "¥4,807.69",
+              "¥16,653.53"
+            ],
+            [
+              "每周 45 小时（年 2340 工时）",
+              "¥106.84/时",
+              "¥4,807.69",
+              "¥16,654.22"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "税前年薪 25 万元按标准全职折算时薪是多少？",
+            "按每周工作 40 小时、全年 52 周带薪计薪（共 2,080 小时）计算，250,000 ÷ 2,080 ≈ 120.19 元/小时。"
+          ],
+          [
+            "如果每周加班到 45 小时且无加班费，真实时薪会降到多少？",
+            "若年总收入仍为 25 万元但每周工作 45 小时（全年 2,340 小时），真实时薪会降至约 106.84 元/小时。"
+          ],
+          [
+            "年薪 25 万元扣除社保公积金与个税后每月大概到手多少？",
+            "按平均每月 4.33 周折算税前月薪约 ¥20,816.91；若五险一金个人部分加个税综合预扣约 20%，每月预计到手约 ¥16,653.53。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "100000-a-year-is-how-much-an-hour",
+      "tool": "paycheck",
+      "answerKey": "scenario:50000-a-year-is-how-much-an-hour",
+      "en": {
+        "title": "$100,000 a Year Is How Much an Hour? ($48.08/hr Salary)",
+        "h1": "$100,000 a Year Is How Much an Hour? (Full Salary Breakdown)",
+        "crumbLabel": "$100,000/Year to Hourly",
+        "badge": "Worked Salary Scenario · 2,080 Hours/Year",
+        "subtitle": "Exact hourly wage, biweekly gross paycheck, and estimated after-tax monthly take-home pay for a $100,000 annual salary—tweak hours or withholding live below.",
+        "description": "$100,000 a year equals $48.08 per hour at 40 hours/week (2,080 hrs/yr), or $3,846.40 biweekly gross. Adjust hours and tax withholding live.",
+        "values": {
+          "hourly-rate": 48.08,
+          "hours-per-week": 40,
+          "tax-rate": 20,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "$100,000 ÷ 2,080 hrs = $48.08/hr",
+          "$1,923.20 weekly / $3,846.40 biweekly gross",
+          "Est. $6,661.96/mo net at 20% withholding"
+        ],
+        "scenarioTable": {
+          "title": "$100,000 Salary Across 35h, 40h & 45h Workweeks",
+          "desc": "How weekly hours and a 20% combined tax withholding assumption alter your effective hourly rate and monthly take-home pay.",
+          "headers": [
+            "Work Schedule",
+            "Effective Hourly Rate",
+            "Biweekly Gross",
+            "Est. Monthly Net (20% Tax)"
+          ],
+          "rows": [
+            [
+              "35 hrs/week (1,820 hrs/yr)",
+              "$54.95/hr",
+              "$3,846.15",
+              "$6,662.14"
+            ],
+            [
+              "40 hrs/week (2,080 hrs/yr)",
+              "$48.08/hr",
+              "$3,846.15",
+              "$6,661.96"
+            ],
+            [
+              "45 hrs/week (2,340 hrs/yr)",
+              "$42.74/hr",
+              "$3,846.15",
+              "$6,662.31"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much is $100,000 a year per hour full-time?",
+            "Dividing $100,000 by a standard 40-hour workweek over 52 paid weeks (2,080 hours per year) equals $48.08 per hour (rounded to $48.08/hr)."
+          ],
+          [
+            "What is $100,000 a year biweekly and monthly before taxes?",
+            "Before taxes, $100,000 per year pays $3,846.15 every two weeks (26 biweekly paychecks), $1,923.08 per week, or $8,333.33 per calendar month ($8,327.46 using 4.33 weeks/month at $48.08/hr)."
+          ],
+          [
+            "How much is $100,000 a year after taxes per month?",
+            "Under an illustrative 20% combined federal, FICA, and state withholding rate, $100,000 a year leaves roughly $6,661.96 per month (about $80,000.00/year). Change Estimated Tax / Withholding above to match your state."
+          ],
+          [
+            "What is my real hourly rate on $100,000 if I work 35 or 45 hours a week?",
+            "At 35 hours/week (1,820 hours/year), $100,000 equals $54.95/hour. At 45 hours/week without overtime pay (2,340 hours/year), your effective wage drops to $42.74/hour."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "年薪30万等于时薪多少钱（周薪与月到手工资换算）",
+        "h1": "年薪 30 万元折算每小时多少钱、每月到手多少？",
+        "crumbLabel": "年薪30万折算时薪",
+        "badge": "典型薪资算例 · 全年2080工时",
+        "subtitle": "按每周 40 小时、全年 52 周标准全职排班拆解税前年薪 30 万元对应的时薪、周薪与扣税后月到手金额，支持在下方实时微调工时和预扣比例。",
+        "description": "按每周40小时、全年52周共2080工时折算，税前年薪30万元约合时薪144.23元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。",
+        "values": {
+          "hourly-rate": 144.23,
+          "hours-per-week": 40,
+          "tax-rate": 22,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "300,000 ÷ 2080工时 ≈ 144.23元/时",
+          "税前周薪 ¥5,769.20 / 月均 ¥24,980.64",
+          "按 22% 预扣后月到手 ¥19,484.90"
+        ],
+        "scenarioTable": {
+          "title": "年薪 30 万元在 35h / 40h / 45h 周工时下的真实时薪对比",
+          "desc": "固定年总收入 30 万元时，不同每周实际工时与 22% 预扣税费下的收入拆解。",
+          "headers": [
+            "每周排班工时",
+            "折算真实时薪",
+            "税前周薪",
+            "预计月到手（扣22%）"
+          ],
+          "rows": [
+            [
+              "每周 35 小时（年 1820 工时）",
+              "¥164.84/时",
+              "¥5,769.23",
+              "¥19,485.57"
+            ],
+            [
+              "每周 40 小时（年 2080 工时）",
+              "¥144.23/时",
+              "¥5,769.23",
+              "¥19,484.90"
+            ],
+            [
+              "每周 45 小时（年 2340 工时）",
+              "¥128.21/时",
+              "¥5,769.23",
+              "¥19,485.74"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "税前年薪 30 万元按标准全职折算时薪是多少？",
+            "按每周工作 40 小时、全年 52 周带薪计薪（共 2,080 小时）计算，300,000 ÷ 2,080 ≈ 144.23 元/小时。"
+          ],
+          [
+            "如果每周加班到 45 小时且无加班费，真实时薪会降到多少？",
+            "若年总收入仍为 30 万元但每周工作 45 小时（全年 2,340 小时），真实时薪会降至约 128.21 元/小时。"
+          ],
+          [
+            "年薪 30 万元扣除社保公积金与个税后每月大概到手多少？",
+            "按平均每月 4.33 周折算税前月薪约 ¥24,980.64；若五险一金个人部分加个税综合预扣约 22%，每月预计到手约 ¥19,484.90。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "25-an-hour-is-how-much-a-year",
+      "tool": "paycheck",
+      "answerKey": "scenario:50000-a-year-is-how-much-an-hour",
+      "en": {
+        "title": "$25 an Hour Is How Much a Year? ($52,000 Annual Salary)",
+        "h1": "$25 an Hour Is How Much a Year? (Full-Time & Part-Time)",
+        "crumbLabel": "$25/Hour to Yearly",
+        "badge": "Hourly-to-Annual Scenario · $25/hr",
+        "subtitle": "Convert $25 per hour into annual, monthly, biweekly, and weekly gross pay across 30h, 35h, and 40h schedules—plus estimated after-tax take-home pay.",
+        "description": "$25 an hour is $52,000 a year before taxes at 40 hours/week (2,080 hours), or $2,000 biweekly gross. Compare 30h, 35h and 40h take-home pay live.",
+        "values": {
+          "hourly-rate": 25,
+          "hours-per-week": 40,
+          "tax-rate": 20,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "40 hrs/wk = $52,000/yr ($1,000/wk gross)",
+          "$2,000 biweekly / $4,330 monthly gross",
+          "Est. $3,464.00/mo net at 20% tax"
+        ],
+        "scenarioTable": {
+          "title": "$25/Hour Annual & Monthly Income by Weekly Hours (25h–45h)",
+          "desc": "Comparing full-time, reduced full-time, and part-time schedules at $25.00/hour across 52 weeks.",
+          "headers": [
+            "Weekly Hours",
+            "Annual Hours",
+            "Annual Gross Pay",
+            "Monthly Gross (4.33 wks)",
+            "Est. Monthly Net (20% Tax)"
+          ],
+          "rows": [
+            [
+              "25 hrs/week",
+              "1,300 hrs",
+              "$32,500",
+              "$2,706.25",
+              "$2,165.00"
+            ],
+            [
+              "30 hrs/week",
+              "1,560 hrs",
+              "$39,000",
+              "$3,247.50",
+              "$2,598.00"
+            ],
+            [
+              "35 hrs/week",
+              "1,820 hrs",
+              "$45,500",
+              "$3,788.75",
+              "$3,031.00"
+            ],
+            [
+              "40 hrs/week",
+              "2,080 hrs",
+              "$52,000",
+              "$4,330.00",
+              "$3,464.00"
+            ],
+            [
+              "45 hrs/week",
+              "2,340 hrs",
+              "$58,500",
+              "$4,871.25",
+              "$3,897.00"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much is $25 an hour annually full-time?",
+            "Working 40 hours per week for all 52 weeks (2,080 paid hours) at $25 an hour equals $52,000 per year before taxes."
+          ],
+          [
+            "How much is $25 an hour if I take 2 weeks of unpaid vacation?",
+            "If you are paid hourly without PTO and work 50 weeks at 40 hours/week (2,000 hours), $25/hour produces $50,000 in annual gross earnings."
+          ],
+          [
+            "What is $25 an hour part-time at 30 or 35 hours per week?",
+            "At 30 hours a week (1,560 hours/year), $25/hour equals $39,000/year gross ($750/week). At 35 hours a week (1,820 hours/year), it equals $45,500/year gross ($875/week)."
+          ],
+          [
+            "How much is $25 an hour after taxes per month?",
+            "At 40 hours/week and 4.33 weeks/month, monthly gross pay is $4,330.00. With an estimated 20% combined tax withholding, net take-home pay is $3,464.00/month (roughly $41,600/year)."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "时薪60元一年能挣多少钱（全职与兼职月到手换算）",
+        "h1": "时薪 60 元折算年薪和月到手工资是多少？",
+        "crumbLabel": "时薪60元折算年薪",
+        "badge": "时薪转年薪算例 · 30h/35h/40h对比",
+        "subtitle": "测算每小时 60 元在每周 30、35、40 小时不同排班强度下的税前年薪、周薪与扣除预估税费后的月到手收入。",
+        "description": "按每周工作40小时、全年52周满勤计算，时薪60元对应税前年薪12.48万元（月均税前10392元）。支持实时对比30h、35h兼职与全职税后收入。",
+        "values": {
+          "hourly-rate": 60,
+          "hours-per-week": 40,
+          "tax-rate": 15,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "每周40小时 = 税前年薪 124,800 元",
+          "税前月薪 ¥10,392.00 / 周薪 ¥2,400.00",
+          "扣 15% 税费后月到手 ¥8,833.20"
+        ],
+        "scenarioTable": {
+          "title": "时薪 60 元在不同每周排班时长下的年薪与月到手对比",
+          "desc": "按全年 52 周及 15% 预扣税费比例对比兼职与全职收入。",
+          "headers": [
+            "每周工时",
+            "全年计薪工时",
+            "税前年收入",
+            "税前月薪",
+            "预计月到手（扣15%）"
+          ],
+          "rows": [
+            [
+              "每周 30 小时",
+              "1560 小时",
+              "¥93,600",
+              "¥7,794.00",
+              "¥6,624.90"
+            ],
+            [
+              "每周 35 小时",
+              "1820 小时",
+              "¥109,200",
+              "¥9,093.00",
+              "¥7,729.05"
+            ],
+            [
+              "每周 40 小时",
+              "2080 小时",
+              "¥124,800",
+              "¥10,392.00",
+              "¥8,833.20"
+            ],
+            [
+              "每周 45 小时",
+              "2340 小时",
+              "¥140,400",
+              "¥11,691.00",
+              "¥9,937.35"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "时薪 60 元按标准每周 40 小时全职工作一年能挣多少？",
+            "按全年 52 周带薪计薪（共 2,080 小时）计算，60 × 2,080 = 124,800 元税前年收入。"
+          ],
+          [
+            "如果每年有 2 周无薪休息（实做 50 周），年收入是多少？",
+            "按 50 周 × 40 小时 = 2,000 工时计算，全年税前收入为 120,000 元。"
+          ],
+          [
+            "每周做 30 小时兼职，一个月税后大约到手多少？",
+            "每周 30 小时按月均 4.33 周折算，税前月薪为 7,794.00 元，扣除 15% 预估税费后约到手 6,624.90 元。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "250k-mortgage-monthly-payment-at-6-5-percent",
+      "tool": "loan",
+      "en": {
+        "title": "$250k Mortgage Payment at 6.5% (30-Year vs 15-Year)",
+        "h1": "$250,000 Mortgage Monthly Payment at 6.5% (30-Year vs 15-Year)",
+        "crumbLabel": "$250k Mortgage at 6.5%",
+        "badge": "Worked Mortgage Scenario · $250,000 Loan",
+        "subtitle": "Compare the monthly principal-and-interest bill and lifetime interest cost on a $250,000 mortgage at 6.5% across 30-year, 20-year, and 15-year terms.",
+        "description": "A $250,000 30-year mortgage at 6.5% costs $1,580.17/month ($318,861.22 total interest) vs $2,177.77/month on a 15-year term.",
+        "values": {
+          "principal": 250000,
+          "annual-rate": 6.5,
+          "years": 30
+        },
+        "highlights": [
+          "30-Year P&I: $1,580.17/mo",
+          "15-Year P&I: $2,177.77/mo",
+          "Saves $176,863 interest on 15-yr term"
+        ],
+        "scenarioTable": {
+          "title": "$250,000 Mortgage at 6.5%: 15-Year vs. 20-Year vs. 30-Year Term",
+          "desc": "Principal and interest comparison (excluding property tax, homeowners insurance, and PMI).",
+          "headers": [
+            "Loan Term",
+            "Monthly P&I Payment",
+            "Total Interest Paid",
+            "Total Repayment",
+            "Interest Share"
+          ],
+          "rows": [
+            [
+              "15 Years (180 mos)",
+              "$2,177.77",
+              "$141,998.31",
+              "$391,998.31",
+              "36.22%"
+            ],
+            [
+              "20 Years (240 mos)",
+              "$1,863.93",
+              "$197,343.88",
+              "$447,343.88",
+              "44.11%"
+            ],
+            [
+              "25 Years (300 mos)",
+              "$1,688.02",
+              "$256,405.37",
+              "$506,405.37",
+              "50.63%"
+            ],
+            [
+              "30 Years (360 mos)",
+              "$1,580.17",
+              "$318,861.22",
+              "$568,861.22",
+              "56.05%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "What is the monthly payment on a $250,000 mortgage at 6.5% for 30 years?",
+            "Monthly principal and interest on a $250,000 30-year fixed loan at 6.5% APR is $1,580.17. Including typical property taxes and homeowners insurance (~$300–$500/mo), total PITI usually lands around $1,880–$2,080/month."
+          ],
+          [
+            "How much is a $250,000 mortgage at 6.5% for 15 years instead of 30?",
+            "Switching to a 15-year term raises monthly principal and interest to $2,177.77 (+$597.60/mo), but cuts total lifetime interest from $318,861.22 down to $141,998.31—saving $176,862.91."
+          ],
+          [
+            "How much total interest do you pay on a $250k loan at 6.5%?",
+            "Over 30 years (360 payments), total repayment is $568,861.22, meaning $318,861.22 (56.05%) goes strictly to interest."
+          ],
+          [
+            "What salary do you need for a $250,000 mortgage at 6.5%?",
+            "With ~$2,000/month in total housing expenses (PITI), a standard 28% front-end housing ratio points to roughly $85,000–$90,000 in gross household income."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "房贷70万利率3.2%贷30年与15年月供及总利息对比",
+        "h1": "贷款 70 万元、年利率 3.2% 选 30 年还是 15 年？",
+        "crumbLabel": "70万房贷30年vs15年",
+        "badge": "刚需房贷算例 · 期限省息对比",
+        "subtitle": "对比 70 万元商业房贷在 3.2% 年利率下选择 30 年与 15 年等额本息的月供差额与累计总利息差异。",
+        "description": "贷款70万元、年利率3.2%，30年等额本息月供为¥3,027.27（总利息¥389,816.50），改选15年月供¥4,901.69但省息超20万元。",
+        "values": {
+          "principal": 700000,
+          "annual-rate": 3.2,
+          "years": 30
+        },
+        "highlights": [
+          "30年月供 ¥3,027.27",
+          "15年月供 ¥4,901.69",
+          "15年方案比30年省息约20.75万元"
+        ],
+        "scenarioTable": {
+          "title": "70 万元房贷（年利率 3.2%）不同还款年限月供与总利息对比",
+          "desc": "固定本金 70 万元与年利率 3.2% 下的等额本息摊销对比。",
+          "headers": [
+            "贷款期限",
+            "每月固定月供",
+            "累计总利息",
+            "本息还款合计",
+            "利息占比"
+          ],
+          "rows": [
+            [
+              "15 年（180 期）",
+              "¥4,901.69",
+              "¥182,303.91",
+              "¥882,303.91",
+              "20.66%"
+            ],
+            [
+              "20 年（240 期）",
+              "¥3,952.64",
+              "¥248,633.55",
+              "¥948,633.55",
+              "26.21%"
+            ],
+            [
+              "25 年（300 期）",
+              "¥3,392.75",
+              "¥317,825.86",
+              "¥1,017,825.86",
+              "31.23%"
+            ],
+            [
+              "30 年（360 期）",
+              "¥3,027.27",
+              "¥389,816.50",
+              "¥1,089,816.50",
+              "35.77%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "贷款 70 万、利率 3.2%、分 30 年每月还多少？",
+            "按等额本息计算，每月月供为 ¥3,027.27，30 年累计支付总利息 ¥389,816.50。"
+          ],
+          [
+            "70 万房贷选 15 年比 30 年能少付多少利息？",
+            "15 年等额本息月供升至 ¥4,901.69，总利息降至 ¥182,303.91，比 30 年方案节省利息约 20.75 万元。"
+          ],
+          [
+            "月收入多少适合背 70 万 30 年房贷？",
+            "按月供不超过家庭税后月收入 30%–35% 的稳健标准，家庭月到手收入在 9,000–10,500 元以上较为轻松。"
           ]
         ]
       }
@@ -84,7 +1002,7 @@
         "h1": "What Is the Monthly Payment on a $350,000 Mortgage at 6.5%?",
         "crumbLabel": "$350k Mortgage at 6.5%",
         "badge": "Worked Mortgage Scenario · 30-Year Fixed",
-        "subtitle": "Exact principal-and-interest monthly payment, 30-year lifetime interest cost, and 10/20/30-year comparison for a $350,000 loan at 6.5% APR.",
+        "subtitle": "Exact principal-and-interest monthly payment, 30-year lifetime interest cost, and 15/20/30-year comparison for a $350,000 loan at 6.5% APR.",
         "description": "A $350,000 30-year fixed mortgage at 6.5% costs $2,212.24/month in principal and interest ($446,406 total interest). Compare 15- and 20-year terms live.",
         "values": {
           "principal": 350000,
@@ -96,10 +1014,46 @@
           "$446,405.71 total 30-year interest",
           "Live term & rate sensitivity table"
         ],
+        "scenarioTable": {
+          "title": "$350,000 Mortgage Comparison by Rate & Term",
+          "desc": "How ±0.5% interest rate shifts and a 15-year term change a $350,000 loan.",
+          "headers": [
+            "Scenario",
+            "Monthly P&I",
+            "Total Interest",
+            "Total Paid"
+          ],
+          "rows": [
+            [
+              "30-Year Fixed @ 6.0%",
+              "$2,098.43",
+              "$405,433.66",
+              "$755,433.66"
+            ],
+            [
+              "30-Year Fixed @ 6.5% (Baseline)",
+              "$2,212.24",
+              "$446,405.71",
+              "$796,405.71"
+            ],
+            [
+              "30-Year Fixed @ 7.0%",
+              "$2,328.56",
+              "$488,281.14",
+              "$838,281.14"
+            ],
+            [
+              "15-Year Fixed @ 6.5%",
+              "$3,048.88",
+              "$198,797.64",
+              "$548,797.64"
+            ]
+          ]
+        },
         "faqs": [
           [
             "How much is the monthly payment on a $350,000 mortgage at 6.5%?",
-            "On a 30-year fixed loan (360 monthly payments) at 6.5% APR, monthly principal and interest is $2,212.24. Note that property taxes, homeowners insurance, HOA dues, and PMI (if under 20% down) are added on top of this figure."
+            "On a 30-year fixed loan (360 monthly payments) at 6.5% APR, monthly principal and interest is $2,212.24. Property taxes, homeowners insurance, HOA dues, and PMI are added separately."
           ],
           [
             "How much total interest will I pay on a $350k loan at 6.5% over 30 years?",
@@ -107,11 +1061,11 @@
           ],
           [
             "How much do I save switching a $350,000 mortgage at 6.5% from 30 years to 15 years?",
-            "Shortening the term to 15 years raises monthly principal and interest to $3,048.88 (+$836.64/mo) but cuts total lifetime interest to $198,797.64—saving $247,608.07 in interest. Enter 15 in Loan Term above to inspect the full chart."
+            "Shortening the term to 15 years raises monthly principal and interest to $3,048.88 (+$836.64/mo) but cuts total lifetime interest to $198,797.64—saving $247,608.07 in interest."
           ],
           [
             "What income is typically needed to afford a $350k mortgage at 6.5%?",
-            "Once you add roughly $400–$650/month for property taxes and insurance, total housing cost is ~$2,650–$2,850/month. Under a 28% front-end housing DTI guideline, lenders typically look for ~$113,000–$122,000 in gross household income."
+            "Including ~$450–$650/month for taxes and insurance, total housing cost is ~$2,660–$2,860/month. Under a 28% front-end DTI guideline, lenders typically look for ~$114,000–$122,000 in gross household income."
           ]
         ]
       },
@@ -120,7 +1074,7 @@
         "h1": "贷款 100 万元分 30 年、年利率 3.2% 月供还多少？",
         "crumbLabel": "100万房贷30年3.2%",
         "badge": "高频房贷算例 · 30年等额本息",
-        "subtitle": "直接展示 100 万元房贷在 3.2% 年利率、30 年等额本息下的精确月供、总利息与本息占比，并支持实时对比 10 年、20 年及利率浮动差异。",
+        "subtitle": "直接展示 100 万元房贷在 3.2% 年利率、30 年等额本息下的精确月供、总利息与本息占比，并支持实时对比 15 年、20 年及利率浮动差异。",
         "description": "贷款100万元、固定年利率3.2%按30年等额本息偿还，每月月供约4324.67元，总利息约55.69万元。支持在线微调利率与年限对比不同方案总成本。",
         "values": {
           "principal": 1000000,
@@ -132,6 +1086,42 @@
           "30 年累计总利息 556,880.71 元",
           "支持实时修改利率与年限交叉对比"
         ],
+        "scenarioTable": {
+          "title": "100 万元房贷在不同利率与年限下的月供对比",
+          "desc": "对比 3.0% / 3.2% / 3.5% 年利率及 20 年缩短期限方案。",
+          "headers": [
+            "房贷方案",
+            "每月月供",
+            "累计总利息",
+            "本息总额"
+          ],
+          "rows": [
+            [
+              "30 年等额本息 @ 3.0%",
+              "¥4,216.04",
+              "¥517,774.52",
+              "¥1,517,774.52"
+            ],
+            [
+              "30 年等额本息 @ 3.2%（当前）",
+              "¥4,324.67",
+              "¥556,880.71",
+              "¥1,556,880.71"
+            ],
+            [
+              "30 年等额本息 @ 3.5%",
+              "¥4,490.45",
+              "¥616,560.88",
+              "¥1,616,560.88"
+            ],
+            [
+              "20 年等额本息 @ 3.2%",
+              "¥5,646.63",
+              "¥355,190.79",
+              "¥1,355,190.79"
+            ]
+          ]
+        },
         "faqs": [
           [
             "房贷 100 万元、年利率 3.2%、贷 30 年每月月供是多少？",
@@ -143,7 +1133,644 @@
           ],
           [
             "如果把期限从 30 年缩短为 20 年，能省多少利息？",
-            "同样 100 万本金、3.2% 年利率，改为 20 年等额本息后月供升至 5,646.63 元（每月多还 1,321.96 元），但总利息降至 355,190.79 元，累计节省利息约 20.17 万元。"
+            "同样 100 万本金、3.2% 年利率，改为 20 年等额本息后月供升至 5,646.63 元，但总利息降至 355,190.79 元，累计节省利息约 20.17 万元。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "400k-mortgage-monthly-payment-at-6-5-percent",
+      "tool": "loan",
+      "en": {
+        "title": "$400k Mortgage Monthly Payment at 6.5% (30-Year Fixed)",
+        "h1": "$400,000 Mortgage Monthly Payment at 6.5% Interest",
+        "crumbLabel": "$400k Mortgage at 6.5%",
+        "badge": "Worked Mortgage Scenario · $400,000 Loan",
+        "subtitle": "See your exact monthly principal-and-interest payment on a $400,000 30-year mortgage at 6.5%—and compare 6.0%, 6.5%, and 7.0% rate quotes side by side.",
+        "description": "A $400,000 30-year fixed mortgage at 6.5% costs $2,528.27/month in principal and interest ($510,177.95 total interest). Compare 6% vs 7% live.",
+        "values": {
+          "principal": 400000,
+          "annual-rate": 6.5,
+          "years": 30
+        },
+        "highlights": [
+          "$2,528.27/mo principal & interest",
+          "$510,177.95 lifetime 30-yr interest",
+          "6.0% vs 7.0% spread = $263.40/mo"
+        ],
+        "scenarioTable": {
+          "title": "$400,000 30-Year Mortgage: 6.0% vs. 6.5% vs. 7.0% Rate Comparison",
+          "desc": "How a 0.50% higher or lower mortgage rate changes monthly payments and 30-year total interest on $400,000.",
+          "headers": [
+            "Interest Rate (APR)",
+            "Monthly P&I Payment",
+            "Difference vs. 6.5%",
+            "30-Year Total Interest"
+          ],
+          "rows": [
+            [
+              "5.75%",
+              "$2,334.29",
+              "-$193.98/mo",
+              "$440,344.91"
+            ],
+            [
+              "6.00%",
+              "$2,398.20",
+              "-$130.07/mo",
+              "$463,352.76"
+            ],
+            [
+              "6.50%",
+              "$2,528.27",
+              "Baseline",
+              "$510,177.95"
+            ],
+            [
+              "7.00%",
+              "$2,661.21",
+              "+$132.94/mo",
+              "$558,035.59"
+            ],
+            [
+              "7.25%",
+              "$2,728.71",
+              "+$200.43/mo",
+              "$582,333.84"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much is a $400,000 mortgage payment at 6.5% for 30 years?",
+            "Monthly principal and interest is $2,528.27. Adding property taxes and homeowners insurance (~$500–$800/month depending on state) typically brings the full monthly housing payment to ~$3,030–$3,330."
+          ],
+          [
+            "How much does dropping from 6.5% to 6.0% save on a $400k mortgage?",
+            "Lowering your rate from 6.5% to 6.0% cuts monthly principal and interest from $2,528.27 to $2,398.20 (-$130.07/mo) and saves $46,826.90 in lifetime interest."
+          ],
+          [
+            "What happens if rates rise to 7.0% on a $400,000 loan?",
+            "At 7.0%, monthly principal and interest climbs to $2,661.21 (+$133.33/mo over 6.5%), pushing total 30-year interest to $558,035.59."
+          ],
+          [
+            "What income is needed to qualify for a $400,000 mortgage at 6.5%?",
+            "With ~$3,150/month in total PITI housing cost and minimal other debt, a 28%–31% housing ratio corresponds to roughly $122,000–$135,000 in gross annual household income."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "房贷150万30年利率3.2%月供多少（多档利率对比）",
+        "h1": "贷款 150 万元分 30 年、年利率 3.2% 月供还多少？",
+        "crumbLabel": "150万房贷利率对比",
+        "badge": "改善型房贷算例 · 利率敏感度",
+        "subtitle": "测算 150 万元房贷在 3.2% 年利率下的 30 年等额本息月供与总利息，并横向对比 3.0%–3.8% 各档利率差额。",
+        "description": "贷款150万元、年利率3.2%分30年等额本息偿还，每月月供为¥6,487.00，总利息¥835,321.07。附3.0%/3.2%/3.5%多档利率对照表。",
+        "values": {
+          "principal": 1500000,
+          "annual-rate": 3.2,
+          "years": 30
+        },
+        "highlights": [
+          "30年月供 ¥6,487.00",
+          "30年总利息 ¥835,321.07",
+          "利率每差0.3%月供差约245元"
+        ],
+        "scenarioTable": {
+          "title": "150 万元 30 年房贷：3.0% / 3.2% / 3.5% / 3.8% 利率对比表",
+          "desc": "等额本息还款方式下，不同按揭利率对应的月供与 30 年累计利息。",
+          "headers": [
+            "房贷年利率",
+            "每月月供",
+            "与 3.2% 月供差额",
+            "30 年累计总利息"
+          ],
+          "rows": [
+            [
+              "3.00%",
+              "¥6,324.06",
+              "-¥162.94/月",
+              "¥776,661.78"
+            ],
+            [
+              "3.20%",
+              "¥6,487.00",
+              "当前基准",
+              "¥835,321.07"
+            ],
+            [
+              "3.50%",
+              "¥6,735.67",
+              "+¥248.67/月",
+              "¥924,841.31"
+            ],
+            [
+              "3.80%",
+              "¥6,989.36",
+              "+¥502.36/月",
+              "¥1,016,169.70"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "贷款 150 万元、3.2% 利率、30 年等额本息每月月供多少？",
+            "每月固定月供为 ¥6,487.00，30 年本息合计 ¥2,335,321.07，其中总利息为 ¥835,321.07。"
+          ],
+          [
+            "利率从 3.5% 降到 3.2%，150 万房贷能省多少钱？",
+            "月供可从 ¥6,735.67 降至 ¥6,487.00（每月少还 248.66 元），30 年累计省息约 8.95 万元。"
+          ],
+          [
+            "家庭月收入多少背 150 万房贷比较稳妥？",
+            "月供约 6,487 元，按月供占家庭到手月收入不超过 35% 测算，建议家庭税后月收入在 18,500 元以上。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "500k-mortgage-monthly-payment-at-6-percent",
+      "tool": "loan",
+      "en": {
+        "title": "$500k Mortgage Payment at 6% vs 7% (30-Year Comparison)",
+        "h1": "$500,000 Mortgage Monthly Payment at 6% vs 7%",
+        "crumbLabel": "$500k Mortgage at 6% vs 7%",
+        "badge": "Rate Sensitivity Scenario · $500,000 Loan",
+        "subtitle": "Compare monthly principal and interest on a $500,000 30-year fixed mortgage at 6.0% versus 6.5% and 7.0%—and see the exact 30-year cost of a 1% rate jump.",
+        "description": "A $500,000 30-year mortgage costs $2,997.75/month at 6% vs $3,326.51/month at 7%—a $329/month and $118,355 lifetime interest gap.",
+        "values": {
+          "principal": 500000,
+          "annual-rate": 6,
+          "years": 30
+        },
+        "highlights": [
+          "6.0% APR: $2,997.75/mo",
+          "7.0% APR: $3,326.51/mo (+$329.26/mo)",
+          "$118,355 lifetime interest difference"
+        ],
+        "scenarioTable": {
+          "title": "$500,000 30-Year Mortgage Rate Ladder (5.5% to 7.5%)",
+          "desc": "Monthly principal-and-interest payment and 30-year cumulative interest on a $500,000 loan.",
+          "headers": [
+            "Mortgage APR",
+            "Monthly P&I",
+            "Extra vs. 6.0%",
+            "30-Year Total Interest",
+            "Interest Share"
+          ],
+          "rows": [
+            [
+              "5.50%",
+              "$2,838.95",
+              "-$158.81/mo",
+              "$522,020.20",
+              "51.08%"
+            ],
+            [
+              "6.00%",
+              "$2,997.75",
+              "Baseline (6%)",
+              "$579,190.95",
+              "53.67%"
+            ],
+            [
+              "6.50%",
+              "$3,160.34",
+              "+$162.59/mo",
+              "$637,722.44",
+              "56.05%"
+            ],
+            [
+              "7.00%",
+              "$3,326.51",
+              "+$328.76/mo",
+              "$697,544.49",
+              "58.25%"
+            ],
+            [
+              "7.50%",
+              "$3,496.07",
+              "+$498.32/mo",
+              "$758,586.12",
+              "60.27%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "What is the monthly payment on a $500,000 mortgage at 6%?",
+            "On a 30-year fixed loan at 6.0%, monthly principal and interest is $2,997.75, with $579,190.95 in total interest over 360 payments."
+          ],
+          [
+            "How much more is a $500,000 mortgage at 7% compared to 6%?",
+            "At 7.0%, monthly principal and interest rises to $3,326.51—an extra $329.26 every month ($3,951/year) and $118,353.50 more in lifetime interest ($697,544.49 vs. $579,190.95)."
+          ],
+          [
+            "What is a $500k mortgage at 6.5% right in the middle?",
+            "At 6.5% APR, a $500,000 30-year mortgage costs $3,160.34/month in principal and interest and $637,722.44 in lifetime interest."
+          ],
+          [
+            "Is buying discount points from 7% down to 6% worth it on a $500k loan?",
+            "If buying 1 point costs $5,000 and lowers your rate by 0.25% (~$83/mo saved), break-even takes ~60 months (5 years). Use the rate input above to compare your exact lender quote."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "房贷200万30年利率3.2%与4.0%月供及总利息差额对比",
+        "h1": "贷款 200 万元分 30 年：利率差 0.8% 月供与总利息差多少？",
+        "crumbLabel": "200万房贷利率敏感度",
+        "badge": "大额房贷算例 · 利率阶梯对比",
+        "subtitle": "测算 200 万元房贷在 3.2% 与 4.0% 等不同年利率下的 30 年等额本息月供差额，直观评估利率变动对百万级贷款的长期影响。",
+        "description": "贷款200万元贷30年，年利率3.2%月供¥8,649.34（总利息约111.38万）；若利率为4.0%月供升至9548.31元，总利息多出32.36万元。",
+        "values": {
+          "principal": 2000000,
+          "annual-rate": 3.2,
+          "years": 30
+        },
+        "highlights": [
+          "3.2%利率月供 ¥8,649.34",
+          "4.0%利率月供 ¥9,548.31",
+          "0.8%利差30年总利息相差32.36万元"
+        ],
+        "scenarioTable": {
+          "title": "200 万元 30 年等额本息房贷利率阶梯对照表（2.8%–4.2%）",
+          "desc": "本金 200 万元、期限 360 个月固定不变时的利率敏感度矩阵。",
+          "headers": [
+            "房贷年利率",
+            "每月月供",
+            "与 3.2% 月供差",
+            "30 年累计总利息"
+          ],
+          "rows": [
+            [
+              "2.80%",
+              "¥8,217.89",
+              "-¥431.45/月",
+              "¥958,439.99"
+            ],
+            [
+              "3.20%",
+              "¥8,649.34",
+              "当前基准",
+              "¥1,113,761.43"
+            ],
+            [
+              "3.60%",
+              "¥9,092.91",
+              "+¥443.57/月",
+              "¥1,273,446.52"
+            ],
+            [
+              "4.00%",
+              "¥9,548.31",
+              "+¥898.97/月",
+              "¥1,437,390.13"
+            ],
+            [
+              "4.20%",
+              "¥9,780.34",
+              "+¥1,131.01/月",
+              "¥1,520,923.65"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "贷款 200 万、年利率 3.2%、30 年等额本息每月还多少？",
+            "每月固定月供为 ¥8,649.34，30 年累计总利息为 ¥1,113,761.43。"
+          ],
+          [
+            "同样 200 万贷 30 年，利率 3.2% 比 4.0% 省多少？",
+            "每月月供少还 898.97 元（一年少还 10,788 元），30 年累计节省利息高达 323,628.27 元。"
+          ],
+          [
+            "200 万房贷如果提前规划选 20 年，月供会增加多少？",
+            "3.2% 利率下改选 20 年等额本息，月供为 ¥11,293.26，但总利息可从 111.38 万元降至 71.04 万元，省息超 40.3 万元。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "how-much-house-can-i-afford-on-100k-salary",
+      "tool": "mortgage-affordability",
+      "en": {
+        "title": "How Much House Can I Afford on a $100k Salary? (2026 Guide)",
+        "h1": "How Much House Can I Afford on a $100,000 Salary?",
+        "crumbLabel": "$100k Salary Home Budget",
+        "badge": "Income Affordability Scenario · $100k/Year",
+        "subtitle": "Estimate your affordable home price range on a $100,000 gross salary ($8,333.33/mo) at 6.5% mortgage rates across 10% and 20% down payments and 28%–36% DTI.",
+        "description": "On a $100,000 salary at 6.5% mortgage rates, a 36% DTI with $400 debt and $80k down supports up to $491,347.94 (or $345,874.10 conservative).",
+        "values": {
+          "monthly-income": 8333.33,
+          "other-debt": 400,
+          "dti-limit": 36,
+          "annual-rate": 6.5,
+          "years": 30,
+          "down-payment": 80000
+        },
+        "highlights": [
+          "36% DTI + $80k down: $491,347.94",
+          "28% DTI + $40k down: $345,874.10",
+          "Max P&I ceiling: $2,600.00/mo"
+        ],
+        "scenarioTable": {
+          "title": "$100,000 Salary Home Affordability Matrix (at 6.5% 30-Year Fixed)",
+          "desc": "Comparing conservative (28% DTI) vs. standard (36% DTI) debt caps with $40,000 (~10%) and $80,000 (~20%) down payments.",
+          "headers": [
+            "DTI & Debt Profile",
+            "Down Payment",
+            "Max P&I Payment",
+            "Max Loan Size",
+            "Estimated Home Price"
+          ],
+          "rows": [
+            [
+              "28% DTI · $0 Other Debt",
+              "$40,000",
+              "$2,333.33",
+              "$369,158.43",
+              "$409,158.43"
+            ],
+            [
+              "28% DTI · $400 Car/Student Debt",
+              "$40,000",
+              "$1,933.33",
+              "$305,874.10",
+              "$345,874.10"
+            ],
+            [
+              "36% DTI · $400 Debt (~10% Down)",
+              "$40,000",
+              "$2,600.00",
+              "$411,347.94",
+              "$451,347.94"
+            ],
+            [
+              "36% DTI · $400 Debt (~20% Down)",
+              "$80,000",
+              "$2,600.00",
+              "$411,347.94",
+              "$491,347.94"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much house can I afford making $100,000 a year?",
+            "A $100,000 salary equals $8,333.33/month gross. Depending on existing debts and down payment ($40k–$80k), a realistic P&I budget at 6.5% supports roughly $345,874.10 (conservative 28% total DTI) up to $491,347.94 (36% DTI). Remember to subtract ~$400–$700/mo from your payment ceiling for property taxes and insurance."
+          ],
+          [
+            "What is the 28/36 rule on a $100k salary?",
+            "Under the 28/36 guideline, total monthly housing costs (including taxes and insurance) stay under 28% of gross pay ($2,333/month), and total debt (housing + auto + student loans + cards) stays under 36% ($3,000/month)."
+          ],
+          [
+            "How much does a $400/month car payment reduce my home budget on $100k income?",
+            "Under a 36% total DTI cap, every $400/month in existing auto or student loan payments lowers your available mortgage payment by $400/month—reducing borrowing power at 6.5% by roughly $63,284."
+          ],
+          [
+            "How does putting 20% down vs. 10% down help on a $100,000 income?",
+            "Beyond directly adding cash on top of your maximum loan size, a 20% down payment eliminates Private Mortgage Insurance (PMI, typically 0.5%–1.0% of the loan per year), freeing ~$150–$280/month in cash flow."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "家庭年入36万（月入3万）能买多少钱的房子？购房承受力测算",
+        "h1": "家庭年收入 36 万（月入 3 万元）能承受总价多少的房子？",
+        "crumbLabel": "月入3万买房预算",
+        "badge": "收入反推房价 · DTI安全线",
+        "subtitle": "按税前月收入 3 万元、现有车贷/负债 2,000 元、首付 60 万元及 3.2% 房贷利率反推安全可承受月供与总购房预算。",
+        "description": "家庭税前月入3万元（年入36万），扣2000元其他月供、按36%负债比与60万首付、3.2%利率测算，可承受房贷月供8800元，总房价约263.5万元。",
+        "values": {
+          "monthly-income": 30000,
+          "other-debt": 2000,
+          "dti-limit": 36,
+          "annual-rate": 3.2,
+          "years": 30,
+          "down-payment": 600000
+        },
+        "highlights": [
+          "安全月供上限 ¥8,800.00",
+          "最大贷款额 ¥2,034,837.97",
+          "含60万首付总预算 ¥2,634,837.97"
+        ],
+        "scenarioTable": {
+          "title": "月收入 3 万元（年入 36 万）不同首付与负债比下的买房总价区间",
+          "desc": "按 30 年等额本息、房贷年利率 3.2% 测算。",
+          "headers": [
+            "负债率与现有月供",
+            "准备首付款",
+            "可承受房贷月供",
+            "可贷本金",
+            "估算可买总房价"
+          ],
+          "rows": [
+            [
+              "保守 28% DTI · 现有月供2000",
+              "¥500,000",
+              "¥6,400.00",
+              "¥1,479,882.16",
+              "¥1,979,882.16"
+            ],
+            [
+              "标准 36% DTI · 现有月供2000",
+              "¥600,000",
+              "¥8,800.00",
+              "¥2,034,837.97",
+              "¥2,634,837.97"
+            ],
+            [
+              "标准 36% DTI · 无其他负债",
+              "¥600,000",
+              "¥10,800.00",
+              "¥2,497,301.15",
+              "¥3,097,301.15"
+            ],
+            [
+              "标准 36% DTI · 首付100万",
+              "¥1,000,000",
+              "¥10,800.00",
+              "¥2,497,301.15",
+              "¥3,497,301.15"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "月收入 3 万元、首付 60 万，控制在 36% 负债率以内能买多贵的房？",
+            "36% 总负债上限对应每月总还债 10,800 元，扣除现有其他债务 2,000 元后房贷月供上限为 ¥8,800.00；按 3.2% 利率贷 30 年可贷 ¥2,034,837.97，加上 60 万首付总房价约 ¥2,634,837.97。"
+          ],
+          [
+            "买房预算除了首付还需要预留哪些现金？",
+            "除首付款外，建议额外预留房屋总价 3%–5% 的契税、维修基金、中介费及至少 6 个月家庭刚性生活备用金。"
+          ],
+          [
+            "如果每月还有 2,000 元车贷，会影响多少买房额度？",
+            "在相同负债收入比下，每月少 2,000 元可用月供，按 3.2% 利率 30 年反推，大约会减少 46.25 万元的房贷额度。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "extra-200-a-month-on-300k-mortgage",
+      "tool": "prepayment",
+      "en": {
+        "title": "Extra $200/Month on a $300k Mortgage: Interest & Time Saved",
+        "h1": "Paying an Extra $200 a Month on a $300,000 Mortgage: How Much Do You Save?",
+        "crumbLabel": "Extra $200/Mo on $300k Loan",
+        "badge": "Accelerated Payoff Scenario · +$200/Month",
+        "subtitle": "See how adding just $200 in extra principal every month to a $300,000 30-year mortgage at 6.5% slashes years off your loan and saves six figures in interest.",
+        "description": "Adding $200/month to a $300,000 30-year mortgage at 6.5% clears the loan in 277 months (saving 83 months) and saves $103,448.79 in interest.",
+        "values": {
+          "remaining-balance": 300000,
+          "annual-rate": 6.5,
+          "remaining-years": 30,
+          "prepay-amount": 0,
+          "extra-monthly": 200
+        },
+        "highlights": [
+          "Payoff in 277 months (6 yrs 11 mos early)",
+          "$103,448.79 total interest saved",
+          "Monthly payment: $1,896.20 → $2,096.20"
+        ],
+        "scenarioTable": {
+          "title": "$300,000 Mortgage at 6.5%: Extra Monthly Principal Comparison ($0 to +$500/mo)",
+          "desc": "Baseline 30-year loan costs $1,896.20/month and $382,633.47 in total interest across 360 months.",
+          "headers": [
+            "Extra Monthly Principal",
+            "Total Monthly Payment",
+            "Payoff Timeline",
+            "Time Shaved Off",
+            "Lifetime Interest Saved"
+          ],
+          "rows": [
+            [
+              "$0/mo (Standard 30-Yr)",
+              "$1,896.20",
+              "360 months (30.0 yrs)",
+              "0 months",
+              "$0.00"
+            ],
+            [
+              "+$100/mo",
+              "$1,996.20",
+              "312 mos (26.0 yrs)",
+              "48 months",
+              "$60,994.79"
+            ],
+            [
+              "+$200/mo",
+              "$2,096.20",
+              "277 mos (23.1 yrs)",
+              "83 months",
+              "$103,448.79"
+            ],
+            [
+              "+$300/mo",
+              "$2,196.20",
+              "250 mos (20.8 yrs)",
+              "110 months",
+              "$135,115.17"
+            ],
+            [
+              "+$500/mo",
+              "$2,396.20",
+              "210 mos (17.5 yrs)",
+              "150 months",
+              "$179,759.08"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much interest does an extra $200 a month save on a $300,000 mortgage?",
+            "On a $300,000 30-year fixed loan at 6.5%, paying an extra $200 toward principal each month saves $103,448.79 in total interest over the life of the loan."
+          ],
+          [
+            "How many years early will I pay off a $300k mortgage by adding $200/month?",
+            "Your payoff drops from 360 months to 277 months—eliminating 83 months (6 years and 11 months) of mortgage payments."
+          ],
+          [
+            "Should I mark the extra $200 as 'principal only' with my mortgage servicer?",
+            "Yes. Always specify 'apply to principal curtailment' so your servicer deducts the $200 immediately from your loan balance rather than holding it toward next month's scheduled installment."
+          ],
+          [
+            "Is paying an extra $200/month better than making one extra payment a year?",
+            "One extra payment per year (biweekly schedule) on $1,896.20 equals ~$158/month extra. Paying a flat $200/month puts ~$42/month more toward principal and retires the balance ~18 months sooner."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "房贷100万每月多还1500元能省多少利息、提前几年还清？",
+        "h1": "100 万房贷（3.2% 利率）每月额外多还 1,500 元能省多少利息？",
+        "crumbLabel": "100万房贷月多还1500",
+        "badge": "加速还贷算例 · 每月定额多还",
+        "subtitle": "测算 100 万元 30 年房贷（年利率 3.2%）在原月供基础上每月额外多还 1,500 元本金后缩短的还款年限与累计节省利息。",
+        "description": "100万元30年房贷（年利率3.2%）在原月供4324.67元基础上每月多还1500元，结清期缩短至230月，累计省息¥217,981.24。",
+        "values": {
+          "remaining-balance": 1000000,
+          "annual-rate": 3.2,
+          "remaining-years": 30,
+          "prepay-amount": 0,
+          "extra-monthly": 1500
+        },
+        "highlights": [
+          "缩短至 230月 结清",
+          "少还 130月",
+          "累计节省总利息 ¥217,981.24"
+        ],
+        "scenarioTable": {
+          "title": "100 万元房贷（3.2% · 30年）每月额外多还本金省息对比表",
+          "desc": "基准 30 年等额本息原月供 4,324.67 元，原定 360 期总利息 556,880.71 元。",
+          "headers": [
+            "每月额外多还",
+            "合计每月支出",
+            "实际结清期数",
+            "缩短月数",
+            "累计节省总利息"
+          ],
+          "rows": [
+            [
+              "0 元（原定30年）",
+              "¥4,324.67",
+              "360 个月（30.0年）",
+              "0 个月",
+              "¥0.00"
+            ],
+            [
+              "+¥800/月",
+              "¥5,124.67",
+              "276 个月（23.0年）",
+              "84月",
+              "¥143,055.23"
+            ],
+            [
+              "+¥1,500/月",
+              "¥5,824.67",
+              "230 个月（19.2年）",
+              "130月",
+              "¥217,981.24"
+            ],
+            [
+              "+¥2,500/月",
+              "¥6,824.67",
+              "187 个月（15.6年）",
+              "173月",
+              "¥287,057.99"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "100 万房贷每月多还 1,500 元能提前多久结清？",
+            "按 3.2% 年利率测算，实际还款期数从 360 个月缩短至 230月，提前 130月（约 10.8 年）无债一身轻，累计省息 ¥217,981.24。"
+          ],
+          [
+            "国内银行如何实现“每月多还一笔”的效果？",
+            "若银行 App 暂不支持按月自动增额扣本金，可将每月结余的 1,500 元攒满半年或一年（如满 1.8 万元）在手机银行申请一次“部分提前还贷—保持月供缩短年限”，省息效果非常接近。"
+          ],
+          [
+            "还可以搭配一次性提前还款一起测算吗？",
+            "可以，在上方“提前还款金额”中填入一次性本金（如 100,000 元），计算器会同时叠加一次性减本与每月定额多还的双重省息效果。"
           ]
         ]
       }
@@ -156,7 +1783,7 @@
         "h1": "How Long Does It Take to Pay Off $10,000 at 24% APR?",
         "crumbLabel": "$10,000 Credit Card at 24% APR",
         "badge": "Worked Debt Scenario · Minimum Payment Trap",
-        "subtitle": "See why a $10,000 credit card balance at 24% APR lingers for decades on minimum payments—and test higher payment percentages live below.",
+        "subtitle": "See why a $10,000 credit card balance at 24% APR lingers for decades on minimum payments—and compare fixed monthly payoff plans below.",
         "description": "Paying a 3% minimum on $10,000 credit card debt at 24% APR takes 394 months and costs $19,555 in interest. Adjust your payment rate to see faster payoff.",
         "values": {
           "balance": 10000,
@@ -166,24 +1793,60 @@
         "highlights": [
           "394 months (32.8 years) at 3% minimum",
           "$19,554.77 in cumulative interest",
-          "First-month interest alone is $200.00"
+          "Fixed $300/mo clears in 56 mos"
         ],
+        "scenarioTable": {
+          "title": "$10,000 Credit Card at 24% APR: Minimum vs. Fixed Payment Comparison",
+          "desc": "Why locking in a flat dollar payment beats a shrinking 3% minimum payment dramatically.",
+          "headers": [
+            "Repayment Strategy",
+            "First-Month Payment",
+            "Months to Pay Off",
+            "Total Interest Paid"
+          ],
+          "rows": [
+            [
+              "3% Declining Minimum ($10 floor)",
+              "$300.00 (shrinks monthly)",
+              "394 months",
+              "$19,554.77"
+            ],
+            [
+              "6% Declining Minimum",
+              "$600.00 (shrinks monthly)",
+              "121 months",
+              "$4,954.75"
+            ],
+            [
+              "Fixed $300/Month Flat Payment",
+              "$300.00 (constant)",
+              "56 months",
+              "$6,644.17"
+            ],
+            [
+              "Fixed $450/Month Flat Payment",
+              "$450.00 (constant)",
+              "30 months",
+              "$3,357.98"
+            ]
+          ]
+        },
         "faqs": [
           [
             "How long does it take to pay off $10,000 on a credit card at 24% APR making 3% minimum payments?",
-            "With a 3% minimum payment of the opening balance (and a $10 floor) and zero new purchases, a $10,000 balance at 24% APR takes 394 months—nearly 33 years—and racks up $19,554.77 in interest on top of the original $10,000 principal."
+            "With a 3% minimum payment of the opening balance (and a $10 floor) and zero new purchases, a $10,000 balance at 24% APR takes 394 months—nearly 33 years—and racks up $19,554.77 in interest."
           ],
           [
             "Why does a 2% minimum payment fail to clear $10,000 at 24% APR?",
-            "At 24% APR, monthly periodic interest is 2% of the balance ($200 in month one). A 2% minimum payment merely covers the monthly interest without reducing principal, trapping the balance indefinitely. Test 2% vs. 6% in the form above."
+            "At 24% APR, monthly periodic interest is 2% of the balance ($200 in month one). A 2% minimum payment merely covers the monthly interest without reducing principal."
           ],
           [
-            "How much faster do I pay off $10,000 at 24% APR if I raise payments to 6% of the balance?",
-            "Doubling the payment ratio from 3% to 6% ($600 in month one, declining over time) cuts the payoff timeline from 394 months down to 121 months and slashes total interest from $19,554.77 to $4,954.75—saving $14,600.02."
+            "How fast does a fixed $300/month payment clear $10,000 at 24% APR?",
+            "Holding your payment steady at $300 every month (instead of letting the 3% minimum shrink as your balance drops) pays off $10,000 in just 56 months and cuts total interest to $6,644.17—saving over $11,900."
           ],
           [
             "What is the fastest way to eliminate $10,000 in 24% APR credit card debt?",
-            "Lock in a fixed monthly dollar payment rather than letting your payment shrink as the balance drops, or transfer the balance to a lower-APR consolidation loan or 0% intro APR balance transfer card while halting new card charges."
+            "Commit to a fixed monthly payment above $300–$450, or move the balance to a 0% intro APR balance transfer card or lower-rate consolidation loan while halting new card purchases."
           ]
         ]
       },
@@ -202,8 +1865,38 @@
         "highlights": [
           "5%最低比例需 179 个月（近15年）还清",
           "累计多付利息 21,382.42 元",
-          "首月利息即达 750 元"
+          "固定月还2500元仅需24个月结清"
         ],
+        "scenarioTable": {
+          "title": "信用卡欠款 5 万元（18%年利率）：最低还款 vs 固定月还对比",
+          "desc": "对比递减式百分比最低还款与每月固定金额还款的结清周期差异。",
+          "headers": [
+            "还款策略",
+            "首月还款额",
+            "结清所需月数",
+            "累计支付总利息"
+          ],
+          "rows": [
+            [
+              "5% 递减最低还款（10元下限）",
+              "¥2,500.00（逐月递减）",
+              "179 个月",
+              "¥21,382.42"
+            ],
+            [
+              "10% 递减比例还款",
+              "¥5,000.00（逐月递减）",
+              "81 个月",
+              "¥8,815.04"
+            ],
+            [
+              "每月固定还 2,500 元",
+              "¥2,500.00（固定不变）",
+              "24 个月",
+              "¥9,891.34"
+            ]
+          ]
+        },
         "faqs": [
           [
             "信用卡欠款 5 万元、年化 18%，每月只还 5% 最低额要多久还清？",
@@ -211,11 +1904,1513 @@
           ],
           [
             "如果把每月还款比例从 5% 提高到 10%，能少付多少利息？",
-            "若按 10% 比例还款（首月还 5,000 元），结清时间可从 179 个月大幅缩短至 81 个月，累计利息降至 8,815.04 元，直接省下 12,567.38 元利息。您可以在上方输入框改为 10 立即核对。"
+            "若按 10% 比例还款（首月还 5,000 元），结清时间可从 179 个月大幅缩短至 81 个月，累计利息降至 8,815.04 元，直接省下 12,567.38 元利息。"
           ],
           [
-            "为什么最低还款越到后面还得越慢？",
-            "因为按固定百分比计算的最低还款额会随着本金下降而逐月变小，导致中后期每月只还几百甚至几十元，大量时间被利息拖长；改成每月固定金额还款可成倍加快结清速度。"
+            "为什么同样首月出 2,500 元，固定月还比 5% 最低还款快这么多？",
+            "因为 5% 最低还款额会随着余额减少而逐月变小；若坚持每月固定还 2,500 元，仅需 24 个月即可彻底结清，总利息仅 ¥9,891.34。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "pay-off-5000-credit-card-debt-at-22-apr",
+      "tool": "credit-card-minimum",
+      "en": {
+        "title": "Pay Off $5,000 Credit Card Debt at 22% APR (Payoff Time)",
+        "h1": "How Long to Pay Off $5,000 Credit Card Debt at 22% APR?",
+        "crumbLabel": "$5,000 Credit Card at 22% APR",
+        "badge": "Credit Payoff Scenario · $5,000 Balance",
+        "subtitle": "Compare how long a $5,000 credit card balance at 22% APR takes to clear on 3% minimum payments versus paying a flat $200 or $300 every month.",
+        "description": "Paying a 3% minimum on $5,000 credit card debt at 22% APR takes 283 months and $7,519.87 in interest—vs 34 months at $200/mo fixed.",
+        "values": {
+          "balance": 5000,
+          "annual-rate": 22,
+          "minimum-rate": 3
+        },
+        "highlights": [
+          "3% minimum: 283 mos ($7,519.87 interest)",
+          "Fixed $200/mo: 34 mos ($1,749.88 interest)",
+          "Fixed $300/mo: 21 mos ($1,021.60 interest)"
+        ],
+        "scenarioTable": {
+          "title": "$5,000 Credit Card Debt at 22% APR: Minimum vs. $200/mo vs. $300/mo",
+          "desc": "Assumes no new card purchases and monthly periodic interest at 22% ÷ 12 (1.833%/month).",
+          "headers": [
+            "Monthly Payment Plan",
+            "Month-1 Payment",
+            "Payoff Time",
+            "Total Interest",
+            "Interest Saved vs. Minimum"
+          ],
+          "rows": [
+            [
+              "3% Minimum Payment ($10 floor)",
+              "$150.00 (declining)",
+              "283 months",
+              "$7,519.87",
+              "Baseline"
+            ],
+            [
+              "Fixed $150/Month",
+              "$150.00 (flat)",
+              "52 months",
+              "$2,798.05",
+              "$3,681.83"
+            ],
+            [
+              "Fixed $200/Month",
+              "$200.00 (flat)",
+              "34 months",
+              "$1,749.88",
+              "$4,730.00"
+            ],
+            [
+              "Fixed $300/Month",
+              "$300.00 (flat)",
+              "21 months",
+              "$1,021.60",
+              "$5,458.28"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How long will it take to pay off $5,000 at 22% APR making minimum payments?",
+            "At a 3% minimum payment of the opening balance ($10 floor), clearing $5,000 at 22% APR takes 283 months (over 23.6 years) and costs $7,519.87 in interest."
+          ],
+          [
+            "How fast can I pay off $5,000 at 22% APR if I pay $200 a month?",
+            "Paying a flat $200 every month clears $5,000 in 34 months (2.75 years) with $1,749.88 in total interest—saving over $4,700 compared to minimum payments."
+          ],
+          [
+            "What if I raise my payment to $300 a month on $5,000?",
+            "At $300/month flat, you eliminate the $5,000 balance in just 21 months and pay only $1,021.60 in total interest."
+          ],
+          [
+            "How much interest does $5,000 at 22% APR charge in the first month?",
+            "In month one, $5,000 × (22% ÷ 12) adds $91.67 in interest—eating up more than 61% of a $150 initial minimum payment."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "信用卡欠款2万只还最低还款多久还清（对比月还1000元）",
+        "h1": "信用卡欠款 2 万元（18% 年化）按最低还款多久能还清？",
+        "crumbLabel": "2万卡债还款对比",
+        "badge": "小额卡债算例 · 最低还款对比",
+        "subtitle": "对比 2 万元信用卡账单在 18% 年利率下按 5% 最低比例还款与每月固定还 1,000 / 1,500 元的结清月数及利息差额。",
+        "description": "信用卡欠款2万元、年利率18%，按5%最低比例还款需154个月且总利息¥8,525.27；若改为每月固定还1000元仅需24个月。",
+        "values": {
+          "balance": 20000,
+          "annual-rate": 18,
+          "minimum-rate": 5
+        },
+        "highlights": [
+          "5%最低还款：154 个月结清",
+          "固定月还1000元：24 个月结清",
+          "改固定月还可省息超 4,700 元"
+        ],
+        "scenarioTable": {
+          "title": "信用卡欠款 2 万元（18%年化）不同月还款策略对比表",
+          "desc": "停止新增消费条件下，递减最低还款与固定月还款总额对比。",
+          "headers": [
+            "还款方案",
+            "首月还款",
+            "结清月数",
+            "累计总利息"
+          ],
+          "rows": [
+            [
+              "5% 递减最低还款",
+              "¥1,000.00（逐月递减）",
+              "154 个月",
+              "¥8,525.27"
+            ],
+            [
+              "每月固定还 1,000 元",
+              "¥1,000.00（固定）",
+              "24 个月",
+              "¥3,956.54"
+            ],
+            [
+              "每月固定还 1,500 元",
+              "¥1,500.00（固定）",
+              "15 个月",
+              "¥2,481.43"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "2 万元信用卡欠款首月利息是多少？",
+            "按 18% 年化（月利率 1.5%）计算，首月利息为 20,000 × 1.5% = 300 元。"
+          ],
+          [
+            "只还 5% 最低额为什么要 129 个月这么久？",
+            "因为余额降到几千元后，5% 最低还款额只有几十到几百元，拉长了尾部周期，累计利息达 ¥8,525.27。"
+          ],
+          [
+            "每月坚持固定还 1,000 元多久能还完？",
+            "每月固定还 1,000 元只需 24 个月即可还清，累计利息仅 ¥3,956.54。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "pay-off-15000-credit-card-debt-at-24-apr",
+      "tool": "credit-card-minimum",
+      "en": {
+        "title": "Pay Off $15,000 Credit Card Debt at 24% APR (Timeline)",
+        "h1": "How Long to Pay Off $15,000 Credit Card Debt at 24% APR?",
+        "crumbLabel": "$15,000 Credit Card at 24% APR",
+        "badge": "High-Balance Debt Scenario · $15,000 @ 24%",
+        "subtitle": "Calculate total months and cumulative interest on $15,000 in 24% APR credit card debt—and compare 3% minimum payments against a fixed $500/month payoff plan.",
+        "description": "On $15,000 credit card debt at 24% APR, 3% minimum payments take 435 months and $29,554.78 interest—vs 47 months at $500/mo fixed.",
+        "values": {
+          "balance": 15000,
+          "annual-rate": 24,
+          "minimum-rate": 3
+        },
+        "highlights": [
+          "3% minimum: 435 mos ($29,554.78 interest)",
+          "Fixed $500/mo: 47 mos ($8,136.56 interest)",
+          "First-month interest charge: $300.00"
+        ],
+        "scenarioTable": {
+          "title": "$15,000 Credit Card Debt at 24% APR: Minimum vs. Fixed $500/Month",
+          "desc": "Comparing declining percentage minimums against fixed monthly payments and a 10% consolidation loan.",
+          "headers": [
+            "Payoff Approach",
+            "Monthly Outflow",
+            "Months to Debt-Free",
+            "Total Interest Cost"
+          ],
+          "rows": [
+            [
+              "3% Declining Minimum (24% APR)",
+              "$450 mo 1 (declining)",
+              "435 months (36.1 yrs)",
+              "$29,554.78"
+            ],
+            [
+              "Fixed $500/Month @ 24% APR",
+              "$500.00/mo flat",
+              "47 months (3.8 yrs)",
+              "$8,136.56"
+            ],
+            [
+              "Fixed $750/Month @ 24% APR",
+              "$750.00/mo flat",
+              "26 months (2.2 yrs)",
+              "$4,348.09"
+            ],
+            [
+              "36-Month Consolidation Loan @ 10% APR",
+              "$484.01/mo",
+              "36 months (3.0 yrs)",
+              "$2,424.28"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How long does it take to pay off $15,000 at 24% APR with minimum payments?",
+            "Making a 3% minimum payment of the opening balance ($450 in month one, shrinking each month) takes 435 months—over 36 years—and costs $29,554.78 in interest."
+          ],
+          [
+            "How fast will $500 a month pay off $15,000 at 24% APR?",
+            "A fixed $500 monthly payment clears $15,000 at 24% APR in 47 months and drops total interest from $29,554.78 down to $8,136.56—saving over $21,900."
+          ],
+          [
+            "How much monthly payment is just going to interest on $15,000 at 24% APR?",
+            "In month one, $15,000 × (24% ÷ 12) = $300.00 goes straight to interest before a single dollar reduces your principal."
+          ],
+          [
+            "Should I consolidate $15,000 of 24% APR credit card debt?",
+            "Replacing a 24% revolving balance with a 36-month fixed personal loan at 10% APR requires $484.01/month and caps total interest at $2,424.28."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "信用卡欠款10万最低还款多久还清（对比固定月还4000元）",
+        "h1": "信用卡欠款 10 万元（18% 年化）只还最低额要还多少年？",
+        "crumbLabel": "10万卡债结清测算",
+        "badge": "大额卡债算例 · 减债方案对比",
+        "subtitle": "测算 10 万元循环卡债在 18% 年利率下只还 5% 最低额的长期利息代价，并对比固定月还 4,000 元及低息置换方案。",
+        "description": "信用卡欠款10万元、年利率18%，只按5%最低比例还款需199个月且总利息达¥42,810.99；改按每月固定还4000元仅需32个月。",
+        "values": {
+          "balance": 100000,
+          "annual-rate": 18,
+          "minimum-rate": 5
+        },
+        "highlights": [
+          "5%最低还款：199 个月（总利息 ¥42,810.99）",
+          "固定月还4000元：32 个月结清",
+          "首月纯利息支出即达 1,500 元"
+        ],
+        "scenarioTable": {
+          "title": "10 万元卡债（18%年利率）不同还款策略总利息对比",
+          "desc": "对比 5% 递减最低还款、每月固定还款与低息贷款置换。",
+          "headers": [
+            "还款方案",
+            "月支出",
+            "还清耗时",
+            "累计总利息"
+          ],
+          "rows": [
+            [
+              "5% 递减最低还款",
+              "首月 ¥5,000（递减）",
+              "199 个月",
+              "¥42,810.99"
+            ],
+            [
+              "每月固定还 4,000 元",
+              "¥4,000.00（固定）",
+              "32 个月",
+              "¥26,279.28"
+            ],
+            [
+              "每月固定还 6,000 元",
+              "¥6,000.00（固定）",
+              "20 个月",
+              "¥15,943.50"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "欠款 10 万元、18% 年化，首月产生多少利息？",
+            "首月利息为 100,000 × (18% ÷ 12) = 1,500 元。"
+          ],
+          [
+            "为什么一直按 5% 最低还款累计利息会超过 4.3 万元？",
+            "因为递减比例让中后期每月还款额大幅缩水，整整拖延至 199 个月才结清，累计利息达 ¥42,810.99。"
+          ],
+          [
+            "改用每月固定还 4,000 元能省多少？",
+            "仅需 32 个月即可还清全部本息，总利息降至 ¥26,279.28，节省利息超 1.44 万元。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "interest-on-8000-credit-card-at-25-apr",
+      "tool": "credit-card-interest",
+      "en": {
+        "title": "Interest on $8,000 Credit Card at 25% APR (Monthly & Yearly)",
+        "h1": "How Much Interest Is $8,000 on a Credit Card at 25% APR?",
+        "crumbLabel": "$8,000 Balance at 25% APR",
+        "badge": "APR Cost Scenario · $8,000 @ 25%",
+        "subtitle": "See the exact daily, 30-day, first-month, and 12-month compounding interest charges on an $8,000 credit card balance at 25% APR.",
+        "description": "An $8,000 credit card balance at 25% APR charges $166.67 in month one ($164.38 per 30 days) and compounds to $2,245.85 over 12 unpaid months.",
+        "values": {
+          "balance": 8000,
+          "annual-rate": 25,
+          "months": 12
+        },
+        "highlights": [
+          "First month (APR÷12): $166.67",
+          "30-day daily-rate charge: $164.38",
+          "12-month unpaid interest: $2,245.85"
+        ],
+        "scenarioTable": {
+          "title": "$8,000 Credit Card Interest Loss by APR (25% vs. 18% vs. 0% Intro Transfer)",
+          "desc": "Comparing monthly and 12-month interest burn on an $8,000 carried balance.",
+          "headers": [
+            "Card APR Tier",
+            "Daily Interest (APR÷365)",
+            "First-Month Interest",
+            "12-Month Compounded Interest"
+          ],
+          "rows": [
+            [
+              "0% Intro Balance Transfer (3% fee)",
+              "$0.00/day",
+              "$0.00 (+$240 one-time fee)",
+              "$240.00 transfer fee only"
+            ],
+            [
+              "18.00% Credit Union Card",
+              "$3.95/day",
+              "$120.00",
+              "$1,564.95"
+            ],
+            [
+              "25.00% Rewards Card (Baseline)",
+              "$5.48/day",
+              "$166.67",
+              "$2,245.85"
+            ],
+            [
+              "29.99% Penalty / Store APR",
+              "$6.57/day",
+              "$199.93",
+              "$2,758.06"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much interest is $8,000 on a credit card at 25% APR per month?",
+            "Using the monthly periodic rate (25% ÷ 12 = 2.0833%), an $8,000 balance accrues $166.67 in interest in the first month (or $164.38 over a 30-day cycle using the daily periodic rate of 0.0685%/day without daily compounding)."
+          ],
+          [
+            "How much is 25% APR on $8,000 per day?",
+            "Dividing 25% by 365 days gives a daily periodic rate of 0.06849%, which costs $5.48 in interest every single day you carry an $8,000 balance."
+          ],
+          [
+            "How much interest builds up on $8,000 at 25% APR over a year?",
+            "If left unpaid with monthly compounding for 12 months, $8,000 grows to $10,245.85—adding $2,245.85 in pure interest (an effective annual yield of 28.07%)."
+          ],
+          [
+            "Is a 0% APR balance transfer worth a 3% fee on $8,000?",
+            "A 3% balance transfer fee on $8,000 costs $240 once—which breaks even in less than 45 days compared to paying $166.67/month in interest at 25% APR."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "信用卡欠款5万日息万五（年化18.25%）一个月和一年多少利息",
+        "h1": "信用卡欠款 5 万元按万五日息（18.25%）一个月和一年多少利息？",
+        "crumbLabel": "5万卡债月息与年息",
+        "badge": "信用卡计息算例 · 万五日息拆解",
+        "subtitle": "精准测算 5 万元信用卡账单在日利率万分之五（年化 18.25%）下的每日利息、30 天账单利息与 12 个月复利滚动总成本。",
+        "description": "信用卡欠款5万元按年化18.25%（日息万五）计算，每天利息25元，30天利息¥750.00，若滚动12个月未还累计复利利息高达¥9,928.32。",
+        "values": {
+          "balance": 50000,
+          "annual-rate": 18.25,
+          "months": 12
+        },
+        "highlights": [
+          "每日利息 25.00 元（万分之五）",
+          "30天计息 ¥750.00",
+          "滚动12个月累计利息 ¥9,928.32"
+        ],
+        "scenarioTable": {
+          "title": "5 万元欠款在不同年化利率下的月利息与一年滚动利息对比",
+          "desc": "直观对比信用卡透支利率（18.25%）与常规低息消费信贷的成本差距。",
+          "headers": [
+            "利率档位",
+            "每日利息",
+            "首月利息（APR÷12）",
+            "12个月滚动累计利息"
+          ],
+          "rows": [
+            [
+              "低息消费贷 4.50%",
+              "¥6.16",
+              "¥187.50",
+              "¥2,296.99"
+            ],
+            [
+              "优惠账单利率 12.00%",
+              "¥16.44",
+              "¥500.00",
+              "¥6,341.25"
+            ],
+            [
+              "标准透支万五 18.25%（基准）",
+              "¥25.00",
+              "¥760.42",
+              "¥9,928.32"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "信用卡欠 5 万按日息万五算，一天和一个月要付多少利息？",
+            "50,000 × 0.05% = 每天 25 元；30 天不复利单利为 ¥750.00，按年化 18.25% ÷ 12 折算首月利息为 ¥760.42。"
+          ],
+          [
+            "如果拖欠一年不还，利息为什么不止 9,125 元？",
+            "因为未还利息会按月计入本金继续滚动复利，12 个月后本息合计达 ¥59,928.32，实际产生利息 ¥9,928.32。"
+          ],
+          [
+            "如何避免信用卡全额罚息？",
+            "尽量在免息还款日前全额结清；若短期周转困难，优先对比低息固定利率置换方案，避免触发账单全额计息。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "emergency-fund-for-4000-monthly-expenses",
+      "tool": "emergency-fund",
+      "en": {
+        "title": "Emergency Fund for $4,000 Monthly Expenses (3–9 Months)",
+        "h1": "How Much Emergency Fund Do I Need on $4,000 Monthly Expenses?",
+        "crumbLabel": "$4,000/Mo Emergency Fund",
+        "badge": "Cash Reserve Scenario · $4,000/Mo Bills",
+        "subtitle": "Calculate your exact 3-, 6-, and 9-month emergency fund targets for $4,000 in essential monthly bills—and see how fast monthly deposits close your gap.",
+        "description": "With $4,000 in essential monthly expenses, you need $12,000 for 3 months, $24,000.00 for 6 months, or $36,000 for 9 months of emergency runway.",
+        "values": {
+          "monthly-expense": 4000,
+          "months-covered": 6,
+          "current-fund": 6000,
+          "monthly-save": 750
+        },
+        "highlights": [
+          "3-Month Starter Reserve: $12,000",
+          "6-Month Standard Target: $24,000.00",
+          "9-Month Extended Buffer: $36,000"
+        ],
+        "scenarioTable": {
+          "title": "Emergency Fund Tiers for $4,000/Month Essential Expenses",
+          "desc": "Target reserve amounts, annual HYSA yield at 4.25% APY, and months to build from $6,000 saved at $750/month.",
+          "headers": [
+            "Coverage Tier",
+            "Target Balance",
+            "Gap From $6,000",
+            "Months at $750/mo",
+            "Annual HYSA Interest (4.25%)"
+          ],
+          "rows": [
+            [
+              "3 Months (Dual-Income Starter)",
+              "$12,000.00",
+              "$6,000.00",
+              "8 months",
+              "$510.00/yr"
+            ],
+            [
+              "6 Months (Standard Household)",
+              "$24,000.00",
+              "$18,000.00",
+              "24 months",
+              "$1,020.00/yr"
+            ],
+            [
+              "9 Months (Single-Earner / Variable Pay)",
+              "$36,000.00",
+              "$30,000.00",
+              "40 months",
+              "$1,530.00/yr"
+            ],
+            [
+              "12 Months (Self-Employed / Contractor)",
+              "$48,000.00",
+              "$42,000.00",
+              "56 months",
+              "$2,040.00/yr"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "Is $24,000 enough emergency fund for $4,000 in monthly expenses?",
+            "Yes—$24,000 covers 6 full months of $4,000 essential bills (housing, utilities, groceries, insurance, and minimum debt payments), the standard benchmark for single-income or salaried households."
+          ],
+          [
+            "When is a 3-month ($12,000) reserve sufficient vs. 9 months ($36,000)?",
+            "A 3-month ($12,000) target often suffices for dual-income households with stable W-2 jobs and low debt, whereas freelancers, commission earners, or sole breadwinners benefit from 9–12 months ($36,000–$48,000)."
+          ],
+          [
+            "Where should I keep a $24,000 emergency fund?",
+            "Store emergency cash in a liquid, FDIC-insured High-Yield Savings Account (HYSA) or government money market fund—at 4.25% APY, a $24,000 reserve earns ~$1,020/year without stock-market drawdown risk."
+          ],
+          [
+            "Should discretionary spending count toward the $4,000 monthly figure?",
+            "No. Base your emergency fund strictly on bare-bones survival bills you could not pause during a job loss."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "每月刚性支出8000元要存多少紧急备用金（3/6/9月）",
+        "h1": "家庭月必要开支 8,000 元，需要准备多少紧急备用金？",
+        "crumbLabel": "月支出8000元备用金",
+        "badge": "家庭备用金算例 · 3/6/9个月阶梯",
+        "subtitle": "按每月 8,000 元刚性生活账单测算 3 个月、6 个月与 9 个月安全备用金目标及储蓄补齐周期。",
+        "description": "每月刚性开支8000元时，3个月基础备用金需2.4万元，6个月标准备用金需¥48,000.00，9个月增强储备需7.2万元。支持在线测算补齐月数。",
+        "values": {
+          "monthly-expense": 8000,
+          "months-covered": 6,
+          "current-fund": 15000,
+          "monthly-save": 3000
+        },
+        "highlights": [
+          "3个月起步线：¥24,000",
+          "6个月标准线：¥48,000.00",
+          "9个月充裕线：¥72,000"
+        ],
+        "scenarioTable": {
+          "title": "每月 8,000 元刚性支出下的四档应急备用金目标表",
+          "desc": "假设现有备用金 15,000 元、每月定额存入 3,000 元。",
+          "headers": [
+            "保障档位",
+            "目标备用金",
+            "当前缺口",
+            "按月存3000元补齐时间",
+            "适用家庭类型"
+          ],
+          "rows": [
+            [
+              "3 个月基础保障",
+              "¥24,000.00",
+              "¥9,000.00",
+              "3 个月",
+              "双职工稳定收入家庭"
+            ],
+            [
+              "6 个月标准保障",
+              "¥48,000.00",
+              "¥33,000.00",
+              "11 个月",
+              "有房贷或育儿支出家庭"
+            ],
+            [
+              "9 个月增强保障",
+              "¥72,000.00",
+              "¥57,000.00",
+              "19 个月",
+              "单收入支柱或绩效浮动岗位"
+            ],
+            [
+              "12 个月高安全垫",
+              "¥96,000.00",
+              "¥81,000.00",
+              "27 个月",
+              "自由职业与个体创业者"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "每月开支 8,000 元，存够 4.8 万元备用金够用吗？",
+            "4.8 万元可覆盖整整 6 个月的房贷/房租、饮食、水电与基础医保，符合绝大多数家庭的标准安全垫要求。"
+          ],
+          [
+            "紧急备用金应该放在哪里？",
+            "应单独存放在支持 T+0 或 T+1 快速赎回的货币基金、银行零钱理财或高流动性活期专户，切忌投入股票或长封闭期定期。"
+          ],
+          [
+            "计算 8,000 元月支出时要算旅游和购物预算吗？",
+            "不需要，紧急备用金仅核算失业或突发状况下仍必须刚性支付的衣食住行与固定月供。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "emergency-fund-for-6000-monthly-expenses",
+      "tool": "emergency-fund",
+      "en": {
+        "title": "Emergency Fund for $6,000 Monthly Expenses (3–12 Months)",
+        "h1": "How Much Emergency Fund Do I Need on $6,000 Monthly Expenses?",
+        "crumbLabel": "$6,000/Mo Emergency Fund",
+        "badge": "Family Reserve Scenario · $6,000/Mo Bills",
+        "subtitle": "Determine whether your household needs $18,000 (3 months), $36,000 (6 months), or $72,000 (12 months) to protect $6,000 in monthly living and mortgage bills.",
+        "description": "For $6,000 in monthly family bills, a 3-month reserve is $18,000, a 6-month target is $36,000, and a 12-month cushion is $72,000. Model your timeline live.",
+        "values": {
+          "monthly-expense": 6000,
+          "months-covered": 6,
+          "current-fund": 12000,
+          "monthly-save": 1000
+        },
+        "highlights": [
+          "3-Month Reserve: $18,000",
+          "6-Month Standard Target: $36,000.00",
+          "12-Month Full-Year Runway: $72,000"
+        ],
+        "scenarioTable": {
+          "title": "Emergency Fund Benchmarks for $6,000/Month Household Expenses",
+          "desc": "Comparing 3-, 6-, 9-, and 12-month targets starting from $12,000 saved at $1,000/month.",
+          "headers": [
+            "Runway Months",
+            "Reserve Goal",
+            "Shortfall From $12k",
+            "Time at $1,000/mo",
+            "Annual HYSA Yield @ 4.25%"
+          ],
+          "rows": [
+            [
+              "3 Months",
+              "$18,000.00",
+              "$6,000.00",
+              "6 months",
+              "$765.00/yr"
+            ],
+            [
+              "6 Months (Recommended)",
+              "$36,000.00",
+              "$24,000.00",
+              "24 months",
+              "$1,530.00/yr"
+            ],
+            [
+              "9 Months",
+              "$54,000.00",
+              "$42,000.00",
+              "42 months",
+              "$2,295.00/yr"
+            ],
+            [
+              "12 Months",
+              "$72,000.00",
+              "$60,000.00",
+              "60 months",
+              "$3,060.00/yr"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much emergency fund should a family with $6,000/month expenses hold?",
+            "Most financial planners recommend 6 months ($36,000) for families carrying a mortgage and dependents, or 9–12 months ($54,000–$72,000) if household income relies on one primary earner or business owner."
+          ],
+          [
+            "How much interest does a $36,000 or $72,000 emergency fund earn in a HYSA?",
+            "In a High-Yield Savings Account paying 4.25% APY, $36,000 generates ~$1,530/year (~$127.50/month) and $72,000 generates ~$3,060/year (~$255/month) in passive interest."
+          ],
+          [
+            "How long does it take to build a $36,000 emergency fund from $12,000?",
+            "Saving $1,000/month closes the $24,000 gap in 24 months (or slightly sooner once monthly HYSA interest compounds inside the account)."
+          ],
+          [
+            "Should I pay off 22%+ credit card debt before building from 3 months ($18k) to 6 months ($36k)?",
+            "Yes—once you have a $6,000–$18,000 starter buffer so unexpected bills don't go back onto credit cards, retiring 20%+ APR revolving debt delivers a guaranteed return far above savings APYs."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "家庭月刚性开支1.5万要存多少紧急备用金（3/6/12月）",
+        "h1": "家庭每月刚性支出 15,000 元，备用金存多少才安全？",
+        "crumbLabel": "月支出1.5万备用金",
+        "badge": "核心家庭储备算例 · 9万–18万安全垫",
+        "subtitle": "针对有房贷、育儿及赡养支出的家庭（月均刚性开支 1.5 万元），测算 3 / 6 / 12 个月应急资金池目标与存钱达标进度。",
+        "description": "家庭每月刚性支出1.5万元时，3个月应急储备为4.5万元，6个月标准储备为¥90,000.00，12个月全周期储备为18万元。支持在线调整月存金额。",
+        "values": {
+          "monthly-expense": 15000,
+          "months-covered": 6,
+          "current-fund": 30000,
+          "monthly-save": 5000
+        },
+        "highlights": [
+          "3个月底线储备：¥45,000",
+          "6个月标准储备：¥90,000.00",
+          "12个月全周期储备：¥180,000"
+        ],
+        "scenarioTable": {
+          "title": "每月 15,000 元刚性开支家庭应急金分档对照表",
+          "desc": "按现有存款 30,000 元、每月专项储蓄 5,000 元测算补齐周期。",
+          "headers": [
+            "覆盖月数",
+            "目标备用金规模",
+            "距目标缺口",
+            "月存5000元达标时间"
+          ],
+          "rows": [
+            [
+              "3 个月（起步安全线）",
+              "¥45,000.00",
+              "¥15,000.00",
+              "3 个月"
+            ],
+            [
+              "6 个月（标准家庭推荐）",
+              "¥90,000.00",
+              "¥60,000.00",
+              "12 个月"
+            ],
+            [
+              "9 个月（单支柱家庭）",
+              "¥135,000.00",
+              "¥105,000.00",
+              "21 个月"
+            ],
+            [
+              "12 个月（创业/高管换岗缓冲）",
+              "¥180,000.00",
+              "¥150,000.00",
+              "30 个月"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "每月固定开支 1.5 万，为什么至少建议存够 9 万元（6 个月）？",
+            "中高收入岗位一旦面临行业调整或换岗，平均求职周期通常在 3–6 个月，9 万元专款专用可确保房贷与孩子教育不断档。"
+          ],
+          [
+            "18 万元（12 个月）备用金会不会造成资金闲置？",
+            "可将前 3 个月（4.5 万）放在随时可取的货币基金，后 6–9 个月放在 7 天/30 天滚动短债或大额可转让存单中兼顾流动性与收益。"
+          ],
+          [
+            "已有 3 万备用金、每月存 5,000 元多久能攒够 9 万？",
+            "缺口 6 万元按每月存 5,000 元计算，12个月（1 年）即可补齐。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "investing-500-a-month-at-8-percent-for-20-years",
+      "tool": "sip-compound",
+      "en": {
+        "title": "Investing $500 a Month at 8% for 20 Years ($296k Value)",
+        "h1": "Investing $500 a Month at 8% for 20 Years: Total Growth Breakdown",
+        "crumbLabel": "$500/Mo at 8% for 20 Years",
+        "badge": "Compound Growth Scenario · $500/Month",
+        "subtitle": "See how $500 invested at the start of every month for 20 years compounds at an 8% annual return—and compare 6%, 8%, and 10% market return assumptions.",
+        "description": "Investing $500/month at 8% compounded monthly for 20 years grows $120,000 in contributions into $296,473.61 ($176,473.61 in compound gains).",
+        "values": {
+          "periodic-invest": 500,
+          "frequency": "monthly",
+          "annual-rate": 8,
+          "years": 20,
+          "starting-balance": 0
+        },
+        "highlights": [
+          "Ending Balance: $296,473.61",
+          "Your Deposits: $120,000.00 (40.5%)",
+          "Compound Growth: $176,473.61 (59.5%)"
+        ],
+        "scenarioTable": {
+          "title": "$500/Month Over 20 Years: 6% vs. 8% vs. 10% Return Comparison",
+          "desc": "Beginning-of-month $500 deposits (240 months = $120,000 total out-of-pocket contributions).",
+          "headers": [
+            "Assumed Annual Return",
+            "Total Contributed",
+            "Compound Investment Gain",
+            "20-Year Ending Value",
+            "Gain Share"
+          ],
+          "rows": [
+            [
+              "6.0% Annualized",
+              "$120,000.00",
+              "$112,175.55",
+              "$232,175.55",
+              "48.31%"
+            ],
+            [
+              "7.0% Annualized",
+              "$120,000.00",
+              "$141,982.70",
+              "$261,982.70",
+              "54.20%"
+            ],
+            [
+              "8.0% Annualized",
+              "$120,000.00",
+              "$176,473.61",
+              "$296,473.61",
+              "59.52%"
+            ],
+            [
+              "9.0% Annualized",
+              "$120,000.00",
+              "$216,448.01",
+              "$336,448.01",
+              "64.33%"
+            ],
+            [
+              "10.0% Annualized",
+              "$120,000.00",
+              "$262,848.45",
+              "$382,848.45",
+              "68.66%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much is $500 a month for 20 years at 8% interest?",
+            "Investing $500 at the start of each month for 20 years at 8% compounded monthly grows to $296,473.61. Only $120,000 comes from your deposits, while $176,473.61 (59.52%) comes from compounding."
+          ],
+          [
+            "What if my return averages 6% or 10% instead of 8%?",
+            "Over 20 years on $500/month, a conservative 6% return finishes at $232,175.55, whereas a 10% annualized return reaches $382,848.45."
+          ],
+          [
+            "What happens if I keep investing $500/month at 8% for 30 years instead of 20?",
+            "Adding 10 more years (30 years total, $180,000 contributed) more than doubles your portfolio from $296,473.61 to $750,147.59."
+          ],
+          [
+            "Is 8% a realistic long-term return assumption?",
+            "Broad U.S. equity index funds (such as the S&P 500) have historically averaged roughly 9%–10% nominal annualized returns before inflation, or ~6.5%–7.5% in inflation-adjusted real terms."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "每月定投3000元8%年化坚持20年能攒多少钱？",
+        "h1": "每月定投 3,000 元、年化 8% 复利 20 年期末总资产有多少？",
+        "crumbLabel": "月定投3000元20年复利",
+        "badge": "长期定投算例 · 20年复利效应",
+        "subtitle": "拆解每月初定投 3,000 元连续 20 年在 6%、8%、10% 年化收益率下的累计本金与复利增值占比。",
+        "description": "每月初定投3000元坚持20年（累计本金72万元），在8%年化复利下期末总资产可达¥1,778,841.66，其中复利投资收益高达¥1,058,841.66。",
+        "values": {
+          "periodic-invest": 3000,
+          "frequency": "monthly",
+          "annual-rate": 8,
+          "years": 20,
+          "starting-balance": 0
+        },
+        "highlights": [
+          "期末预计总值 ¥1,778,841.66",
+          "累计投入本金 ¥720,000.00",
+          "纯复利增值 ¥1,058,841.66（占59.5%）"
+        ],
+        "scenarioTable": {
+          "title": "每月定投 3,000 元坚持 20 年：6% / 8% / 10% 收益率终值对比",
+          "desc": "共 240 期定投，累计本金固定为 720,000 元。",
+          "headers": [
+            "预期年化收益率",
+            "累计投入本金",
+            "复利投资收益",
+            "20年期末总资产",
+            "收益占比"
+          ],
+          "rows": [
+            [
+              "年化 6.0%",
+              "¥720,000.00",
+              "¥673,053.30",
+              "¥1,393,053.30",
+              "48.31%"
+            ],
+            [
+              "年化 8.0%",
+              "¥720,000.00",
+              "¥1,058,841.66",
+              "¥1,778,841.66",
+              "59.52%"
+            ],
+            [
+              "年化 10.0%",
+              "¥720,000.00",
+              "¥1,577,090.73",
+              "¥2,297,090.73",
+              "68.66%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "每月定投 3,000 元、年化 8%，20 年后本金和收益各占多少？",
+            "20 年累计投入本金 72 万元，复利增值收益为 ¥1,058,841.66，期末总资产达 ¥1,778,841.66，收益贡献反超本金（占 59.52%）。"
+          ],
+          [
+            "如果从已有 10 万元底仓开始每月定投 3,000 元，20 年后有多少？",
+            "可在上方“起始本金”填入 100000，期末总资产将跃升至 ¥2,271,521.93。"
+          ],
+          [
+            "定投收益为什么在后 10 年增长比前 10 年快得多？",
+            "前 10 年主要靠本金积累（第 10 年末约 55.25 万元），第 11–20 年存量资产每年产生的复利开始滚雪球，后 10 年单靠复利和定投就新增了约 122.6 万元。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "investing-1000-a-month-at-8-percent-for-15-years",
+      "tool": "sip-compound",
+      "en": {
+        "title": "Investing $1,000 a Month at 8% for 15 Years ($348k Total)",
+        "h1": "Investing $1,000 a Month at 8% for 15 Years: How Much Will You Have?",
+        "crumbLabel": "$1,000/Mo at 8% for 15 Years",
+        "badge": "Wealth Sprint Scenario · $1,000/Month",
+        "subtitle": "Project your ending portfolio balance, total contributions, and compound investment growth when investing $1,000 every month at 8% for 15 years.",
+        "description": "Investing $1,000 a month at 8% compounded monthly for 15 years turns $180,000 in deposits into $348,345.14 ($168,345.14 in investment gains).",
+        "values": {
+          "periodic-invest": 1000,
+          "frequency": "monthly",
+          "annual-rate": 8,
+          "years": 15,
+          "starting-balance": 0
+        },
+        "highlights": [
+          "15-Year Ending Value: $348,345.14",
+          "Total Deposits: $180,000.00",
+          "Compound Growth: $168,345.14 (48.3%)"
+        ],
+        "scenarioTable": {
+          "title": "$1,000/Month at 8% Annual Return: 10- to 25-Year Milestone Ladder",
+          "desc": "See when compound investment earnings overtake your cumulative out-of-pocket deposits.",
+          "headers": [
+            "Horizon",
+            "Total Contributed",
+            "Compound Growth",
+            "Projected Portfolio Value",
+            "Growth Share"
+          ],
+          "rows": [
+            [
+              "10 Years",
+              "$120,000.00",
+              "$64,165.68",
+              "$184,165.68",
+              "34.84%"
+            ],
+            [
+              "15 Years",
+              "$180,000.00",
+              "$168,345.14",
+              "$348,345.14",
+              "48.33%"
+            ],
+            [
+              "20 Years",
+              "$240,000.00",
+              "$352,947.22",
+              "$592,947.22",
+              "59.52%"
+            ],
+            [
+              "25 Years",
+              "$300,000.00",
+              "$657,366.57",
+              "$957,366.57",
+              "68.66%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much will $1,000 a month be worth in 15 years at 8%?",
+            "Depositing $1,000 at the start of every month for 15 years (180 deposits = $180,000 contributed) at 8% compounded monthly produces $348,345.14, including $168,345.14 in investment gains."
+          ],
+          [
+            "What if I already have $25,000 invested before adding $1,000/month for 15 years?",
+            "With a $25,000 starting balance plus $1,000/month at 8% for 15 years, your projected total jumps to $431,018.18. Enter 25000 in Starting Balance above to test."
+          ],
+          [
+            "How many years at $1,000/month and 8% does it take to hit $1,000,000?",
+            "Starting from $0 at $1,000/month and 8% compounded monthly, you cross the $1,000,000 milestone between year 25 ($957,367) and year 26 ($1,046,431)."
+          ],
+          [
+            "How much do ETF expense ratios affect $1,000/month over 15 years?",
+            "A 0.75% active fund fee reduces an 8.00% gross return to 7.25% net—shrinking your 15-year ending balance by roughly $22,900 compared to a low-cost index ETF."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "每月定投6000元按8%年化坚持15年有多少钱？（里程碑测算）",
+        "h1": "每月定投 6,000 元、年化 8% 投资 15 年能积累多少资产？",
+        "crumbLabel": "月定投6000元15年",
+        "badge": "中长期定投算例 · 15年冲刺",
+        "subtitle": "测算每月初投入 6,000 元在 8% 年化复利下历经 10 年、15 年、20 年的本金与复利收益跃迁曲线。",
+        "description": "每月初定投6000元坚持15年（累计投入本金108万元），在8%年化复利下期末总资产可达¥2,090,070.86，其中复利收益¥1,010,070.86。",
+        "values": {
+          "periodic-invest": 6000,
+          "frequency": "monthly",
+          "annual-rate": 8,
+          "years": 15,
+          "starting-balance": 0
+        },
+        "highlights": [
+          "15年期末总值 ¥2,090,070.86",
+          "累计本金 ¥1,080,000.00",
+          "复利收益 ¥1,010,070.86"
+        ],
+        "scenarioTable": {
+          "title": "每月定投 6,000 元（8%年化）10–25 年资产里程碑对比表",
+          "desc": "展示不同持有年限下复利收益占比的加速过程。",
+          "headers": [
+            "定投年限",
+            "累计投入本金",
+            "复利投资收益",
+            "期末总资产",
+            "收益占比"
+          ],
+          "rows": [
+            [
+              "10 年",
+              "¥720,000.00",
+              "¥384,994.05",
+              "¥1,104,994.05",
+              "34.84%"
+            ],
+            [
+              "15 年",
+              "¥1,080,000.00",
+              "¥1,010,070.86",
+              "¥2,090,070.86",
+              "48.33%"
+            ],
+            [
+              "20 年",
+              "¥1,440,000.00",
+              "¥2,117,683.31",
+              "¥3,557,683.31",
+              "59.52%"
+            ],
+            [
+              "25 年",
+              "¥1,800,000.00",
+              "¥3,944,199.42",
+              "¥5,744,199.42",
+              "68.66%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "每月定投 6,000 元，15 年后按 8% 复利能超过 200 万吗？",
+            "可以，15 年共投入本金 108 万元，复利增值 ¥1,010,070.86，期末预计总资产达 ¥2,090,070.86。"
+          ],
+          [
+            "如果再多坚持 5 年（满 20 年），资产会增加多少？",
+            "满 20 年时期末资产将从 209.01 万元跃升至 ¥3,557,683.31，多出的 5 年新增本金仅 36 万，资产却增加超 146 万元。"
+          ],
+          [
+            "已有 20 万初始资金再每月定投 6,000 元，15 年后有多少？",
+            "期末预计总资产可达 ¥2,751,455.15。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "maxing-out-roth-ira-7000-a-year-for-25-years",
+      "tool": "roth-ira",
+      "en": {
+        "title": "Maxing Out a Roth IRA ($7,000/Yr) for 25 Years at 8%",
+        "h1": "Maxing Out a Roth IRA ($7,000/Year) for 25 Years: Tax-Free Growth",
+        "crumbLabel": "$7,000/Yr Roth IRA for 25 Years",
+        "badge": "Tax-Free Retirement Scenario · $7,000/Yr",
+        "subtitle": "See how contributing $7,000/year (~$583.33/month) to a Roth IRA for 25 years at an 8% annual return builds over half a million dollars in 100% tax-free retirement wealth.",
+        "description": "Maxing out a Roth IRA at $7,000/year for 25 years at 8% turns $175,000 in contributions into $552,680.91—including $377,680.91 in tax-free gains.",
+        "values": {
+          "annual-contribution": 7000,
+          "annual-rate": 8,
+          "years": 25,
+          "starting-balance": 0
+        },
+        "highlights": [
+          "25-Year Roth Balance: $552,680.91",
+          "Total Contributed: $175,000.00",
+          "Tax-Free Gain: $377,680.91 ($0 IRS tax)"
+        ],
+        "scenarioTable": {
+          "title": "$7,000/Year Roth IRA Growth Across 6%–9% Returns & Tax Savings",
+          "desc": "Comparing 25-year tax-free Roth IRA gains against a 15% long-term capital gains tax in a regular taxable brokerage account.",
+          "headers": [
+            "Annual Return",
+            "25-Yr Contributions",
+            "Tax-Free Roth Gain",
+            "Ending Roth Balance",
+            "Est. 15% Tax Avoided"
+          ],
+          "rows": [
+            [
+              "6.0% Annual",
+              "$175,000.00",
+              "$232,094.68",
+              "$407,094.68",
+              "$34,814.20"
+            ],
+            [
+              "7.0% Annual",
+              "$175,000.00",
+              "$298,735.29",
+              "$473,735.29",
+              "$44,810.29"
+            ],
+            [
+              "8.0% Annual",
+              "$175,000.00",
+              "$377,680.91",
+              "$552,680.91",
+              "$56,652.14"
+            ],
+            [
+              "9.0% Annual",
+              "$175,000.00",
+              "$471,267.84",
+              "$646,267.84",
+              "$70,690.18"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much will a Roth IRA grow in 25 years at $7,000 a year and 8%?",
+            "Contributing $7,000 at the start of each year for 25 years ($175,000 total deposits) at an 8% annual return compounds to $552,680.91, with $377,680.91 in investment gains."
+          ],
+          [
+            "How much is $7,000 a year broken down per month or biweekly paycheck?",
+            "Maxing out $7,000/year equals $583.33 per month, or $269.23 per biweekly paycheck across 26 pay periods."
+          ],
+          [
+            "Do I pay any federal tax when withdrawing the $377,680+ Roth IRA gain?",
+            "Under current IRS rules, qualified Roth IRA distributions—taken after age 59½ once the account has been open at least 5 tax years—are 100% exempt from federal income and capital gains tax."
+          ],
+          [
+            "What if I am 50 or older and use the $8,000 catch-up contribution?",
+            "Increasing annual contributions to $8,000/year at 8% over 15 years from age 50 to 65 grows $120,000 of deposits into $234,594.26."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "每年供款5万元（或$7000）Roth IRA复利25年测算",
+        "h1": "每年供款 50,000 元（或 $7,000 Roth IRA）按 8% 复利 25 年能攒多少？",
+        "crumbLabel": "养老账户25年免税复利",
+        "badge": "免税养老算例 · 25年长期复利",
+        "subtitle": "演示每年年初固定供款 5 万元（对应美股 Roth IRA $7,000/年上限演示）在 8% 年化收益率下连续 25 年的免税增值潜力。",
+        "description": "每年年初供款5万元坚持25年（累计本金125万元），按8%年化收益率复利期末可达¥3,947,720.76，其中投资增值¥2,697,720.76。",
+        "values": {
+          "annual-contribution": 50000,
+          "annual-rate": 8,
+          "years": 25,
+          "starting-balance": 0
+        },
+        "highlights": [
+          "25年期末总值 ¥3,947,720.76",
+          "累计投入本金 ¥1,250,000.00",
+          "免税复利增值 ¥2,697,720.76"
+        ],
+        "scenarioTable": {
+          "title": "每年供款 50,000 元连续 25 年在不同年化回报率下的终值对比",
+          "desc": "期初年度供款复利模型（累计供款本金 125 万元）。",
+          "headers": [
+            "假设年化收益率",
+            "累计供款本金",
+            "账户复利增值",
+            "25年期末总资产"
+          ],
+          "rows": [
+            [
+              "年化 6.0%",
+              "¥1,250,000.00",
+              "¥1,657,819.14",
+              "¥2,907,819.14"
+            ],
+            [
+              "年化 7.0%",
+              "¥1,250,000.00",
+              "¥2,133,823.52",
+              "¥3,383,823.52"
+            ],
+            [
+              "年化 8.0%",
+              "¥1,250,000.00",
+              "¥2,697,720.76",
+              "¥3,947,720.76"
+            ],
+            [
+              "年化 9.0%",
+              "¥1,250,000.00",
+              "¥3,366,198.84",
+              "¥4,616,198.84"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "美股 Roth IRA 每年 $7,000 限额折合每月要存多少？",
+            "$7,000 ÷ 12 ≈ 每月 $583.33（按双周发薪每年 26 次折算约为每两周 $269.23）；切回本页英文版可直接查看美元 $7,000 基准算例。"
+          ],
+          [
+            "Roth IRA 的免税核心优势是什么？",
+            "Roth IRA 使用税后收入供款，账户内的股息与资本利得免税复利，年满 59.5 岁且开户满 5 年后的合格提取无需缴纳联邦所得税。"
+          ],
+          [
+            "如果账户里已经有 10 万底仓再每年存 5 万，25 年后有多少？",
+            "可在上方“初始余额”填入 100000，8% 年化下 25 年期末总资产将升至 ¥4,632,568.28。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "retire-on-5000-a-month-4-percent-rule",
+      "tool": "fire-retirement",
+      "en": {
+        "title": "Retire on $5,000 a Month: How Much You Need (4% Rule)",
+        "h1": "How Much Do I Need to Retire on $5,000 a Month? (4% Rule)",
+        "crumbLabel": "Retire on $5,000/Month",
+        "badge": "FIRE Target Scenario · $60,000/Year",
+        "subtitle": "Calculate the exact nest egg needed to generate $5,000/month ($60,000/year) in retirement across 3.5%, 4.0%, and 4.5% safe withdrawal rates.",
+        "description": "To retire on $5,000/month ($60k/year), the 4% rule requires a $1,500,000 portfolio ($1.71M at 3.5% SWR or $1.33M at 4.5%). Project years to FIRE live.",
+        "values": {
+          "annual-expense": 60000,
+          "safe-rate": 4,
+          "current-assets": 200000,
+          "annual-saving": 36000,
+          "annual-return": 7.5
+        },
+        "highlights": [
+          "4.0% Rule Target: $1,500,000.00",
+          "3.5% Conservative SWR: $1,714,286",
+          "Reaches target in 15 years"
+        ],
+        "scenarioTable": {
+          "title": "Nest Egg Needed for $5,000/Month ($60,000/Year) by Withdrawal Rate",
+          "desc": "Comparing 3.5% early-retirement SWR, standard 4.0% rule, and 4.5% flexible withdrawal rates (assuming $200k saved + $36k/yr added at 7.5%).",
+          "headers": [
+            "Safe Withdrawal Rate",
+            "Multiplier",
+            "Required Portfolio Target",
+            "Est. Years From $200k"
+          ],
+          "rows": [
+            [
+              "3.25% (30.8× Annual Spend)",
+              "30.8×",
+              "$1,846,153.85",
+              "18 years"
+            ],
+            [
+              "3.50% (28.6× Annual Spend)",
+              "28.6×",
+              "$1,714,285.71",
+              "17 years"
+            ],
+            [
+              "4.00% (25.0× Annual Spend (4% Rule))",
+              "25.0×",
+              "$1,500,000.00",
+              "15 years"
+            ],
+            [
+              "4.50% (22.2× Annual Spend)",
+              "22.2×",
+              "$1,333,333.33",
+              "14 years"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How much money do I need to retire on $5,000 a month?",
+            "Under the standard 4% rule ($60,000 annual spending ÷ 0.04, or 25× annual expenses), you need a $1,500,000 invested portfolio before counting Social Security or pension income."
+          ],
+          [
+            "How does Social Security reduce the $1,500,000 target for $5,000/month?",
+            "If Social Security provides $2,000/month ($24,000/year), your portfolio only needs to cover the remaining $3,000/month ($36,000/year)—lowering your 4%-rule nest egg requirement from $1,500,000 to $900,000."
+          ],
+          [
+            "Should early retirees under age 50 use 3.5% instead of 4%?",
+            "Many FIRE planners use a 3.5% withdrawal rate ($1,714,286 target for $60,000/year) for 40- to 50-year retirement horizons to guard against early sequence-of-returns risk."
+          ],
+          [
+            "Does $5,000/month under the 4% rule include taxes?",
+            "No. Withdrawals from pre-tax 401(k) or Traditional IRA accounts owe ordinary income tax, so if you need $5,000/month net after a 12% effective tax rate, budget ~$5,682/month ($68,182/year → $1.70M target)."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "每月花1.5万元（年支出18万）需要存够多少钱才能FIRE退休？",
+        "h1": "退休后想每月支配 15,000 元，按 4% 法则需要准备多少本金？",
+        "crumbLabel": "月支出1.5万退休目标",
+        "badge": "FIRE财务自由算例 · 4%提领率",
+        "subtitle": "按退休后每月生活开支 1.5 万元（年支出 18 万元）测算在 3.5%、4.0%、4.5% 安全提领率下的目标资产池与达标年限。",
+        "description": "按退休后每月花1.5万元（年支出18万）测算，标准4%法则需准备450万元投资组合（保守3.5%提取率约需514.3万元），支持在线推算达标年限。",
+        "values": {
+          "annual-expense": 180000,
+          "safe-rate": 4,
+          "current-assets": 600000,
+          "annual-saving": 120000,
+          "annual-return": 7
+        },
+        "highlights": [
+          "4%法则目标：¥4,500,000.00",
+          "3.5%保守目标：¥5,142,857",
+          "预计 15 年达成目标"
+        ],
+        "scenarioTable": {
+          "title": "每月支出 1.5 万元（年支出 18 万元）不同安全提领率目标资产对比",
+          "desc": "假设现有资产 60 万元、每年新增储蓄 12 万元、年化投资回报 7%。",
+          "headers": [
+            "安全提领率",
+            "年支出倍数",
+            "所需目标资产池",
+            "预计达标年数"
+          ],
+          "rows": [
+            [
+              "3.5% 提领率",
+              "28.6 倍",
+              "¥5,142,857.14",
+              "17 年"
+            ],
+            [
+              "4.0% 提领率",
+              "25.0 倍",
+              "¥4,500,000.00",
+              "15 年"
+            ],
+            [
+              "4.5% 提领率",
+              "22.2 倍",
+              "¥4,000,000.00",
+              "14 年"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "每月花 1.5 万元，按 4% 法则需要多少退休本金？",
+            "年支出 180,000 ÷ 4% = 4,500,000 元（即年开支的 25 倍）。"
+          ],
+          [
+            "如果未来每月有 5,000 元退休养老金，目标本金能降多少？",
+            "若基础养老金每月覆盖 5,000 元，投资组合只需补足每月 10,000 元（年 12 万元），4% 法则所需资产池即可从 450 万元降至 300 万元。"
+          ],
+          [
+            "35–40 岁提前退休为什么常建议按 3.5% 提领率准备？",
+            "因为超长退休周期（40–50 年）面临利率下行与序列回报风险，3.5% 提领率（约 514.3 万元目标）能提供更厚的安全缓冲垫。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "30-percent-margin-vs-30-percent-markup-on-50-product",
+      "tool": "profit-margin",
+      "answerKey": "scenario:margin-vs-markup",
+      "en": {
+        "title": "30% Margin vs 30% Markup on a $50 Cost ($71.43 vs $65.00)",
+        "h1": "30% Profit Margin vs 30% Markup on a $50 Product (Pricing Guide)",
+        "crumbLabel": "30% Margin vs Markup ($50 Cost)",
+        "badge": "Unit Pricing Scenario · $50 COGS",
+        "subtitle": "Avoid the classic pricing mistake that erodes ecommerce margins: compare a 30% profit margin ($71.43 price) against a 30% cost markup ($65.00 price) on a $50 item.",
+        "description": "On a $50 product cost, a 30% profit margin requires a $71.43 price ($21.43 profit), while a 30% markup yields $65.00 ($15.00 profit, only 23.08% margin).",
+        "values": {
+          "revenue": 71.43,
+          "cost": 50
+        },
+        "highlights": [
+          "30% Margin Price: $71.43 ($21.43 profit)",
+          "30% Markup Price: $65.00 ($15.00 profit)",
+          "$6.43/unit lost if you confuse the two"
+        ],
+        "scenarioTable": {
+          "title": "Margin vs. Markup Pricing Ladder on a $50.00 Unit Cost",
+          "desc": "Compare the exact selling price and unit profit when targeting 20%–50% Margin versus 20%–50% Markup on $50 COGS.",
+          "headers": [
+            "Target %",
+            "Price for Target Margin",
+            "Profit (at Margin)",
+            "Price for Target Markup",
+            "Actual Margin (at Markup)"
+          ],
+          "rows": [
+            [
+              "20%",
+              "$62.50",
+              "$12.50",
+              "$60.00",
+              "16.67%"
+            ],
+            [
+              "25%",
+              "$66.67",
+              "$16.67",
+              "$62.50",
+              "20.00%"
+            ],
+            [
+              "30%",
+              "$71.43",
+              "$21.43",
+              "$65.00",
+              "23.08%"
+            ],
+            [
+              "40%",
+              "$83.33",
+              "$33.33",
+              "$70.00",
+              "28.57%"
+            ],
+            [
+              "50%",
+              "$100.00",
+              "$50.00",
+              "$75.00",
+              "33.33%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "How do you calculate a 30% profit margin on a $50 cost?",
+            "Divide unit cost by (1 − target margin): $50 ÷ (1 − 0.30) = $50 ÷ 0.70 = $71.43. That gives $21.43 in profit ($21.43 ÷ $71.43 = 30.00% profit margin, which equals a 42.86% markup over cost)."
+          ],
+          [
+            "What is a 30% markup on a $50 product, and why is the margin lower?",
+            "Multiply cost by (1 + markup): $50 × 1.30 = $65.00 ($15.00 profit). Because profit margin divides $15.00 by the $65.00 selling price rather than the $50 cost, a 30% markup produces only a 23.08% profit margin."
+          ],
+          [
+            "How much profit do you lose on 1,000 units if you price at 30% markup instead of 30% margin?",
+            "Pricing at $65.00 (30% markup) instead of $71.43 (30% margin) sacrifices $6.43 in gross profit per unit—costing $6,430 in lost profit across every 1,000 units sold."
+          ],
+          [
+            "What markup percentage equals a 30%, 40%, or 50% profit margin?",
+            "A 30% margin requires a 42.86% markup; a 40% margin requires a 66.67% markup; and a 50% margin requires a 100% markup (2.0× cost)."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "50元成本按30%利润率与30%加价率定价差多少？",
+        "h1": "进价 50 元的商品：30% 销售利润率与 30% 成本加价率怎么定价？",
+        "crumbLabel": "50元成本30%利润率vs加价率",
+        "badge": "电商定价防坑算例 · 50元成本",
+        "subtitle": "避免报价时混淆毛利率与加价率导致少赚：直观对比 50 元进货成本在 30% 利润率（售价 71.43 元）与 30% 加价率（售价 65 元）下的真实差额。",
+        "description": "成本50元时，达成30%销售利润率需定价71.43元（赚21.43元）；按成本加价30%卖65元（赚15元），实际利润率仅23.08%，每单少赚6.43元。",
+        "values": {
+          "revenue": 71.43,
+          "cost": 50
+        },
+        "highlights": [
+          "30%利润率售价：¥71.43（赚21.43元）",
+          "30%加价率售价：¥65.00（仅23.08%利润率）",
+          "混淆两者每卖1000件少赚6,430元"
+        ],
+        "scenarioTable": {
+          "title": "进货成本 50 元：目标利润率 vs 成本加价率定价对照表（20%–50%）",
+          "desc": "公式对比：目标利润率售价 = 成本 ÷ (1 − 利润率)；加价率售价 = 成本 × (1 + 加价率)。",
+          "headers": [
+            "目标百分比",
+            "按利润率定价",
+            "单件利润（利润率法）",
+            "按加价率定价",
+            "加价法实际利润率"
+          ],
+          "rows": [
+            [
+              "20%",
+              "¥62.50",
+              "¥12.50",
+              "¥60.00",
+              "16.67%"
+            ],
+            [
+              "25%",
+              "¥66.67",
+              "¥16.67",
+              "¥62.50",
+              "20.00%"
+            ],
+            [
+              "30%",
+              "¥71.43",
+              "¥21.43",
+              "¥65.00",
+              "23.08%"
+            ],
+            [
+              "40%",
+              "¥83.33",
+              "¥33.33",
+              "¥70.00",
+              "28.57%"
+            ],
+            [
+              "50%",
+              "¥100.00",
+              "¥50.00",
+              "¥75.00",
+              "33.33%"
+            ]
+          ]
+        },
+        "faqs": [
+          [
+            "成本 50 元，想留出 30% 销售毛利率应该卖多少钱？",
+            "售价 = 50 ÷ (1 − 30%) = 71.43 元，单件毛利 21.43 元（21.43 ÷ 71.43 = 30.00% 利润率，相当于在成本上加价 42.86%）。"
+          ],
+          [
+            "为什么在 50 元成本上直接乘 1.3 卖 65 元，利润率没有 30%？",
+            "卖 65 元单件赚 15 元，销售利润率以售价为分母（15 ÷ 65 = 23.08%），一旦平台扣点与广告费占营收 25%，按加价 30% 报价就会直接陷入亏损。"
+          ],
+          [
+            "怎么在上方计算器里测试 65 元售价的真实利润率？",
+            "只需将上方“营业收入”从 71.43 改为 65，右侧与顶部结论会立即实时显示利润 15.00 元、利润率 23.08%、成本加价率 30.00%。"
           ]
         ]
       }
