@@ -60,7 +60,7 @@ function endpointsFor(domain) {
   };
 }
 
-function indexMarkdown({ site, endpoints, lastVerified, calculators }, groups) {
+function indexMarkdown({ site, endpoints, lastVerified, calculators }, groups, scenarios = []) {
   const lines = [
     "# CalcwiseHub",
     "",
@@ -73,6 +73,12 @@ function indexMarkdown({ site, endpoints, lastVerified, calculators }, groups) {
     for (const tool of calculators.filter((item) => item.category.id === group.id)) {
       const hint = retrievalHints[tool.slug] ?? tool.formula.en;
       lines.push(`- [${tool.title.en}](${tool.url.en}): ${hint}`);
+    }
+  }
+  if (scenarios.length) {
+    lines.push("", "## Worked Numeric Scenarios", "");
+    for (const sc of scenarios) {
+      lines.push(`- [${sc.en.title}](${site.url.en}calculators/${sc.tool}/${sc.slug}/): ${sc.en.description}`);
     }
   }
   lines.push(
@@ -227,7 +233,7 @@ function manifest(domain, endpoints, count) {
     auth: { type: "none" },
     api: { type: "openapi", url: endpoints.openapi },
     logo_url: domain + "/assets/favicon.svg",
-    contact_email: "support@calcwisehub.com",
+    contact_email: "contact@calcwisehub.com",
     legal_info_url: domain + "/terms/",
   };
 }
@@ -322,7 +328,7 @@ function openApi(domain, date) {
   };
 }
 
-export function buildDiscovery({ root, domain, date, en, zh, pageMetadata }) {
+export function buildDiscovery({ root, domain, date, en, zh, pageMetadata, scenarios = [] }) {
   const engines = { en, zh };
   const site = {
     name: "CalcwiseHub",
@@ -381,7 +387,7 @@ export function buildDiscovery({ root, domain, date, en, zh, pageMetadata }) {
     }
   }
 
-  const index = indexMarkdown(feed, en.CATALOG_GROUPS);
+  const index = indexMarkdown(feed, en.CATALOG_GROUPS, scenarios);
   const files = {
     "llms.txt": index,
     ".well-known/llms.txt": index,

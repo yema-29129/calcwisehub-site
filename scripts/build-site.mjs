@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { pathToFileURL } from "url";
 import vm from "vm";
 import { pageMetadata } from "./page-metadata.mjs";
 import { answerFirst } from "./answers.mjs";
@@ -7,8 +8,10 @@ import { buildDiscovery } from "./discovery.mjs";
 
 const ROOT = process.cwd();
 const DOMAIN = "https://calcwisehub.com";
-const ASSET_VER = "20261223.2";
+const ASSET_VER = "20261223.3";
 const TODAY = "2026-12-23";
+const AFFILIATES = JSON.parse(fs.readFileSync(path.join(ROOT, "affiliates.json"), "utf8"));
+const SCENARIOS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/scenarios.json"), "utf8")).scenarios || [];
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -92,12 +95,85 @@ function scriptJson(value) {
 const analytics = {
   googleAnalyticsId: process.env.PUBLIC_GA4_ID?.trim() || "G-6HV8RX1ERQ",
   baiduId: process.env.PUBLIC_BAIDU_HM_ID?.trim() || "df4ca5e3a970fc53ae2bc1bff79ee581",
+  adsenseClient: process.env.PUBLIC_ADSENSE_CLIENT?.trim() || "",
 };
 
-function breadcrumbs(lang, route, title) {
+export function renderAffiliateNextStepHtml(lang, slug, configOverride = null) {
+  const isZh = lang === "zh";
+  const cfg = configOverride || AFFILIATES;
+  const offer = cfg?.offers?.[slug];
+  if (!offer || offer.enabled === false) return "";
+  const localized = offer[lang] || offer.en;
+  if (!localized) return "";
+  const targetUrl = String(localized.url || offer.url || "").trim();
+  if (!targetUrl) return "";
+
+  const disclosure = isZh
+    ? "推广披露（Disclosure）：通过合作链接申请或购买服务，本站可能获得少量佣金，但不会增加您的任何额外费用（We may earn a commission at no extra cost to you）。"
+    : "Disclosure: We may earn a commission at no extra cost to you.";
+
+  return `
+    <section class="next-step-card glass-card" data-next-step-card="${escapeHtml(slug)}">
+      <div class="next-step-card__body">
+        <div class="next-step-card__copy">
+          <span class="badge badge--green">${escapeHtml(localized.badge || (isZh ? "下一步建议" : "Recommended Next Step"))}</span>
+          <h2>${escapeHtml(localized.title)}</h2>
+          <p>${escapeHtml(localized.description)}</p>
+        </div>
+        <div class="action-group">
+          <a class="glass-btn primary" href="${escapeHtml(targetUrl)}" target="_blank" rel="sponsored noopener noreferrer">${escapeHtml(localized.ctaLabel || (isZh ? "查看详情 →" : "Compare Options →"))}</a>
+        </div>
+      </div>
+      <p class="next-step-card__disclosure">${escapeHtml(disclosure)}</p>
+    </section>
+  `;
+}
+
+function renderScenarioLinksHtml(lang, lp, items, headingOpts = {}) {
+  if (!items || !items.length) return "";
+  const isZh = lang === "zh";
+  const badge = headingOpts.badge || (isZh ? "高频实测算例" : "Worked Numeric Scenarios");
+  const heading = headingOpts.heading || (isZh ? "按具体金额直接查看测算结论" : "Explore Step-by-Step Worked Scenarios");
+  return `
+    <section class="section-block glass-card" data-worked-scenarios>
+      <div class="section-header">
+        <div>
+          <span class="badge">${escapeHtml(badge)}</span>
+          <h2>${escapeHtml(heading)}</h2>
+        </div>
+      </div>
+      <div class="calc-grid">
+        ${items.map((sc) => {
+          const loc = sc[lang];
+          const href = lp(`/calculators/${sc.tool}/${sc.slug}/`);
+          return `
+            <a class="calc-card" href="${href}">
+              <div>
+                <div class="calc-card__top">
+                  <span class="badge">${escapeHtml(loc.badge)}</span>
+                </div>
+                <h3>${escapeHtml(loc.title)}</h3>
+                <p>${escapeHtml(loc.description)}</p>
+              </div>
+              <div class="calc-card__foot">
+                <span>${escapeHtml(loc.highlights?.[0] || (isZh ? "含预设参数与实时微调" : "Pre-filled + Interactive"))}</span>
+                <span class="calc-card__arrow">→</span>
+              </div>
+            </a>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function breadcrumbs(lang, route, title, parentInfo = null) {
   const crumbs = [[lang === "zh" ? "首页" : "Home", "/"]];
   if (/^\/calculators\/.+/.test(route)) {
     crumbs.push([lang === "zh" ? "全部计算器" : "Calculators", "/calculators/"]);
+  }
+  if (parentInfo) {
+    crumbs.push([parentInfo.title, parentInfo.route]);
   }
   if (route !== "/") crumbs.push([title, route]);
   return {
@@ -117,12 +193,14 @@ function renderLayout({
   includeCalcJs = false,
   structuredData = [],
   noindex = false,
+  parentInfo = null,
 }) {
   const isZh = lang === "zh";
   const canonical = fullUrl(lang, route);
   const enHref = fullUrl("en", route);
   const zhHref = fullUrl("zh", route);
   const lp = (r) => routePath(lang, r);
+  const adsActive = Boolean(analytics.adsenseClient && !noindex && route !== "/for-agents/");
 
   const navItems = [
     ["/", isZh ? "首页" : "Home"],
@@ -147,7 +225,7 @@ function renderLayout({
         "query-input": "required name=search_term_string",
       },
     },
-    ...(!noindex ? [breadcrumbs(lang, route, title)] : []),
+    ...(!noindex ? [breadcrumbs(lang, route, title, parentInfo)] : []),
     ...structuredData,
   ].map(item => ({
     "@context": "https://schema.org",
@@ -156,7 +234,7 @@ function renderLayout({
   }));
 
   return `<!DOCTYPE html>
-<html lang="${isZh ? "zh-CN" : "en"}" data-theme="light">
+<html lang="${isZh ? "zh-CN" : "en"}" data-theme="light"${adsActive ? ' data-adsense-active="true"' : ""}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -166,7 +244,7 @@ function renderLayout({
     <meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="en" href="${enHref}" />
-    <link rel="alternate" hreflang="zh-CN" href="${zhHref}" />
+    <link rel="alternate" hreflang="zh" href="${zhHref}" />
     <link rel="alternate" hreflang="x-default" href="${enHref}" />
 
     <meta property="og:site_name" content="CalcwiseHub" />
@@ -197,6 +275,7 @@ function renderLayout({
       })();
     </script>
     <script type="application/ld+json">${scriptJson(schemas)}</script>
+    ${adsActive ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(analytics.adsenseClient)}" crossorigin="anonymous"></script>` : "<!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->"}
     <script src="/assets/site.js?v=${ASSET_VER}" defer></script>
     ${includeCalcJs ? `<script src="/assets/calculators.js?v=${ASSET_VER}" defer></script>` : ""}
   </head>
@@ -231,7 +310,7 @@ function renderLayout({
             <div class="nav__controls">
               <div class="lang-switch" role="group" aria-label="Language">
                 <a href="${routePath("en", route)}" class="${!isZh ? "is-active" : ""}" hreflang="en">EN</a>
-                <a href="${routePath("zh", route)}" class="${isZh ? "is-active" : ""}" hreflang="zh-CN">中文</a>
+                <a href="${routePath("zh", route)}" class="${isZh ? "is-active" : ""}" hreflang="zh">中文</a>
               </div>
               <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="${isZh ? "切换深浅主题" : "Toggle color theme"}">${MOON_SVG}</button>
             </div>
@@ -290,10 +369,8 @@ function renderLayout({
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. ${isZh ? "保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。" : "All rights reserved. Estimates are for informational planning only, not financial or tax advice."}</span>
             <span>
-              ${isZh ? "合作伙伴：" : "Partners: "}
-              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
-              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">${isZh ? "天马黑珍珠社群" : "TMHZZ"}</a> ·
-              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <a href="${lp("/guide/")}">${isZh ? "公式与数据源核验" : "Methodology & Sources"}</a>
             </span>
           </div>
         </div>
@@ -546,6 +623,11 @@ function buildDirectoryHtml(lang, engine, h1, titleFor) {
         <strong>${isZh ? "未找到匹配工具" : "No matching calculators"}</strong>
       </div>
     </section>
+
+    ${renderScenarioLinksHtml(lang, lp, SCENARIOS, {
+      badge: isZh ? "高频金额场景专页" : "Popular Worked Scenarios",
+      heading: isZh ? "常见薪资、房贷与卡债具体金额深度拆解" : "Step-by-Step Worked Scenarios for Common Dollar Amounts",
+    })}
   `;
 }
 
@@ -567,6 +649,15 @@ const STATIC_PAGES = {
         <p>Credit card payoff models iterate month-by-month, applying monthly periodic interest (<code>APR / 12</code>) against the remaining balance and enforcing a practical minimum dollar floor so payoff horizons reflect the real long-tail debt trap.</p>
         <h2>4. Business Margin, Markup & Tax Conventions</h2>
         <p>Business pricing tools strictly distinguish <strong>Profit Margin</strong> (<code>(Revenue − Cost) / Revenue</code>) from <strong>Markup</strong> (<code>(Revenue − Cost) / Cost</code>). The paycheck tool applies the withholding percentage you enter. The monthly salary model uses illustrative tax bands. Check current rules before filing.</p>
+        <h2>5. Authoritative Reference Sources & Formula Verification</h2>
+        <p>Every calculator equation and baseline worked example is cross-checked against public regulatory and statistical references before publication:</p>
+        <ul>
+          <li><strong>Mortgages, DTI & Revolving Credit:</strong> U.S. Consumer Financial Protection Bureau (<a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>) Regulation Z monthly amortization and periodic-rate conventions, alongside People's Bank of China (<a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">PBOC</a>) loan benchmarks for CNY examples.</li>
+          <li><strong>Compounding, Expense Ratios & Retirement Accounts:</strong> U.S. SEC <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a> compound interest & fee-drag definitions and <a href="https://www.irs.gov/retirement-plans" target="_blank" rel="noopener noreferrer">IRS</a> retirement plan publications (401(k) and Roth IRA rules).</li>
+          <li><strong>Inflation, Household Reserves & FX:</strong> Bureau of Labor Statistics (<a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">BLS CPI</a>) and <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener noreferrer">Federal Reserve</a> SHED / H.10 statistical series.</li>
+          <li><strong>Unit Economics, Sales Tax & VAT:</strong> U.S. Small Business Administration (<a href="https://www.sba.gov/" target="_blank" rel="noopener noreferrer">SBA</a>) financial management guides, IRS withholding resources, and State Taxation Administration (<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>) public VAT and individual income tax brackets.</li>
+          <li><strong>Automated Boundary & Residual Auditing:</strong> Our build pipeline verifies every baseline scenario against closed-form identities, zero-interest edge cases, and Newton-Raphson NPV convergence (<code>1e-8</code> tolerance), stamping each page with its latest verification date. Report any edge-case discrepancy to <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</li>
+        </ul>
       `,
     },
     zh: {
@@ -584,6 +675,14 @@ const STATIC_PAGES = {
         <p>信用卡最低还款模型按月逐期迭代计息（<code>年利率 ÷ 12</code>）并设置最低还款额下限，真实还原长期只还最低额的时间成本与利息累积。</p>
         <h2>四、商业毛利率、加价率与税后估算</h2>
         <p>经营核算严格区分<strong>销售利润率（利润 ÷ 营业收入）</strong>与<strong>成本加价率（利润 ÷ 总成本）</strong>。时薪工具按输入的预扣比例估算。个税工具按全年收入稳定的假设估算月均税额，英文版采用示例税档。申报前请另行核对适用规定。</p>
+        <h2>五、权威数据源参考与公式核验标准</h2>
+        <p>本站每款计算器的公式口径与基准算例均对照公开监管与统计机构文档完成交叉核验：</p>
+        <ul>
+          <li><strong>信贷摊销与负债率：</strong>参考中国人民银行（<a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">PBOC</a>）商业房贷计息口径及美国消费者金融保护局（<a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>）信贷披露标准。</li>
+          <li><strong>复利、基金费率与养老账户：</strong>参考中国投资者网（<a href="https://www.investor.org.cn/" target="_blank" rel="noopener noreferrer">Investor.org.cn</a>）、美国证监会 <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a> 复利与管理费损耗说明及美国国税局（<a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">IRS</a>）退休账户规则。</li>
+          <li><strong>通胀、汇率与税务核算：</strong>参考国家统计局居民消费价格指数（CPI）、国家税务总局（<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>）增值税与综合所得累进税率表，以及美国劳工统计局（BLS）、中小企业管理局（SBA）公开财务指南。</li>
+          <li><strong>构建期自动化校验：</strong>每次发布均对零利率边界、期初/期末现金流折现残差（<code>1e-8</code> 容差）及中英文基准算例执行自动复算，并在页面顶部标注核验日期。如发现任何边界误差，请发邮件至 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>。</li>
+        </ul>
       `,
     },
   },
@@ -599,7 +698,14 @@ const STATIC_PAGES = {
           <li><strong>Transparent Equations & Sensitivity Matrices:</strong> Every page exposes its underlying mathematical formula alongside automatic multi-scenario comparison tables and CSV export.</li>
           <li><strong>Zero Server Data Collection on Inputs:</strong> Every number you enter is calculated locally inside your browser. We never transmit or store your personal salary, loan balance, or business revenue on a backend database.</li>
         </ul>
-        <p>Have a formula suggestion or spotted an edge case? Reach our editorial team anytime via the <a href="/contact/" style="color:var(--accent);font-weight:600;">Contact & Feedback</a> page.</p>
+        <h2>Data Sources & Formula Verification Process</h2>
+        <p>Because financial calculations directly inform household borrowing, saving, and pricing decisions, every CalcwiseHub model follows a strict three-step editorial verification process:</p>
+        <ul>
+          <li><strong>Primary Institutional Benchmarks:</strong> Formulas and terminology align with published educational and regulatory definitions from the CFPB, IRS, SEC Investor.gov, Bureau of Labor Statistics (BLS), Federal Reserve, U.S. Small Business Administration (SBA), People's Bank of China (PBOC), and State Taxation Administration (Chinatax).</li>
+          <li><strong>Independent Closed-Form & Edge-Case Testing:</strong> Before any calculator goes live, outputs are tested against standard spreadsheet financial functions (<code>PMT</code>, <code>FV</code>, <code>IRR</code>, <code>XIRR</code>) across normal, zero-interest, and extreme-horizon inputs.</li>
+          <li><strong>Dated Baseline Summaries & Public Corrections:</strong> Each calculator displays a dated, step-by-step baseline verification box linking directly to the relevant institutional reference. Review our full mathematical conventions on the <a href="/guide/">Formula Methodology</a> page, or send corrections to <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</li>
+        </ul>
+        <p>Have a formula suggestion or spotted an edge case? Reach our editorial team anytime via the <a href="/contact/">Contact & Feedback</a> page or email <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</p>
       `,
     },
     zh: {
@@ -613,6 +719,13 @@ const STATIC_PAGES = {
           <li><strong>公式透明可复核：</strong>每款计算器均展示底层数学公式、多档敏感度对照矩阵及趋势图，并支持一键导出 CSV 数据表。</li>
           <li><strong>浏览器本地隐私计算：</strong>您输入的收入、资产、负债与经营成本均在本地浏览器完成即时运算，绝不上传后台数据库。</li>
         </ul>
+        <h2>权威参考口径与公式核验机制</h2>
+        <p>针对个人信贷、复利养老与经营税费等严肃测算需求，我们执行统一的三重核验流程：</p>
+        <ul>
+          <li><strong>对标官方与监管公开口径：</strong>计算逻辑与术语严格参照中国人民银行（PBOC）、国家税务总局、中国投资者网，以及美国 CFPB、IRS、SEC Investor.gov、BLS、SBA 等公开官方核算指南。</li>
+          <li><strong>标准财务函数交叉复算：</strong>所有公式上线前均与标准电子表格金融函数（<code>PMT</code>、<code>FV</code>、<code>IRR</code>、<code>XIRR</code>）及零利率、极端期限等边界条件做一致性比对。</li>
+          <li><strong>核验时间戳与纠错通道：</strong>每款工具顶部均提供带最后核验日期的分步算例与权威来源链接，完整推导规则详见 <a href="/zh/guide/">公式标准与方法论</a>。如有任何建议或纠错反馈，请联系 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>。</li>
+        </ul>
       `,
     },
   },
@@ -623,15 +736,22 @@ const STATIC_PAGES = {
         <p><strong>Effective Date:</strong> December 23, 2026</p>
         <p>CalcwiseHub respects your financial privacy. Our calculators are engineered as static, client-side web applications so your financial inputs remain on your own device.</p>
         <h2>1. Calculator Inputs Remain Local</h2>
-        <p>Numbers entered into CalcwiseHub forms (such as income, loan amounts, savings balances, or business costs) are processed directly in your browser's JavaScript runtime. Edits update the URL in your browser. Shared links contain inputs and may appear in browser history and server access logs when opened. Share only figures you are comfortable disclosing.</p>
-        <h2>2. Local Storage & Cookies</h2>
+        <p>Numbers entered into CalcwiseHub forms (such as income, loan amounts, savings balances, or business costs) are processed directly in your browser's JavaScript runtime. Edits update the URL in your browser so you can bookmark or copy a scenario. Shared links contain inputs and may appear in browser history and server access logs when opened—share only figures you are comfortable disclosing.</p>
+        <h2>2. Local Storage & Analytics Cookies</h2>
         <ul>
-          <li><strong>Interface Preferences:</strong> We store your chosen color theme (<code>cw-theme</code>) and cookie banner dismissal (<code>cw-consent-v2</code>) in browser <code>localStorage</code>.</li>
-          <li><strong>Traffic Analytics:</strong> We use Google Analytics 4 (GA4) to measure aggregate page performance, device breakdowns, and popular calculator routes without collecting personally identifiable financial inputs.</li>
-          <li><strong>Advertising Partners:</strong> When display advertising (such as Google AdSense) is active, third-party vendors including Google may use cookies to serve ads based on a user's prior visits to this or other websites. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Google Ads Settings</a>.</li>
+          <li><strong>Interface Preferences:</strong> We store your chosen color theme (<code>cw-theme</code>) and cookie notice dismissal (<code>cw-consent-v2</code>) in browser <code>localStorage</code>.</li>
+          <li><strong>Traffic Analytics:</strong> On our canonical domain, we use Google Analytics 4 (GA4) to measure aggregate page performance, device breakdowns, and popular calculator routes. Query parameters containing personal calculator inputs are stripped from analytics page locations.</li>
         </ul>
-        <h2>3. Contact Regarding Privacy</h2>
-        <p>For privacy inquiries or data questions, please see our <a href="/contact/" style="color:var(--accent);">Contact</a> page.</p>
+        <h2>3. Google AdSense & Advertising Cookies</h2>
+        <ul>
+          <li>Third-party vendors, including Google, use cookies (such as the Google advertising / DoubleClick DART cookie) to serve ads based on a user's prior visits to CalcwiseHub or other websites on the internet.</li>
+          <li>Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to users based on their visit to this site and/or other sites across the web.</li>
+          <li>You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. You can also opt out of third-party vendor cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>, or review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+        </ul>
+        <h2>4. Affiliate Disclosure</h2>
+        <p>Certain calculator pages may display contextual product comparisons or partner recommendations (marked as "Next Step" cards with <code>rel="sponsored"</code>). If you click an affiliate link and sign up for or purchase a product or financial service, CalcwiseHub may earn a referral commission <strong>at no extra cost to you</strong>. Affiliate partnerships never alter our mathematical formulas, default calculator outputs, or sensitivity tables.</p>
+        <h2>5. Contact Regarding Privacy</h2>
+        <p>For privacy inquiries, cookie questions, or data requests, email us at <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> or visit our <a href="/contact/">Contact</a> page.</p>
       `,
     },
     zh: {
@@ -639,12 +759,22 @@ const STATIC_PAGES = {
       body: `
         <p><strong>更新生效日期：</strong>2026 年 12 月 23 日</p>
         <h2>一、财务输入数据本地运算不上传</h2>
-        <p>您在 CalcwiseHub 各计算器中填写的本金、薪资、资产负债或经营成本等数值均在您的浏览器本地内存中完成运算，本站不设后台数据库收集或留存您的个人测算数值。输入值会写入浏览器地址栏，分享链接会包含这些数值，打开时可能留在浏览器历史和服务器访问日志中。请勿分享敏感信息。</p>
-        <h2>二、Cookie 与本地存储说明</h2>
+        <p>您在 CalcwiseHub 各计算器中填写的本金、薪资、资产负债或经营成本等数值均在您的浏览器本地内存中完成运算，本站不设后台数据库收集或留存您的个人测算数值。输入值会同步至浏览器地址栏以便收藏或分享；分享链接会包含这些数值，打开时可能留在浏览器历史和访问日志中，请勿分享敏感隐私金额。</p>
+        <h2>二、本地存储与统计服务</h2>
         <ul>
-          <li><strong>界面偏好：</strong>我们使用浏览器 <code>localStorage</code> 保存您的浅色/深色主题设置（<code>cw-theme</code>）及提示栏状态。</li>
-          <li><strong>访问统计与广告服务：</strong>本站使用 Google Analytics 等统计服务了解整体页面访问表现；当接入 Google AdSense 等第三方广告服务时，第三方服务商可能依据其隐私政策使用 Cookie 展示相关广告，您可随时在浏览器设置中管理或清除 Cookie。</li>
+          <li><strong>界面偏好：</strong>我们使用浏览器 <code>localStorage</code> 保存您的浅色/深色主题设置（<code>cw-theme</code>）及提示栏状态（<code>cw-consent-v2</code>）。</li>
+          <li><strong>匿名访问统计：</strong>主域名使用 Google Analytics 4 与百度统计了解整体页面加载体验与热门工具分布，统计上报仅记录纯净页面路径，自动剥离地址栏中的个人测算参数。</li>
         </ul>
+        <h2>三、Google AdSense 与广告 Cookie 说明</h2>
+        <ul>
+          <li>当本站展示第三方广告（如 Google AdSense）时，包括 Google 在内的第三方广告服务商可能会使用 Cookie（如 Google 广告 Cookie / DoubleClick DART Cookie），根据用户此前访问本站或其他网站的记录来投放和衡量广告。</li>
+          <li>Google 使用广告 Cookie 可使其及其合作伙伴根据您访问本站及互联网上其他网站的情况向您展示个性化或非个性化广告。</li>
+          <li>您可随时访问 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 广告设置（Google Ads Settings）</a>停用个性化广告，也可通过 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a> 管理第三方广告商 Cookie，或查阅 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 如何使用来自采用其服务的网站或应用的信息</a>。</li>
+        </ul>
+        <h2>四、联盟推广披露（Affiliate Disclosure）</h2>
+        <p>部分高相关性计算器页面下方可能会提供克制的金融账户或商业软件对比推荐卡片（均带有明确披露说明与 <code>rel="sponsored"</code> 标记）。当您点击此类合作链接并完成开户或购买时，CalcwiseHub 可能会获得合作佣金，但<strong>不会向您收取或增加任何额外费用</strong>。任何商业合作均绝对不会影响计算器的底层数学公式、测算结果或敏感度对比表。</p>
+        <h2>五、隐私联系渠道</h2>
+        <p>如对本隐私与 Cookie 政策有任何疑问，请发送邮件至 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> 或访问 <a href="/zh/contact/">联系我们</a> 页面。</p>
       `,
     },
   },
@@ -703,7 +833,7 @@ const STATIC_PAGES = {
         <p>We continuously refine our financial equations, regional default parameters, and sensitivity tables based on user feedback.</p>
         <h2>How to Reach Us</h2>
         <ul>
-          <li><strong>Email:</strong> <a href="mailto:support@calcwisehub.com" style="color:var(--accent);font-weight:600;">support@calcwisehub.com</a></li>
+          <li><strong>Email:</strong> <a href="mailto:contact@calcwisehub.com" style="color:var(--accent);font-weight:600;">contact@calcwisehub.com</a></li>
           <li><strong>Formula Bug Reports:</strong> When reporting a calculation discrepancy, please copy and include the parameterized URL from the calculator page along with your expected mathematical output so we can reproduce and verify it immediately.</li>
           <li><strong>Business & Partnership Inquiries:</strong> Please include your organization name and website URL in your email subject line.</li>
         </ul>
@@ -714,7 +844,7 @@ const STATIC_PAGES = {
       body: `
         <p>我们持续根据用户反馈优化计算模型、默认地区参数与导出体验。如在使用中发现任何公式边界误差或有新工具建议，欢迎随时联系：</p>
         <ul>
-          <li><strong>联系邮箱：</strong><a href="mailto:support@calcwisehub.com" style="color:var(--accent);font-weight:600;">support@calcwisehub.com</a></li>
+          <li><strong>联系邮箱：</strong><a href="mailto:contact@calcwisehub.com" style="color:var(--accent);font-weight:600;">contact@calcwisehub.com</a></li>
           <li><strong>公式核对建议：</strong>反馈具体计算结果时，欢迎点击页面上的「复制带参数链接」一并附上，便于我们第一时间复现与校准。</li>
         </ul>
       `,
@@ -760,7 +890,7 @@ function guideContent(lang, engine, meta) {
   return {
     badge: data.badge,
     body: `
-      ${answerFirst(lang, "guide", loan, TODAY)}
+      ${answerFirst(engine, lang, "guide", loan, TODAY)}
       <h2>${howTo}</h2>
       <ol class="verification-steps">${steps.map(([name, text]) => `<li><strong>${escapeHtml(name)}</strong> ${escapeHtml(text)}</li>`).join("")}</ol>
       <a href="${routePath(lang, "/calculators/loan/")}">${escapeHtml(pageMetadata(lang, "/calculators/loan/").title)} →</a>
@@ -893,8 +1023,22 @@ function buildAll() {
         mainHtml = buildDirectoryHtml(lang, engine, h1, titleFor);
       } else if (slug) {
         const snapshot = engine.evaluateCalculatorSnapshot(slug);
-        const answer = answerFirst(lang, slug, snapshot, TODAY);
-        mainHtml = engine.renderFullCalculatorMainHtml(slug, lp, null, { snapshot, h1, titleFor, answer });
+        const answer = answerFirst(engine, lang, slug, snapshot, TODAY);
+        const toolScenarios = SCENARIOS.filter((s) => s.tool === slug);
+        const affiliateHtml = renderAffiliateNextStepHtml(lang, slug);
+        const scenariosHtml = renderScenarioLinksHtml(lang, lp, toolScenarios, {
+          badge: zh ? "本工具常见金额算例" : "Popular Worked Scenarios",
+          heading: zh ? "直接打开高频金额预设测算页" : "Jump Straight to Common Dollar Scenarios",
+        });
+        mainHtml = engine.renderFullCalculatorMainHtml(slug, lp, null, {
+          snapshot,
+          h1,
+          titleFor,
+          answer,
+          date: TODAY,
+          affiliateHtml,
+          scenariosHtml,
+        });
         schemas.push({
           "@type": "SoftwareApplication", name: title, applicationCategory: "FinanceApplication",
           operatingSystem: "All", url: fullUrl(lang, route), description,
@@ -920,8 +1064,82 @@ function buildAll() {
       const html = renderLayout({ lang, route, title, description, mainHtml, includeCalcJs: Boolean(slug), structuredData: schemas });
       writePage(diskFileForRoute(lang, route), html);
     }
+
+    // Build Programmatic SEO Long-Tail Scenario Landing Pages (/calculators/<tool>/<scenario>/)
+    for (const sc of SCENARIOS) {
+      const loc = sc[lang];
+      if (!loc) throw new Error(`Missing ${lang} configuration for scenario ${sc.slug}`);
+      const scRoute = `/calculators/${sc.tool}/${sc.slug}/`;
+      const { title, description, h1 } = loc;
+      if (!title || !h1 || h1 === title || titles.has(title) || title.length > (zh ? 32 : 60)
+          || descriptions.has(description) || description.length < (zh ? 60 : 120) || description.length > (zh ? 80 : 155)) {
+        throw new Error(`Invalid or duplicate scenario metadata at ${lp(scRoute)} (${title.length}/${description.length})`);
+      }
+      titles.add(title);
+      descriptions.add(description);
+
+      const snapshot = engine.evaluateCalculatorSnapshot(sc.tool, loc.values);
+      const answer = answerFirst(engine, lang, sc.tool, snapshot, TODAY, {
+        answerKey: sc.answerKey,
+        enforceLength: false,
+      });
+      const parentRoute = `/calculators/${sc.tool}/`;
+      const parentTitle = pageMetadata(lang, parentRoute).title;
+      const otherScenarios = SCENARIOS.filter((other) => other.slug !== sc.slug);
+      const affiliateHtml = renderAffiliateNextStepHtml(lang, sc.tool);
+      const scenariosHtml = renderScenarioLinksHtml(lang, lp, otherScenarios, {
+        badge: zh ? "更多实测金额场景" : "More Worked Scenarios",
+        heading: zh ? "延伸阅读：其他高频财务测算场景" : "Explore More Specific Financial Scenarios",
+      });
+      const scFaqs = loc.faqs?.length ? loc.faqs : snapshot.faqs;
+
+      const mainHtml = engine.renderFullCalculatorMainHtml(sc.tool, lp, loc.values, {
+        snapshot,
+        h1,
+        subtitle: loc.subtitle,
+        badgeText: loc.badge,
+        highlights: loc.highlights,
+        parentCrumb: parentTitle,
+        crumbLabel: loc.crumbLabel || h1,
+        customFaqs: scFaqs,
+        titleFor,
+        answer,
+        answerKey: sc.answerKey,
+        date: TODAY,
+        affiliateHtml,
+        scenariosHtml,
+      });
+
+      const scSchemas = [
+        {
+          "@type": "SoftwareApplication",
+          name: title,
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "All",
+          url: fullUrl(lang, scRoute),
+          description,
+          offers: { "@type": "Offer", price: "0", priceCurrency: zh ? "CNY" : "USD" },
+          featureList: zh
+            ? ["预设金额即时结论", "交互式参数实时微调", "敏感度对比矩阵", "CSV 导出"]
+            : ["Pre-configured scenario answer", "Interactive real-time fine-tuning", "Sensitivity matrices", "CSV export"],
+        },
+        faqSchema(scFaqs),
+      ];
+
+      const html = renderLayout({
+        lang,
+        route: scRoute,
+        title,
+        description,
+        mainHtml,
+        includeCalcJs: true,
+        structuredData: scSchemas,
+        parentInfo: { title: parentTitle, route: parentRoute },
+      });
+      writePage(diskFileForRoute(lang, routePath("en", scRoute)), html);
+    }
   }
-  const resources = buildDiscovery({ root: ROOT, domain: DOMAIN, date: TODAY, en: enEngine, zh: zhEngine, pageMetadata });
+  const resources = buildDiscovery({ root: ROOT, domain: DOMAIN, date: TODAY, en: enEngine, zh: zhEngine, pageMetadata, scenarios: SCENARIOS });
   writeHeaders(resources);
 
   // 5. 404.html
@@ -980,9 +1198,14 @@ function buildAll() {
   writePage(path.join(ROOT, "robots.txt"), [...robots, `Sitemap: ${DOMAIN}/sitemap.xml\n`].join("\n"));
 
   // Only HTML routes belong here. Discovery documents are accessible but noindex.
+  const allSitemapRoutes = [
+    ...canonicalRoutes,
+    ...SCENARIOS.map((sc) => `/calculators/${sc.tool}/${sc.slug}/`),
+  ];
   const urlEntries = [];
-  for (const route of canonicalRoutes) {
-    const priority = route === "/" ? "1.0" : route === "/calculators/" ? "0.9" : route.startsWith("/calculators/") ? "0.8" : "0.5";
+  for (const route of allSitemapRoutes) {
+    const isScenario = /^\/calculators\/[^/]+\/[^/]+\/$/.test(route);
+    const priority = route === "/" ? "1.0" : route === "/calculators/" ? "0.9" : isScenario ? "0.7" : route.startsWith("/calculators/") ? "0.8" : "0.5";
     const freq = route === "/" || route === "/calculators/" ? "weekly" : "monthly";
     const enLoc = fullUrl("en", route);
     const zhLoc = fullUrl("zh", route);
@@ -993,7 +1216,7 @@ function buildAll() {
     <changefreq>${freq}</changefreq>
     <priority>${priority}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${enLoc}" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="${zhLoc}" />
+    <xhtml:link rel="alternate" hreflang="zh" href="${zhLoc}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${enLoc}" />
   </url>`);
     }
@@ -1008,4 +1231,6 @@ ${urlEntries.join("\n")}
   console.log(`Built ${urlEntries.length} pre-rendered static pages + sitemap.xml + _redirects!`);
 }
 
-buildAll();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  buildAll();
+}

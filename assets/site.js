@@ -1,11 +1,11 @@
 /* ==========================================================================
-   CalcwiseHub — Lightweight UI Runtime (Theme, Live Workbench, Directory Filter)
+   CalcwiseHub — Lightweight UI Runtime (Theme, Quick Calculator, Directory Filter)
    ========================================================================== */
 (function () {
   const SITE = {
     name: "CalcwiseHub",
+    adsenseClient: "", // Controlled by PUBLIC_ADSENSE_CLIENT at build time or window.__cwAnalytics
     ...window.__cwAnalytics,
-    adsenseClient: "", // Fill e.g. "ca-pub-XXXXXXXXXXXXXXXX" after AdSense approval
   };
 
   const isZh =
@@ -301,6 +301,7 @@
     });
 
     fieldsBox.addEventListener("input", computeWorkbench);
+    fieldsBox.addEventListener("change", computeWorkbench);
   }
 
   // Directory Search & Category Pill Filtering
@@ -373,12 +374,28 @@
     });
   }
 
-  // Analytics & Conditional AdSense Loader (Zero Empty Boxes Before Approval)
+  // Analytics, Mirror-Host Safeguard & Conditional AdSense Loader (Zero Empty Boxes Before Approval)
   function initAnalyticsAndAds() {
-    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+    const host = window.location.hostname;
+    const isLocal = host === "localhost" || host === "127.0.0.1";
+    const isPrimaryDomain = host === "calcwisehub.com" || host === "www.calcwisehub.com";
+
+    // Safeguard: prevent preview/mirror hosts (*.pages.dev) from ever being indexed
+    if (!isPrimaryDomain && !isLocal) {
+      let robotsMeta = document.querySelector('meta[name="robots"]');
+      if (!robotsMeta) {
+        robotsMeta = document.createElement("meta");
+        robotsMeta.name = "robots";
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.content = "noindex,nofollow";
+    }
+
+    if (isLocal) {
       return;
     }
-    if (SITE.googleAnalyticsId) {
+
+    if (SITE.googleAnalyticsId && isPrimaryDomain) {
       const s = document.createElement("script");
       s.async = true;
       s.src = `https://www.googletagmanager.com/gtag/js?id=${SITE.googleAnalyticsId}`;
@@ -389,7 +406,7 @@
       window.gtag("config", SITE.googleAnalyticsId, analyticsPage);
     }
 
-    if (isZh && SITE.baiduId) {
+    if (isZh && SITE.baiduId && isPrimaryDomain) {
       window._hmt = window._hmt || [];
       window._hmt.push(["_setAutoPageview", false]);
       window._hmt.push(["_trackPageview", window.location.pathname]);
@@ -400,18 +417,21 @@
     }
 
     if (SITE.adsenseClient && !document.querySelector(".agent-guide")) {
-      const adScript = document.createElement("script");
-      adScript.async = true;
-      adScript.crossOrigin = "anonymous";
-      adScript.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`;
-      document.head.appendChild(adScript);
+      document.documentElement.setAttribute("data-adsense-active", "true");
+      if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+        const adScript = document.createElement("script");
+        adScript.async = true;
+        adScript.crossOrigin = "anonymous";
+        adScript.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`;
+        document.head.appendChild(adScript);
+      }
       document.querySelectorAll("[data-ad-slot]").forEach((slot) => {
         slot.classList.add("is-active");
       });
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function bootSiteUi() {
     applyTheme(getActiveTheme(), false);
     document.addEventListener("click", (e) => {
       const language = e.target.closest(".lang-switch a:not(.is-active)");
@@ -425,5 +445,11 @@
     initDirectoryFilter();
     initConsent();
     initAnalyticsAndAds();
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootSiteUi, { once: true });
+  } else {
+    bootSiteUi();
+  }
 })();

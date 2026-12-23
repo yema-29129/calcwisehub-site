@@ -9,7 +9,7 @@
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/privacy/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/privacy/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/privacy/" />
+    <link rel="alternate" hreflang="zh" href="https://calcwisehub.com/zh/privacy/" />
     <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/privacy/" />
 
     <meta property="og:site_name" content="CalcwiseHub" />
@@ -26,10 +26,10 @@
     <meta name="twitter:description" content="了解 CalcwiseHub 怎样在浏览器中处理测算数据、保存主题偏好，以及分享链接可能包含的参数。查看网站访问统计和第三方广告的 Cookie 说明。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.3" />
     <script>
-      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -40,7 +40,8 @@
       })();
     </script>
     <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"隐私与 Cookie 政策 | CalcwiseHub","item":"https://calcwisehub.com/zh/privacy/","position":2}]}]</script>
-    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
+    <script src="/assets/site.js?v=20261223.3" defer></script>
 
   </head>
   <body>
@@ -69,7 +70,7 @@
             <div class="nav__controls">
               <div class="lang-switch" role="group" aria-label="Language">
                 <a href="/privacy/" class="" hreflang="en">EN</a>
-                <a href="/zh/privacy/" class="is-active" hreflang="zh-CN">中文</a>
+                <a href="/zh/privacy/" class="is-active" hreflang="zh">中文</a>
               </div>
               <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="切换深浅主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
             </div>
@@ -88,12 +89,22 @@
 
         <p><strong>更新生效日期：</strong>2026 年 12 月 23 日</p>
         <h2>一、财务输入数据本地运算不上传</h2>
-        <p>您在 CalcwiseHub 各计算器中填写的本金、薪资、资产负债或经营成本等数值均在您的浏览器本地内存中完成运算，本站不设后台数据库收集或留存您的个人测算数值。输入值会写入浏览器地址栏，分享链接会包含这些数值，打开时可能留在浏览器历史和服务器访问日志中。请勿分享敏感信息。</p>
-        <h2>二、Cookie 与本地存储说明</h2>
+        <p>您在 CalcwiseHub 各计算器中填写的本金、薪资、资产负债或经营成本等数值均在您的浏览器本地内存中完成运算，本站不设后台数据库收集或留存您的个人测算数值。输入值会同步至浏览器地址栏以便收藏或分享；分享链接会包含这些数值，打开时可能留在浏览器历史和访问日志中，请勿分享敏感隐私金额。</p>
+        <h2>二、本地存储与统计服务</h2>
         <ul>
-          <li><strong>界面偏好：</strong>我们使用浏览器 <code>localStorage</code> 保存您的浅色/深色主题设置（<code>cw-theme</code>）及提示栏状态。</li>
-          <li><strong>访问统计与广告服务：</strong>本站使用 Google Analytics 等统计服务了解整体页面访问表现；当接入 Google AdSense 等第三方广告服务时，第三方服务商可能依据其隐私政策使用 Cookie 展示相关广告，您可随时在浏览器设置中管理或清除 Cookie。</li>
+          <li><strong>界面偏好：</strong>我们使用浏览器 <code>localStorage</code> 保存您的浅色/深色主题设置（<code>cw-theme</code>）及提示栏状态（<code>cw-consent-v2</code>）。</li>
+          <li><strong>匿名访问统计：</strong>主域名使用 Google Analytics 4 与百度统计了解整体页面加载体验与热门工具分布，统计上报仅记录纯净页面路径，自动剥离地址栏中的个人测算参数。</li>
         </ul>
+        <h2>三、Google AdSense 与广告 Cookie 说明</h2>
+        <ul>
+          <li>当本站展示第三方广告（如 Google AdSense）时，包括 Google 在内的第三方广告服务商可能会使用 Cookie（如 Google 广告 Cookie / DoubleClick DART Cookie），根据用户此前访问本站或其他网站的记录来投放和衡量广告。</li>
+          <li>Google 使用广告 Cookie 可使其及其合作伙伴根据您访问本站及互联网上其他网站的情况向您展示个性化或非个性化广告。</li>
+          <li>您可随时访问 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 广告设置（Google Ads Settings）</a>停用个性化广告，也可通过 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a> 管理第三方广告商 Cookie，或查阅 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 如何使用来自采用其服务的网站或应用的信息</a>。</li>
+        </ul>
+        <h2>四、联盟推广披露（Affiliate Disclosure）</h2>
+        <p>部分高相关性计算器页面下方可能会提供克制的金融账户或商业软件对比推荐卡片（均带有明确披露说明与 <code>rel="sponsored"</code> 标记）。当您点击此类合作链接并完成开户或购买时，CalcwiseHub 可能会获得合作佣金，但<strong>不会向您收取或增加任何额外费用</strong>。任何商业合作均绝对不会影响计算器的底层数学公式、测算结果或敏感度对比表。</p>
+        <h2>五、隐私联系渠道</h2>
+        <p>如对本隐私与 Cookie 政策有任何疑问，请发送邮件至 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> 或访问 <a href="/zh/contact/">联系我们</a> 页面。</p>
 
           </article>
       </main>
@@ -138,10 +149,8 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              合作伙伴：
-              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
-              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">天马黑珍珠社群</a> ·
-              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>
         </div>

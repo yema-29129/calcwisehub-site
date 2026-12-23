@@ -1,0 +1,224 @@
+{
+  "_comment": "Programmatic SEO long-tail numeric scenario pages. Each entry builds /calculators/<tool>/<slug>/ (and /zh/calculators/<tool>/<slug>/) with unique title/meta/H1, dynamic above-the-fold conclusion, pre-filled interactive calculator, scenario FAQs, and automatic sitemap inclusion.",
+  "scenarios": [
+    {
+      "slug": "50000-a-year-is-how-much-an-hour",
+      "tool": "paycheck",
+      "answerKey": "scenario:50000-a-year-is-how-much-an-hour",
+      "en": {
+        "title": "$50,000 a Year Is How Much an Hour? ($24.04/hr Paycheck)",
+        "h1": "$50,000 a Year Is How Much an Hour Before and After Tax?",
+        "crumbLabel": "$50,000 a Year to Hourly",
+        "badge": "Worked Salary Scenario · 2,080 Hours/Year",
+        "subtitle": "See the exact hourly rate, weekly gross paycheck, and monthly after-tax take-home pay for a $50,000 annual salary—and adjust hours or withholding live below.",
+        "description": "$50,000 a year equals $24.04 per hour at 40 hours a week (2,080 hours/year). Adjust hours or tax withholding to see weekly, biweekly and monthly net pay.",
+        "values": {
+          "hourly-rate": 24.04,
+          "hours-per-week": 40,
+          "tax-rate": 20,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "$50,000 ÷ 2,080 hrs = $24.04/hr",
+          "$961.54 weekly / $1,923.08 biweekly gross",
+          "Interactive overtime & withholding tweaks"
+        ],
+        "faqs": [
+          [
+            "How much is $50,000 a year per hour full-time?",
+            "A $50,000 annual salary divided by a standard 40-hour workweek across 52 weeks (2,080 paid hours per year) equals $24.0385 per hour, rounded to $24.04/hour."
+          ],
+          [
+            "What is the hourly rate for $50,000 if I work 37.5 or 45 hours a week?",
+            "At 37.5 hours per week (1,950 hours/year), $50,000 equals $25.64/hour. At 45 hours per week without overtime premium (2,340 hours/year), it drops to $21.37/hour. Change Hours per Week above to test your exact schedule."
+          ],
+          [
+            "How much is $50,000 a year per month after taxes?",
+            "Before taxes, $50,000 a year is about $4,166.67 per month ($4,163.73 using 4.33 weeks/month at $24.04/hr). With a typical 20% combined federal, FICA, and state withholding assumption, net take-home pay is roughly $3,331 per month."
+          ],
+          [
+            "How do unpaid vacation weeks change a $24.04/hour income?",
+            "Salaried workers paid for 52 weeks earn $50,000 even during paid time off. An hourly worker at $24.04/hr taking 2 weeks of unpaid leave (50 working weeks, or 2,000 hours) earns $48,080 gross per year."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "年薪12万等于时薪多少钱（税前与月到手工资换算）",
+        "h1": "年薪 12 万元折算每小时多少钱、每月到手多少？",
+        "crumbLabel": "年薪12万折算时薪",
+        "badge": "典型薪资算例 · 全年2080工时",
+        "subtitle": "按每周 40 小时、全年 52 周标准全职排班拆解税前年薪 12 万元对应的时薪、周薪与扣税后月到手金额，支持在下方实时微调工时和预扣比例。",
+        "description": "按每周工作40小时、全年52周共2080工时折算，税前年薪12万元约合时薪57.69元。可微调每周工时与预扣税率，实时对比税前月薪与预计到手收入。",
+        "values": {
+          "hourly-rate": 57.69,
+          "hours-per-week": 40,
+          "tax-rate": 15,
+          "weeks-per-month": 4.33
+        },
+        "highlights": [
+          "120,000 ÷ 2080工时 ≈ 57.69元/小时",
+          "税前周薪 2,307.60 元 / 月均约 1 万元",
+          "支持实时调整工时与五险一金预扣比例"
+        ],
+        "faqs": [
+          [
+            "税前年薪 12 万元按标准全职折算时薪是多少？",
+            "按每周工作 40 小时、全年 52 周带薪计薪（共 2,080 小时）计算，120,000 ÷ 2,080 ≈ 57.69 元/小时。"
+          ],
+          [
+            "如果每周实际工作 45 小时或大小周，真实时薪会降到多少？",
+            "若年总收入仍为 12 万元但每周工作 45 小时（全年 2,340 小时），实际折算时薪会降至约 51.28 元/小时。您可以在上方修改“每周工时”直观对比。"
+          ],
+          [
+            "时薪 57.69 元扣除五险一金和个税后每月大概到手多少？",
+            "按每月平均 4.33 周折算，税前月薪约 9,991.91 元；若个人社保公积金加个税综合预扣约 15%，每月预计到手约 8,493 元。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "350k-mortgage-monthly-payment-at-6-5-percent",
+      "tool": "loan",
+      "en": {
+        "title": "$350k Mortgage Monthly Payment at 6.5% (30-Year Loan)",
+        "h1": "What Is the Monthly Payment on a $350,000 Mortgage at 6.5%?",
+        "crumbLabel": "$350k Mortgage at 6.5%",
+        "badge": "Worked Mortgage Scenario · 30-Year Fixed",
+        "subtitle": "Exact principal-and-interest monthly payment, 30-year lifetime interest cost, and 10/20/30-year comparison for a $350,000 loan at 6.5% APR.",
+        "description": "A $350,000 30-year fixed mortgage at 6.5% costs $2,212.24/month in principal and interest ($446,406 total interest). Compare 15- and 20-year terms live.",
+        "values": {
+          "principal": 350000,
+          "annual-rate": 6.5,
+          "years": 30
+        },
+        "highlights": [
+          "$2,212.24/mo principal & interest",
+          "$446,405.71 total 30-year interest",
+          "Live term & rate sensitivity table"
+        ],
+        "faqs": [
+          [
+            "How much is the monthly payment on a $350,000 mortgage at 6.5%?",
+            "On a 30-year fixed loan (360 monthly payments) at 6.5% APR, monthly principal and interest is $2,212.24. Note that property taxes, homeowners insurance, HOA dues, and PMI (if under 20% down) are added on top of this figure."
+          ],
+          [
+            "How much total interest will I pay on a $350k loan at 6.5% over 30 years?",
+            "Over 360 payments of $2,212.24, total repayment is $796,405.71—meaning you pay $446,405.71 in total interest (56.05% of all dollars paid)."
+          ],
+          [
+            "How much do I save switching a $350,000 mortgage at 6.5% from 30 years to 15 years?",
+            "Shortening the term to 15 years raises monthly principal and interest to $3,048.88 (+$836.64/mo) but cuts total lifetime interest to $198,797.64—saving $247,608.07 in interest. Enter 15 in Loan Term above to inspect the full chart."
+          ],
+          [
+            "What income is typically needed to afford a $350k mortgage at 6.5%?",
+            "Once you add roughly $400–$650/month for property taxes and insurance, total housing cost is ~$2,650–$2,850/month. Under a 28% front-end housing DTI guideline, lenders typically look for ~$113,000–$122,000 in gross household income."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "房贷100万30年利率3.2%每月月供与总利息测算",
+        "h1": "贷款 100 万元分 30 年、年利率 3.2% 月供还多少？",
+        "crumbLabel": "100万房贷30年3.2%",
+        "badge": "高频房贷算例 · 30年等额本息",
+        "subtitle": "直接展示 100 万元房贷在 3.2% 年利率、30 年等额本息下的精确月供、总利息与本息占比，并支持实时对比 10 年、20 年及利率浮动差异。",
+        "description": "贷款100万元、固定年利率3.2%按30年等额本息偿还，每月月供约4324.67元，总利息约55.69万元。支持在线微调利率与年限对比不同方案总成本。",
+        "values": {
+          "principal": 1000000,
+          "annual-rate": 3.2,
+          "years": 30
+        },
+        "highlights": [
+          "等额本息月供 4,324.67 元",
+          "30 年累计总利息 556,880.71 元",
+          "支持实时修改利率与年限交叉对比"
+        ],
+        "faqs": [
+          [
+            "房贷 100 万元、年利率 3.2%、贷 30 年每月月供是多少？",
+            "按标准等额本息公式（共 360 期，月利率 3.2% ÷ 12）计算，每月固定月供为 4,324.67 元，其中首月利息为 2,666.67 元、首月归还本金 1,658.00 元。"
+          ],
+          [
+            "100 万房贷按 3.2% 贷 30 年总共要付多少利息？",
+            "30 年本息累计还款 1,556,880.71 元，扣除 100 万元本金后，总利息为 556,880.71 元，利息占总还款额的 35.77%。"
+          ],
+          [
+            "如果把期限从 30 年缩短为 20 年，能省多少利息？",
+            "同样 100 万本金、3.2% 年利率，改为 20 年等额本息后月供升至 5,646.63 元（每月多还 1,321.96 元），但总利息降至 355,190.79 元，累计节省利息约 20.17 万元。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "pay-off-10000-credit-card-debt-at-24-apr",
+      "tool": "credit-card-minimum",
+      "en": {
+        "title": "How Long to Pay Off $10,000 Credit Card Debt at 24% APR",
+        "h1": "How Long Does It Take to Pay Off $10,000 at 24% APR?",
+        "crumbLabel": "$10,000 Credit Card at 24% APR",
+        "badge": "Worked Debt Scenario · Minimum Payment Trap",
+        "subtitle": "See why a $10,000 credit card balance at 24% APR lingers for decades on minimum payments—and test higher payment percentages live below.",
+        "description": "Paying a 3% minimum on $10,000 credit card debt at 24% APR takes 394 months and costs $19,555 in interest. Adjust your payment rate to see faster payoff.",
+        "values": {
+          "balance": 10000,
+          "annual-rate": 24,
+          "minimum-rate": 3
+        },
+        "highlights": [
+          "394 months (32.8 years) at 3% minimum",
+          "$19,554.77 in cumulative interest",
+          "First-month interest alone is $200.00"
+        ],
+        "faqs": [
+          [
+            "How long does it take to pay off $10,000 on a credit card at 24% APR making 3% minimum payments?",
+            "With a 3% minimum payment of the opening balance (and a $10 floor) and zero new purchases, a $10,000 balance at 24% APR takes 394 months—nearly 33 years—and racks up $19,554.77 in interest on top of the original $10,000 principal."
+          ],
+          [
+            "Why does a 2% minimum payment fail to clear $10,000 at 24% APR?",
+            "At 24% APR, monthly periodic interest is 2% of the balance ($200 in month one). A 2% minimum payment merely covers the monthly interest without reducing principal, trapping the balance indefinitely. Test 2% vs. 6% in the form above."
+          ],
+          [
+            "How much faster do I pay off $10,000 at 24% APR if I raise payments to 6% of the balance?",
+            "Doubling the payment ratio from 3% to 6% ($600 in month one, declining over time) cuts the payoff timeline from 394 months down to 121 months and slashes total interest from $19,554.77 to $4,954.75—saving $14,600.02."
+          ],
+          [
+            "What is the fastest way to eliminate $10,000 in 24% APR credit card debt?",
+            "Lock in a fixed monthly dollar payment rather than letting your payment shrink as the balance drops, or transfer the balance to a lower-APR consolidation loan or 0% intro APR balance transfer card while halting new card charges."
+          ]
+        ]
+      },
+      "zh": {
+        "title": "信用卡欠款5万只还最低还款多久能还清（18%年化）",
+        "h1": "信用卡欠款 5 万元按最低还款额要多久才能还清？",
+        "crumbLabel": "5万卡债最低还款测算",
+        "badge": "高息负债算例 · 最低还款陷阱",
+        "subtitle": "直观拆解 5 万元信用卡账单在 18% 年化利率下只按 5% 最低比例还款的时间代价与累计利息，支持在下方实时调整还款比例对比省息幅度。",
+        "description": "信用卡欠款5万元、年利率18%，若每月仅按期初余额5%最低比例还款，结清需179个月且累计利息超2.13万元。调整还款比例可实时对比省息效果。",
+        "values": {
+          "balance": 50000,
+          "annual-rate": 18,
+          "minimum-rate": 5
+        },
+        "highlights": [
+          "5%最低比例需 179 个月（近15年）还清",
+          "累计多付利息 21,382.42 元",
+          "首月利息即达 750 元"
+        ],
+        "faqs": [
+          [
+            "信用卡欠款 5 万元、年化 18%，每月只还 5% 最低额要多久还清？",
+            "在停止新增刷卡消费的前提下，每月按期初余额的 5%（最低 10 元门槛）递减还款，全部结清需要 179 个月（近 15 年），累计支付利息达 21,382.42 元。"
+          ],
+          [
+            "如果把每月还款比例从 5% 提高到 10%，能少付多少利息？",
+            "若按 10% 比例还款（首月还 5,000 元），结清时间可从 179 个月大幅缩短至 81 个月，累计利息降至 8,815.04 元，直接省下 12,567.38 元利息。您可以在上方输入框改为 10 立即核对。"
+          ],
+          [
+            "为什么最低还款越到后面还得越慢？",
+            "因为按固定百分比计算的最低还款额会随着本金下降而逐月变小，导致中后期每月只还几百甚至几十元，大量时间被利息拖长；改成每月固定金额还款可成倍加快结清速度。"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/privacy/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/privacy/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/privacy/" />
+    <link rel="alternate" hreflang="zh" href="https://calcwisehub.com/zh/privacy/" />
     <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/privacy/" />
 
     <meta property="og:site_name" content="CalcwiseHub" />
@@ -26,10 +26,10 @@
     <meta name="twitter:description" content="See how CalcwiseHub processes numbers in your browser, what a shared calculation link can reveal and how analytics and advertising cookies work." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.3" />
     <script>
-      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -40,7 +40,8 @@
       })();
     </script>
     <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","item":"https://calcwisehub.com/","position":1},{"@type":"ListItem","name":"Privacy & Cookie Policy | CalcwiseHub","item":"https://calcwisehub.com/privacy/","position":2}]}]</script>
-    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
+    <script src="/assets/site.js?v=20261223.3" defer></script>
 
   </head>
   <body>
@@ -69,7 +70,7 @@
             <div class="nav__controls">
               <div class="lang-switch" role="group" aria-label="Language">
                 <a href="/privacy/" class="is-active" hreflang="en">EN</a>
-                <a href="/zh/privacy/" class="" hreflang="zh-CN">中文</a>
+                <a href="/zh/privacy/" class="" hreflang="zh">中文</a>
               </div>
               <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
             </div>
@@ -89,15 +90,22 @@
         <p><strong>Effective Date:</strong> December 23, 2026</p>
         <p>CalcwiseHub respects your financial privacy. Our calculators are engineered as static, client-side web applications so your financial inputs remain on your own device.</p>
         <h2>1. Calculator Inputs Remain Local</h2>
-        <p>Numbers entered into CalcwiseHub forms (such as income, loan amounts, savings balances, or business costs) are processed directly in your browser's JavaScript runtime. Edits update the URL in your browser. Shared links contain inputs and may appear in browser history and server access logs when opened. Share only figures you are comfortable disclosing.</p>
-        <h2>2. Local Storage & Cookies</h2>
+        <p>Numbers entered into CalcwiseHub forms (such as income, loan amounts, savings balances, or business costs) are processed directly in your browser's JavaScript runtime. Edits update the URL in your browser so you can bookmark or copy a scenario. Shared links contain inputs and may appear in browser history and server access logs when opened—share only figures you are comfortable disclosing.</p>
+        <h2>2. Local Storage & Analytics Cookies</h2>
         <ul>
-          <li><strong>Interface Preferences:</strong> We store your chosen color theme (<code>cw-theme</code>) and cookie banner dismissal (<code>cw-consent-v2</code>) in browser <code>localStorage</code>.</li>
-          <li><strong>Traffic Analytics:</strong> We use Google Analytics 4 (GA4) to measure aggregate page performance, device breakdowns, and popular calculator routes without collecting personally identifiable financial inputs.</li>
-          <li><strong>Advertising Partners:</strong> When display advertising (such as Google AdSense) is active, third-party vendors including Google may use cookies to serve ads based on a user's prior visits to this or other websites. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Google Ads Settings</a>.</li>
+          <li><strong>Interface Preferences:</strong> We store your chosen color theme (<code>cw-theme</code>) and cookie notice dismissal (<code>cw-consent-v2</code>) in browser <code>localStorage</code>.</li>
+          <li><strong>Traffic Analytics:</strong> On our canonical domain, we use Google Analytics 4 (GA4) to measure aggregate page performance, device breakdowns, and popular calculator routes. Query parameters containing personal calculator inputs are stripped from analytics page locations.</li>
         </ul>
-        <h2>3. Contact Regarding Privacy</h2>
-        <p>For privacy inquiries or data questions, please see our <a href="/contact/" style="color:var(--accent);">Contact</a> page.</p>
+        <h2>3. Google AdSense & Advertising Cookies</h2>
+        <ul>
+          <li>Third-party vendors, including Google, use cookies (such as the Google advertising / DoubleClick DART cookie) to serve ads based on a user's prior visits to CalcwiseHub or other websites on the internet.</li>
+          <li>Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to users based on their visit to this site and/or other sites across the web.</li>
+          <li>You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. You can also opt out of third-party vendor cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>, or review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+        </ul>
+        <h2>4. Affiliate Disclosure</h2>
+        <p>Certain calculator pages may display contextual product comparisons or partner recommendations (marked as "Next Step" cards with <code>rel="sponsored"</code>). If you click an affiliate link and sign up for or purchase a product or financial service, CalcwiseHub may earn a referral commission <strong>at no extra cost to you</strong>. Affiliate partnerships never alter our mathematical formulas, default calculator outputs, or sensitivity tables.</p>
+        <h2>5. Contact Regarding Privacy</h2>
+        <p>For privacy inquiries, cookie questions, or data requests, email us at <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> or visit our <a href="/contact/">Contact</a> page.</p>
 
           </article>
       </main>
@@ -142,10 +150,8 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
             <span>
-              Partners:
-              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
-              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
-              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <a href="/guide/">Methodology & Sources</a>
             </span>
           </div>
         </div>

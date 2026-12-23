@@ -9,7 +9,7 @@
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/guide/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/guide/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/guide/" />
+    <link rel="alternate" hreflang="zh" href="https://calcwisehub.com/zh/guide/" />
     <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/guide/" />
 
     <meta property="og:site_name" content="CalcwiseHub" />
@@ -26,10 +26,10 @@
     <meta name="twitter:description" content="Check loan amortization, compound interest and IRR formulas with worked examples. Learn how to change one assumption at a time and compare results." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.3" />
     <script>
-      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -40,7 +40,8 @@
       })();
     </script>
     <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","item":"https://calcwisehub.com/","position":1},{"@type":"ListItem","name":"Financial Calculator Formulas & Methodology","item":"https://calcwisehub.com/guide/","position":2}]},{"@context":"https://schema.org","@type":"Article","headline":"How to Check Financial Calculator Formulas","url":"https://calcwisehub.com/guide/","description":"Check loan amortization, compound interest and IRR formulas with worked examples. Learn how to change one assumption at a time and compare results.","author":{"@type":"Organization","name":"CalcwiseHub","url":"https://calcwisehub.com/"},"dateModified":"2026-12-23","inLanguage":"en-US"},{"@context":"https://schema.org","@type":"HowTo","name":"How to verify a financial scenario","url":"https://calcwisehub.com/guide/","step":[{"@type":"HowToStep","position":1,"name":"Check units and timing","text":"Choose one currency and confirm the payment dates. Enter 6.45 for 6.45% a year. Divide by 100 and then by 12 to get the monthly rate for the formula."},{"@type":"HowToStep","position":2,"name":"Reproduce the baseline","text":"Use the loan amount, term and rate above. Multiply the unrounded payment by the payment count and subtract principal to check total interest. Round only at the end."},{"@type":"HowToStep","position":3,"name":"Change one assumption","text":"Hold principal and term fixed. Change only the rate and compare monthly payments and interest with the matching row of the sensitivity table."},{"@type":"HowToStep","position":4,"name":"Save and reconcile","text":"Export the CSV and record your inputs, date and excluded fees. Compare the result with your agreement or statement, checking day counts, rounding and fees."}],"dateModified":"2026-12-23","inLanguage":"en-US"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a loan payment at zero interest?","acceptedAnswer":{"@type":"Answer","text":"Divide principal by the number of payments. This avoids dividing by zero in the interest-bearing equation."}},{"@type":"Question","name":"When does a monthly contribution start earning returns?","acceptedAnswer":{"@type":"Answer","text":"The compound interest calculator assumes deposits at the start of each month. End-of-month deposits earn one fewer month of growth."}},{"@type":"Question","name":"Should I use IRR or XIRR?","acceptedAnswer":{"@type":"Answer","text":"Use IRR for equally spaced annual cash flows. XIRR uses the actual days since the first cash flow divided by 365 for irregular dates."}}],"dateModified":"2026-12-23","inLanguage":"en-US"}]</script>
-    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
+    <script src="/assets/site.js?v=20261223.3" defer></script>
 
   </head>
   <body>
@@ -69,7 +70,7 @@
             <div class="nav__controls">
               <div class="lang-switch" role="group" aria-label="Language">
                 <a href="/guide/" class="is-active" hreflang="en">EN</a>
-                <a href="/zh/guide/" class="" hreflang="zh-CN">中文</a>
+                <a href="/zh/guide/" class="" hreflang="zh">中文</a>
               </div>
               <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
             </div>
@@ -86,7 +87,7 @@
             <span class="badge">Methodology &amp; Standards</span>
             <h1>How to Check Financial Calculator Formulas</h1>
 
-      <aside class="answer-first-box"><p>To verify a payment, divide the annual rate by 12 and multiply the term in years by 12. A $320,000 loan at 6.45% over 30 years gives $2,012.11 per month. Multiply the unrounded payment by 360 and subtract principal to check total interest of $404,358.43.</p> <div class="answer-first-meta"><span>Last verified: 2026-12-23</span> <a href="https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/" target="_blank" rel="noopener noreferrer">CFPB</a></div></aside>
+      <aside class="answer-first-box" data-answer-first data-answer-key="guide" data-verified-date="2026-12-23"><p>To verify a payment, divide the annual rate by 12 and multiply the term in years by 12. A $320,000 loan at 6.45% over 30 years gives $2,012.11 per month. Multiply the unrounded payment by 360 and subtract principal to check total interest of $404,358.43.</p> <div class="answer-first-meta"><span>Last verified: 2026-12-23</span> <a href="https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/" target="_blank" rel="noopener noreferrer">CFPB</a></div></aside>
       <h2>How to verify a financial scenario</h2>
       <ol class="verification-steps"><li><strong>Check units and timing</strong> Choose one currency and confirm the payment dates. Enter 6.45 for 6.45% a year. Divide by 100 and then by 12 to get the monthly rate for the formula.</li><li><strong>Reproduce the baseline</strong> Use the loan amount, term and rate above. Multiply the unrounded payment by the payment count and subtract principal to check total interest. Round only at the end.</li><li><strong>Change one assumption</strong> Hold principal and term fixed. Change only the rate and compare monthly payments and interest with the matching row of the sensitivity table.</li><li><strong>Save and reconcile</strong> Export the CSV and record your inputs, date and excluded fees. Compare the result with your agreement or statement, checking day counts, rounding and fees.</li></ol>
       <a href="/calculators/loan/">Loan Amortization &amp; Monthly Payment Calculator →</a>
@@ -104,6 +105,15 @@
         <p>Credit card payoff models iterate month-by-month, applying monthly periodic interest (<code>APR / 12</code>) against the remaining balance and enforcing a practical minimum dollar floor so payoff horizons reflect the real long-tail debt trap.</p>
         <h2>4. Business Margin, Markup & Tax Conventions</h2>
         <p>Business pricing tools strictly distinguish <strong>Profit Margin</strong> (<code>(Revenue − Cost) / Revenue</code>) from <strong>Markup</strong> (<code>(Revenue − Cost) / Cost</code>). The paycheck tool applies the withholding percentage you enter. The monthly salary model uses illustrative tax bands. Check current rules before filing.</p>
+        <h2>5. Authoritative Reference Sources & Formula Verification</h2>
+        <p>Every calculator equation and baseline worked example is cross-checked against public regulatory and statistical references before publication:</p>
+        <ul>
+          <li><strong>Mortgages, DTI & Revolving Credit:</strong> U.S. Consumer Financial Protection Bureau (<a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>) Regulation Z monthly amortization and periodic-rate conventions, alongside People's Bank of China (<a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">PBOC</a>) loan benchmarks for CNY examples.</li>
+          <li><strong>Compounding, Expense Ratios & Retirement Accounts:</strong> U.S. SEC <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a> compound interest & fee-drag definitions and <a href="https://www.irs.gov/retirement-plans" target="_blank" rel="noopener noreferrer">IRS</a> retirement plan publications (401(k) and Roth IRA rules).</li>
+          <li><strong>Inflation, Household Reserves & FX:</strong> Bureau of Labor Statistics (<a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">BLS CPI</a>) and <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener noreferrer">Federal Reserve</a> SHED / H.10 statistical series.</li>
+          <li><strong>Unit Economics, Sales Tax & VAT:</strong> U.S. Small Business Administration (<a href="https://www.sba.gov/" target="_blank" rel="noopener noreferrer">SBA</a>) financial management guides, IRS withholding resources, and State Taxation Administration (<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>) public VAT and individual income tax brackets.</li>
+          <li><strong>Automated Boundary & Residual Auditing:</strong> Our build pipeline verifies every baseline scenario against closed-form identities, zero-interest edge cases, and Newton-Raphson NPV convergence (<code>1e-8</code> tolerance), stamping each page with its latest verification date. Report any edge-case discrepancy to <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</li>
+        </ul>
 
       <h2>Frequently asked questions</h2>
       <div class="faq-list"><details class="faq-item"><summary>How do I calculate a loan payment at zero interest?</summary><p>Divide principal by the number of payments. This avoids dividing by zero in the interest-bearing equation.</p></details><details class="faq-item"><summary>When does a monthly contribution start earning returns?</summary><p>The compound interest calculator assumes deposits at the start of each month. End-of-month deposits earn one fewer month of growth.</p></details><details class="faq-item"><summary>Should I use IRR or XIRR?</summary><p>Use IRR for equally spaced annual cash flows. XIRR uses the actual days since the first cash flow divided by 365 for irregular dates.</p></details></div>
@@ -150,10 +160,8 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
             <span>
-              Partners:
-              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
-              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
-              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <a href="/guide/">Methodology & Sources</a>
             </span>
           </div>
         </div>

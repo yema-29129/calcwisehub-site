@@ -9,7 +9,7 @@
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/about/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/about/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/about/" />
+    <link rel="alternate" hreflang="zh" href="https://calcwisehub.com/zh/about/" />
     <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/about/" />
 
     <meta property="og:site_name" content="CalcwiseHub" />
@@ -26,10 +26,10 @@
     <meta name="twitter:description" content="Learn how CalcwiseHub builds 36 browser-based calculators, explains each formula and shows which assumptions affect your financial estimates." />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.3" />
     <script>
-      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -40,7 +40,8 @@
       })();
     </script>
     <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"en-US","description":"Transparent financial and business decision calculators for mortgages, compound investing, retirement, credit payoff, and profit margins.","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","item":"https://calcwisehub.com/","position":1},{"@type":"ListItem","name":"About CalcwiseHub | Our Calculator Design Principles","item":"https://calcwisehub.com/about/","position":2}]}]</script>
-    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
+    <script src="/assets/site.js?v=20261223.3" defer></script>
 
   </head>
   <body>
@@ -69,7 +70,7 @@
             <div class="nav__controls">
               <div class="lang-switch" role="group" aria-label="Language">
                 <a href="/about/" class="is-active" hreflang="en">EN</a>
-                <a href="/zh/about/" class="" hreflang="zh-CN">中文</a>
+                <a href="/zh/about/" class="" hreflang="zh">中文</a>
               </div>
               <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
             </div>
@@ -94,7 +95,14 @@
           <li><strong>Transparent Equations & Sensitivity Matrices:</strong> Every page exposes its underlying mathematical formula alongside automatic multi-scenario comparison tables and CSV export.</li>
           <li><strong>Zero Server Data Collection on Inputs:</strong> Every number you enter is calculated locally inside your browser. We never transmit or store your personal salary, loan balance, or business revenue on a backend database.</li>
         </ul>
-        <p>Have a formula suggestion or spotted an edge case? Reach our editorial team anytime via the <a href="/contact/" style="color:var(--accent);font-weight:600;">Contact & Feedback</a> page.</p>
+        <h2>Data Sources & Formula Verification Process</h2>
+        <p>Because financial calculations directly inform household borrowing, saving, and pricing decisions, every CalcwiseHub model follows a strict three-step editorial verification process:</p>
+        <ul>
+          <li><strong>Primary Institutional Benchmarks:</strong> Formulas and terminology align with published educational and regulatory definitions from the CFPB, IRS, SEC Investor.gov, Bureau of Labor Statistics (BLS), Federal Reserve, U.S. Small Business Administration (SBA), People's Bank of China (PBOC), and State Taxation Administration (Chinatax).</li>
+          <li><strong>Independent Closed-Form & Edge-Case Testing:</strong> Before any calculator goes live, outputs are tested against standard spreadsheet financial functions (<code>PMT</code>, <code>FV</code>, <code>IRR</code>, <code>XIRR</code>) across normal, zero-interest, and extreme-horizon inputs.</li>
+          <li><strong>Dated Baseline Summaries & Public Corrections:</strong> Each calculator displays a dated, step-by-step baseline verification box linking directly to the relevant institutional reference. Review our full mathematical conventions on the <a href="/guide/">Formula Methodology</a> page, or send corrections to <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</li>
+        </ul>
+        <p>Have a formula suggestion or spotted an edge case? Reach our editorial team anytime via the <a href="/contact/">Contact & Feedback</a> page or email <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</p>
 
           </article>
       </main>
@@ -139,10 +147,8 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. All rights reserved. Estimates are for informational planning only, not financial or tax advice.</span>
             <span>
-              Partners:
-              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
-              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">TMHZZ</a> ·
-              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <a href="/guide/">Methodology & Sources</a>
             </span>
           </div>
         </div>

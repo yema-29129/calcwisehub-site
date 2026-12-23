@@ -9,7 +9,7 @@
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/guide/" />
     <link rel="alternate" hreflang="en" href="https://calcwisehub.com/guide/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://calcwisehub.com/zh/guide/" />
+    <link rel="alternate" hreflang="zh" href="https://calcwisehub.com/zh/guide/" />
     <link rel="alternate" hreflang="x-default" href="https://calcwisehub.com/guide/" />
 
     <meta property="og:site_name" content="CalcwiseHub" />
@@ -26,10 +26,10 @@
     <meta name="twitter:description" content="从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261223.2" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261223.2" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261223.3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261223.3" />
     <script>
-      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581"};
+      window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
         try {
           var saved = localStorage.getItem("cw-theme");
@@ -40,7 +40,8 @@
       })();
     </script>
     <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"房贷摊销与复利IRR计算公式标准","item":"https://calcwisehub.com/zh/guide/","position":2}]},{"@context":"https://schema.org","@type":"Article","headline":"如何核对房贷摊销、复利和内部收益率公式","url":"https://calcwisehub.com/zh/guide/","description":"从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。","author":{"@type":"Organization","name":"CalcwiseHub","url":"https://calcwisehub.com/"},"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"HowTo","name":"如何核验一组财务测算结果","url":"https://calcwisehub.com/zh/guide/","step":[{"@type":"HowToStep","position":1,"name":"核对输入单位","text":"确认金额的币种、利率的周期和现金流日期。年利率填 3.25 表示 3.25%，代入月供公式前要除以 100 和 12。"},{"@type":"HowToStep","position":2,"name":"复算基准值","text":"用上方算例的本金、利率和期限复算等额本息月供。月供乘以还款月数再减去本金，即为总利息。中途保留精度，最后再四舍五入。"},{"@type":"HowToStep","position":3,"name":"一次只改一个条件","text":"保持本金和年限不变，只调整年利率。对照敏感度表中的月供和总利息，确认变化方向与金额。"},{"@type":"HowToStep","position":4,"name":"留存结果并核对账单","text":"导出 CSV，另行记下输入、日期和未计入的费用。与合同或账单核对计息天数、舍入方式及手续费。"}],"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"年利率为零时，等额本息月供怎么算？","acceptedAnswer":{"@type":"Answer","text":"用本金直接除以总还款月数。没有利息，也就无需使用分母为零的含息公式。"}},{"@type":"Question","name":"定投从月初还是月末开始计息？","acceptedAnswer":{"@type":"Answer","text":"本工具的按月定投假设月初投入，当月就开始计息。改为月末投入时，每笔供款少计一个月的收益。"}},{"@type":"Question","name":"什么时候用 XIRR？","acceptedAnswer":{"@type":"Answer","text":"现金流日期不等距时使用 XIRR，按相隔天数除以 365 折算年数。等间隔年度现金流可用 IRR。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
-    <script src="/assets/site.js?v=20261223.2" defer></script>
+    <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
+    <script src="/assets/site.js?v=20261223.3" defer></script>
 
   </head>
   <body>
@@ -69,7 +70,7 @@
             <div class="nav__controls">
               <div class="lang-switch" role="group" aria-label="Language">
                 <a href="/guide/" class="" hreflang="en">EN</a>
-                <a href="/zh/guide/" class="is-active" hreflang="zh-CN">中文</a>
+                <a href="/zh/guide/" class="is-active" hreflang="zh">中文</a>
               </div>
               <button type="button" class="glass-btn icon-btn" data-theme-toggle aria-label="切换深浅主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
             </div>
@@ -86,7 +87,7 @@
             <span class="badge">公式标准与方法论</span>
             <h1>如何核对房贷摊销、复利和内部收益率公式</h1>
 
-      <aside class="answer-first-box"><p>核对等额本息月供，先把年利率除以12，再把年限换成月数。以贷款100万元、年利率3.25%、期限30年为例，月供为¥4,352.06。用未取整的月供乘期数再减本金，就能核对总利息。</p> <div class="answer-first-meta"><span>最后核验：2026-12-23</span> <a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">中国人民银行</a></div></aside>
+      <aside class="answer-first-box" data-answer-first data-answer-key="guide" data-verified-date="2026-12-23"><p>核对等额本息月供，先把年利率除以12，再把年限换成月数。以贷款100万元、年利率3.25%、期限30年为例，月供为¥4,352.06。用未取整的月供乘期数再减本金，就能核对总利息。</p> <div class="answer-first-meta"><span>最后核验：2026-12-23</span> <a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">中国人民银行</a></div></aside>
       <h2>如何核验一组财务测算结果</h2>
       <ol class="verification-steps"><li><strong>核对输入单位</strong> 确认金额的币种、利率的周期和现金流日期。年利率填 3.25 表示 3.25%，代入月供公式前要除以 100 和 12。</li><li><strong>复算基准值</strong> 用上方算例的本金、利率和期限复算等额本息月供。月供乘以还款月数再减去本金，即为总利息。中途保留精度，最后再四舍五入。</li><li><strong>一次只改一个条件</strong> 保持本金和年限不变，只调整年利率。对照敏感度表中的月供和总利息，确认变化方向与金额。</li><li><strong>留存结果并核对账单</strong> 导出 CSV，另行记下输入、日期和未计入的费用。与合同或账单核对计息天数、舍入方式及手续费。</li></ol>
       <a href="/zh/calculators/loan/">贷款月供与总利息计算器 →</a>
@@ -103,6 +104,14 @@
         <p>信用卡最低还款模型按月逐期迭代计息（<code>年利率 ÷ 12</code>）并设置最低还款额下限，真实还原长期只还最低额的时间成本与利息累积。</p>
         <h2>四、商业毛利率、加价率与税后估算</h2>
         <p>经营核算严格区分<strong>销售利润率（利润 ÷ 营业收入）</strong>与<strong>成本加价率（利润 ÷ 总成本）</strong>。时薪工具按输入的预扣比例估算。个税工具按全年收入稳定的假设估算月均税额，英文版采用示例税档。申报前请另行核对适用规定。</p>
+        <h2>五、权威数据源参考与公式核验标准</h2>
+        <p>本站每款计算器的公式口径与基准算例均对照公开监管与统计机构文档完成交叉核验：</p>
+        <ul>
+          <li><strong>信贷摊销与负债率：</strong>参考中国人民银行（<a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">PBOC</a>）商业房贷计息口径及美国消费者金融保护局（<a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>）信贷披露标准。</li>
+          <li><strong>复利、基金费率与养老账户：</strong>参考中国投资者网（<a href="https://www.investor.org.cn/" target="_blank" rel="noopener noreferrer">Investor.org.cn</a>）、美国证监会 <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a> 复利与管理费损耗说明及美国国税局（<a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">IRS</a>）退休账户规则。</li>
+          <li><strong>通胀、汇率与税务核算：</strong>参考国家统计局居民消费价格指数（CPI）、国家税务总局（<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>）增值税与综合所得累进税率表，以及美国劳工统计局（BLS）、中小企业管理局（SBA）公开财务指南。</li>
+          <li><strong>构建期自动化校验：</strong>每次发布均对零利率边界、期初/期末现金流折现残差（<code>1e-8</code> 容差）及中英文基准算例执行自动复算，并在页面顶部标注核验日期。如发现任何边界误差，请发邮件至 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>。</li>
+        </ul>
 
       <h2>常见问题</h2>
       <div class="faq-list"><details class="faq-item"><summary>年利率为零时，等额本息月供怎么算？</summary><p>用本金直接除以总还款月数。没有利息，也就无需使用分母为零的含息公式。</p></details><details class="faq-item"><summary>定投从月初还是月末开始计息？</summary><p>本工具的按月定投假设月初投入，当月就开始计息。改为月末投入时，每笔供款少计一个月的收益。</p></details><details class="faq-item"><summary>什么时候用 XIRR？</summary><p>现金流日期不等距时使用 XIRR，按相隔天数除以 365 折算年数。等间隔年度现金流可用 IRR。</p></details></div>
@@ -149,10 +158,8 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              合作伙伴：
-              <a href="https://fitcalcify.com/" target="_blank" rel="noopener noreferrer">FitCalcify</a> ·
-              <a href="https://tmhzz.com/" target="_blank" rel="noopener noreferrer">天马黑珍珠社群</a> ·
-              <a href="https://vooqqqm.com/" target="_blank" rel="noopener noreferrer">HIAMA</a>
+              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>
         </div>

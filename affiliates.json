@@ -1,0 +1,149 @@
+{
+  "_comment": "Contextual Next Step Card configuration bound by calculator slug. Cards stay hidden while url is empty ('') or enabled is false. Fill in an https:// URL (either top-level or inside en/zh) and rebuild to render automatically with rel='sponsored noopener noreferrer' and commission disclosure.",
+  "offers": {
+    "emergency-fund": {
+      "slotType": "hysa-comparison",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Cash Reserve Yield",
+        "title": "Compare High-Yield Savings Accounts (HYSA) for Your Emergency Fund",
+        "description": "Keep your 3–6 month emergency reserve liquid and FDIC-insured while earning competitive APY instead of near-zero checking interest.",
+        "ctaLabel": "Compare High-Yield Savings Rates →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 备用金流动性管理",
+        "title": "对比高流动性活期理财与大额存单收益方案",
+        "description": "紧急备用金应兼顾随时支取与稳健收益，避免长期闲置在极低利率活期账户中贬值。",
+        "ctaLabel": "查看备用金账户对比 →",
+        "url": ""
+      }
+    },
+    "savings-goal": {
+      "slotType": "hysa-comparison",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Goal-Based Savings",
+        "title": "Accelerate Your Target With a High-Yield Savings Bucket",
+        "description": "A higher APY reduces the monthly deposit required to hit your target deadline without exposing short-term cash to equity drawdowns.",
+        "ctaLabel": "Compare Top HYSA Accounts →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 目标专户储蓄",
+        "title": "使用独立专户与稳健利率工具加速达成存钱目标",
+        "description": "更高的存款年化收益率可直接降低每月所需存入金额，适合中短期确定性资金规划。",
+        "ctaLabel": "查看目标储蓄工具对比 →",
+        "url": ""
+      }
+    },
+    "credit-card-minimum": {
+      "slotType": "balance-transfer-consolidation",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Lower Your APR",
+        "title": "Explore 0% Intro APR Balance Transfer & Debt Consolidation Options",
+        "description": "Moving high-APR revolving debt to a 0% intro APR balance transfer card or fixed-rate consolidation loan directs every dollar toward principal.",
+        "ctaLabel": "Compare 0% APR & Consolidation Options →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 降低负债利率",
+        "title": "评估低息账单重组与正规低利率置换方案",
+        "description": "若当前循环年化利率偏高，优先用更低固定利率方案替换高息循环欠款，让每月还款真正削减本金。",
+        "ctaLabel": "查看低息债务优化方案 →",
+        "url": ""
+      }
+    },
+    "credit-card-interest": {
+      "slotType": "balance-transfer-consolidation",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Stop Compounding APR",
+        "title": "Compare 0% Intro APR Balance Transfer Cards & Fixed Payoff Loans",
+        "description": "Eliminate 20%+ revolving periodic interest during your payoff window so monthly payments retire principal months or years sooner.",
+        "ctaLabel": "Check Balance Transfer & Payoff Rates →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 减少滚动利息",
+        "title": "对比更低年化成本的还款与账单结清工具",
+        "description": "避免长期按日或按月复利滚动计息，对比更低成本的分期或固定利率结清路径。",
+        "ctaLabel": "对比低成本还款渠道 →",
+        "url": ""
+      }
+    },
+    "loan": {
+      "slotType": "mortgage-rate-comparison",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Rate Shopping",
+        "title": "Compare Live Mortgage & Personal Loan APR Quotes Across Lenders",
+        "description": "Even a 0.25%–0.50% lower APR on a long-term loan can save tens of thousands in lifetime interest. Compare multiple Loan Estimates side by side.",
+        "ctaLabel": "Compare Current Loan & Mortgage Rates →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 多机构利率比价",
+        "title": "对比不同银行按揭与个人信贷年化利率方案",
+        "description": "长周期贷款对年利率极度敏感，签约前横向核对多家机构的实际年化利率（APR）与提前还款条款。",
+        "ctaLabel": "查看最新信贷利率对比 →",
+        "url": ""
+      }
+    },
+    "mortgage-rate-change": {
+      "slotType": "mortgage-rate-comparison",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Refinance Check",
+        "title": "Check Current Mortgage Refinance Rates & Break-Even Closing Costs",
+        "description": "Compare today's fixed refinance APRs against your existing note rate to verify whether monthly savings clear closing costs within your stay.",
+        "ctaLabel": "Compare Refinance Lender Rates →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 转按揭与重定价核对",
+        "title": "核对最新房贷重定价基准与低息置换成本",
+        "description": "结合剩余年限与手续费测算盈亏平衡月数，确认利率下调后的真实净省息空间。",
+        "ctaLabel": "查看房贷利率对比工具 →",
+        "url": ""
+      }
+    },
+    "profit-margin": {
+      "slotType": "ecommerce-finance-saas",
+      "url": "",
+      "en": {
+        "badge": "Next Step · Automated Unit Economics",
+        "title": "Track Real-Time SKU Profit Margins, COGS & Ad Spend Automatically",
+        "description": "Sync store revenue, payment fees, shipping costs, and COGS in one bookkeeping dashboard so margin erosion never catches you off guard.",
+        "ctaLabel": "Compare Small-Business Accounting & Margin Tools →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 经营毛利自动化核算",
+        "title": "用数字化进销存与财务SaaS实时追踪单品净利润",
+        "description": "自动汇总订单收入、进货成本、平台佣金与推广费，随时预警低毛利或亏损 SKU。",
+        "ctaLabel": "对比电商与小微财务核算工具 →",
+        "url": ""
+      }
+    },
+    "gross-margin": {
+      "slotType": "ecommerce-finance-saas",
+      "url": "",
+      "en": {
+        "badge": "Next Step · COGS & Pricing Ops",
+        "title": "Automate Landed COGS, Inventory Valuation & Gross Margin Tracking",
+        "description": "Replace manual spreadsheets with automated SKU-level gross margin reporting across Shopify, Amazon, and wholesale channels.",
+        "ctaLabel": "Explore E-Commerce Profit & Bookkeeping Tools →",
+        "url": ""
+      },
+      "zh": {
+        "badge": "下一步建议 · 进销差价与库存核算",
+        "title": "自动化管理多渠道商品进货成本（COGS）与实时毛利率",
+        "description": "告别手工表格漏算运费与损耗，按批次精准核算每件商品的真实毛利空间。",
+        "ctaLabel": "查看商品毛利与进销存工具 →",
+        "url": ""
+      }
+    }
+  }
+}
