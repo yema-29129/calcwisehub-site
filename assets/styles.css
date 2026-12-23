@@ -584,7 +584,7 @@ main.page-stack {
   color: var(--accent);
 }
 
-/* 首页首屏旗舰工作台 */
+/* 首页首屏快速计算区 */
 .workbench-card {
   padding: 22px;
   display: flex;

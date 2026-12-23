@@ -125,7 +125,7 @@ function renderLayout({
   const lp = (r) => routePath(lang, r);
 
   const navItems = [
-    ["/", isZh ? "工作台首页" : "Overview"],
+    ["/", isZh ? "首页" : "Home"],
     ["/calculators/", isZh ? "全部计算器" : "All Calculators"],
     ["/guide/", isZh ? "公式与方法论" : "Methodology"],
   ];
@@ -217,7 +217,7 @@ function renderLayout({
                 <strong>CalcwiseHub</strong>
                 <span class="status-pill"><span class="dot pulse" aria-hidden="true"></span>${isZh ? "实时演算" : "Live Engine"}</span>
               </span>
-              <span>${isZh ? "财务与商业决策计算工作台" : "Financial & Business Decision Calculators"}</span>
+              <span>${isZh ? "财务与商业计算器" : "Financial & Business Calculators"}</span>
             </span>
           </a>
 
@@ -390,7 +390,7 @@ function buildHomeHtml(lang, engine, h1, titleFor) {
     <section class="workbench-card glass-card" data-home-workbench>
       <div class="workbench-top">
         <div class="workbench-intro">
-          <span class="badge">${isZh ? "即时决策工作台 · 36 款精选财务模型" : "Interactive Decision Workbench · 36 Verified Financial Models"}</span>
+          <span class="badge">${isZh ? "在线快速计算 · 36 款财务工具" : "Quick Calculator · 36 Financial Tools"}</span>
           <h1>${escapeHtml(h1)}</h1>
           <p>${
             isZh
@@ -937,7 +937,7 @@ function buildAll() {
         <h1>We moved or consolidated this calculator</h1>
         <p style="max-width:520px;margin:0 auto 20px;"> CalcwiseHub focuses exclusively on 36 high-precision financial and business decision calculators. Use the directory below to jump straight to the right model.</p>
         <div class="action-group" style="justify-content:center;">
-          <a class="glass-btn primary" href="/">Open Interactive Workbench</a>
+          <a class="glass-btn primary" href="/">Back to Home</a>
           <a class="glass-btn" href="/calculators/">Browse All 36 Calculators</a>
         </div>
       </section>
