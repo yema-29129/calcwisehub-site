@@ -1132,7 +1132,7 @@ function buildAll() {
   const slugs = Object.keys(enEngine.calculatorConfigs);
 
   const retiredSlugs = ["area","arithmetic-sequence","asset-allocation","bmi","bmr","body-fat","calorie-needs","carb-intake","cash-flow-forecast","cost-of-living","countdown","credit-card-points","cube-root","data-distribution","date-days","delayed-retirement","deposit","derivative","discount","dividend-growth","due-date","equation-solver","etf-sip","exponent","fat-intake","fraction","geometric-sequence","integral","investment-goal","limit","linear-equation","logarithm","maternity-leave","matrix","mean","median","ovulation","percentage","permutation-combination","probability","protein-intake","provident-fund-loan","quadratic-equation","retirement-date","running-calories","scientific-calculator","scientific-notation","sequence","social-security","square-root","stamp-duty","standard-deviation","stock-average-cost","stock-fee","swimming-calories","time-difference","tip","treasury-yield","trigonometry","unit-converter","variance","vector","volume","walking-calories","work-hours"];
-  console.log(`Active calculators: ${slugs.length}, retired slugs redirected: ${retiredSlugs.length}`);
+  console.log(`Active calculators: ${slugs.length}, retired slugs (410 Gone): ${retiredSlugs.length}`);
 
   const canonicalRoutes = [
     "/", "/calculators/", "/guides/", ...slugs.map(slug => `/calculators/${slug}/`),
@@ -1491,27 +1491,11 @@ function buildAll() {
   });
   writePage(path.join(ROOT, "404.html"), html404);
 
-  // 6. Cloudflare Pages _redirects (301 consolidation so zero crawl equity is lost!)
+  // 6. Cloudflare Pages _redirects (retired locales & retired calculator slugs return 410 Gone in functions/_middleware.js)
   const redirectLines = [
-    "# Consolidate former /en/* URLs to root English canonicals",
+    "# Consolidate former /en/* URLs for active pages to root English canonicals",
     "/en / 301",
     "/en/* /:splat 301",
-    "",
-    "# Consolidate retired machine-translated locales cleanly to English canonicals",
-    ...["ar", "de", "es", "fr", "hi", "ja", "ko", "pt", "ru"].flatMap((code) => [
-      `/${code} / 301`,
-      `/${code}/* /:splat 301`,
-    ]),
-    "",
-    `# Redirect all ${retiredSlugs.length} retired utility/health/math slugs to the financial calculator hub`,
-    "/calculators/provident-fund-loan/* /zh/calculators/combination-loan/ 301",
-    ...retiredSlugs
-      .filter((s) => s !== "provident-fund-loan")
-      .flatMap((s) => [
-        `/calculators/${s} /calculators/ 301`,
-        `/calculators/${s}/* /calculators/ 301`,
-        `/zh/calculators/${s}/* /zh/calculators/ 301`,
-      ]),
   ];
   fs.writeFileSync(path.join(ROOT, "_redirects"), redirectLines.join("\n") + "\n", "utf8");
 
