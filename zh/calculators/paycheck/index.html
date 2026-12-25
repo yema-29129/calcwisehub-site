@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>时薪与排班月到手工资计算器</title>
-    <meta name="description" content="时薪不变，每周多排几个小时班，一个月能多拿多少钱？按每周工时和月均周数换算税前工资，再扣除预估税费，对比不同排班下的月到手收入。" />
+    <title>时薪与排班工时换算税后月收入计算器</title>
+    <meta name="description" content="填写时薪、每周工时、月均周数和预估扣缴比例，先按排班换算税前收入，再估算每月到账的工资。可比较不同工时下税前与税后金额，评估兼职、增班或改班对整月预算的影响。测算在浏览器进行，导出表后可结合实际工资单上的代扣的各项税费逐项复核。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/paycheck/" />
@@ -15,19 +15,19 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="时薪与排班月到手工资计算器" />
-    <meta property="og:description" content="时薪不变，每周多排几个小时班，一个月能多拿多少钱？按每周工时和月均周数换算税前工资，再扣除预估税费，对比不同排班下的月到手收入。" />
+    <meta property="og:title" content="时薪与排班工时换算税后月收入计算器" />
+    <meta property="og:description" content="填写时薪、每周工时、月均周数和预估扣缴比例，先按排班换算税前收入，再估算每月到账的工资。可比较不同工时下税前与税后金额，评估兼职、增班或改班对整月预算的影响。测算在浏览器进行，导出表后可结合实际工资单上的代扣的各项税费逐项复核。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/paycheck/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="时薪与排班月到手工资计算器" />
-    <meta name="twitter:description" content="时薪不变，每周多排几个小时班，一个月能多拿多少钱？按每周工时和月均周数换算税前工资，再扣除预估税费，对比不同排班下的月到手收入。" />
+    <meta name="twitter:title" content="时薪与排班工时换算税后月收入计算器" />
+    <meta name="twitter:description" content="填写时薪、每周工时、月均周数和预估扣缴比例，先按排班换算税前收入，再估算每月到账的工资。可比较不同工时下税前与税后金额，评估兼职、增班或改班对整月预算的影响。测算在浏览器进行，导出表后可结合实际工资单上的代扣的各项税费逐项复核。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261224.1" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261224.1" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261225.1" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261225.1" />
     <script>
       window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
@@ -39,10 +39,10 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/favicon.svg"},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"时薪与排班月到手工资计算器","item":"https://calcwisehub.com/zh/calculators/paycheck/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"时薪与排班月到手工资计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/paycheck/","description":"时薪不变，每周多排几个小时班，一个月能多拿多少钱？按每周工时和月均周数换算税前工资，再扣除预估税费，对比不同排班下的月到手收入。","publisher":{"@id":"https://calcwisehub.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/logo.png","width":512,"height":512},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"时薪与排班工时换算税后月收入计算器","item":"https://calcwisehub.com/zh/calculators/paycheck/","position":3}]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://calcwisehub.com/zh/calculators/paycheck/#webpage","name":"时薪与排班工时换算税后月收入计算器","url":"https://calcwisehub.com/zh/calculators/paycheck/","description":"填写时薪、每周工时、月均周数和预估扣缴比例，先按排班换算税前收入，再估算每月到账的工资。可比较不同工时下税前与税后金额，评估兼职、增班或改班对整月预算的影响。测算在浏览器进行，导出表后可结合实际工资单上的代扣的各项税费逐项复核。","isPartOf":{"@id":"https://calcwisehub.com/#website"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"结果是精确工资单吗？","acceptedAnswer":{"@type":"Answer","text":"不是，它更适合作为快速估算和比较。"}},{"@type":"Question","name":"毛利率（Margin）和加价率（Markup）有什么区别？","acceptedAnswer":{"@type":"Answer","text":"利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。"}},{"@type":"Question","name":"谈薪或接单报价时为什么要先折算有效税负？","acceptedAnswer":{"@type":"Answer","text":"累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
     <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
-    <script src="/assets/site.js?v=20261224.1" defer></script>
-    <script src="/assets/calculators.js?v=20261224.1" defer></script>
+    <script src="/assets/site.js?v=20261225.1" defer></script>
+    <script src="/assets/calculators.js?v=20261225.1" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -374,7 +374,7 @@
                   <span class="badge">典型薪资算例 · 全年2080工时</span>
                 </div>
                 <h3>年薪12万等于时薪多少钱（周薪与月到手工资换算）</h3>
-                <p>按每周40小时、全年52周共2080工时折算，税前年薪12万元约合时薪57.69元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。</p>
+                <p>税前年薪12万元，按每周40小时和每年52周折算，约合时薪57.69元。用表格比较每周35、40或45小时下的有效时薪，再按示例预扣比例估计月到手收入。可在下方改成你的每周工时与扣缴比例，导出实时测算表，核对排班改变时一小时收入的变化。</p>
               </div>
               <div class="calc-card__foot">
                 <span>120,000 ÷ 2080工时 ≈ 57.69元/时</span>
@@ -388,7 +388,7 @@
                   <span class="badge">典型薪资算例 · 全年2080工时</span>
                 </div>
                 <h3>年薪15万等于时薪多少钱（周薪与月到手工资换算）</h3>
-                <p>按每周40小时、全年52周共2080工时折算，税前年薪15万元约合时薪72.12元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。</p>
+                <p>年薪15万元时，用总薪资除以全年工作小时数，就能把固定年薪换成可跨岗位比较的时薪。按每周40小时约为72.12元，表中也列出35与45小时的情形，以及按16%预扣比例估算的月净收入。调整扣缴和实际排班后可导出数据，用于比较两份岗位报价。</p>
               </div>
               <div class="calc-card__foot">
                 <span>150,000 ÷ 2080工时 ≈ 72.12元/时</span>
@@ -402,7 +402,7 @@
                   <span class="badge">典型薪资算例 · 全年2080工时</span>
                 </div>
                 <h3>年薪20万等于时薪多少钱（周薪与月到手工资换算）</h3>
-                <p>按每周40小时、全年52周共2080工时折算，税前年薪20万元约合时薪96.15元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。</p>
+                <p>年薪20万元换算时薪，关键看全年实际工作多长时间。每周40小时、全年52周时约为每小时96.15元。分别对照35、40和45小时排班，查看固定年薪下有效时薪的变化，并用18%示例预扣比例估算月到手。可用自己的预扣率改算并导出表格。</p>
               </div>
               <div class="calc-card__foot">
                 <span>200,000 ÷ 2080工时 ≈ 96.15元/时</span>
@@ -416,7 +416,7 @@
                   <span class="badge">典型薪资算例 · 全年2080工时</span>
                 </div>
                 <h3>年薪25万等于时薪多少钱（周薪与月到手工资换算）</h3>
-                <p>按每周40小时、全年52周共2080工时折算，税前年薪25万元约合时薪120.19元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。</p>
+                <p>税前年薪25万元按标准全职排班折合约120.19元一小时。若每周工作35或45小时而年薪维持不变，比较表可直接显示有效时薪差多少；示例还拆解工资和按20%预扣估计的月净收入。把实际工时和扣缴比例填入工具，保存 CSV 便于评估工时增加后的报价。</p>
               </div>
               <div class="calc-card__foot">
                 <span>250,000 ÷ 2080工时 ≈ 120.19元/时</span>
@@ -430,7 +430,7 @@
                   <span class="badge">典型薪资算例 · 全年2080工时</span>
                 </div>
                 <h3>年薪30万等于时薪多少钱（周薪与月到手工资换算）</h3>
-                <p>按每周40小时、全年52周共2080工时折算，税前年薪30万元约合时薪144.23元。可微调每周工时与预扣税率，实时对比税前月薪与到手收入。</p>
+                <p>拿到30万元年薪报价时，把它除以全年2080工时可得约144.23元时薪。对照35、40、45小时三档的有效时薪及按22%预扣估计的到手月薪，分清长工时与高年薪的影响。可修改页面预填的工时和预扣比例，再把测算表留给自己比较不同工作机会。</p>
               </div>
               <div class="calc-card__foot">
                 <span>300,000 ÷ 2080工时 ≈ 144.23元/时</span>
@@ -444,7 +444,7 @@
                   <span class="badge">时薪转年薪算例 · 30h/35h/40h对比</span>
                 </div>
                 <h3>时薪60元一年能挣多少钱（全职与兼职月到手换算）</h3>
-                <p>按每周工作40小时、全年52周满勤计算，时薪60元对应税前年薪12.48万元（月均税前10392元）。支持实时对比30h、35h兼职与全职税后收入。</p>
+                <p>时薪60元、每周工作40小时、全年52周满勤时，税前年薪是12.48万元。用30、35和40小时排班对照兼职与全职的税前工资，再按15%示例预扣估算月到手。输入自己的排班、月均周数或扣缴比例可当场重算，导出的表格可用于核对实际工资。</p>
               </div>
               <div class="calc-card__foot">
                 <span>每周40小时 = 税前年薪 124,800 元</span>
@@ -472,7 +472,7 @@
                   <div class="calc-card__top">
                     <span class="badge">税务 / 薪资</span>
                   </div>
-                  <h3>个人所得税与税后到手月薪计算器</h3>
+                  <h3>个人所得税与五险一金扣除后月薪计算器</h3>
                   <p>快速估算税后收入，帮助你判断跳槽、谈薪或跨城市工作的真实到手变化。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -486,7 +486,7 @@
                   <div class="calc-card__top">
                     <span class="badge">储蓄 / 现金流</span>
                   </div>
-                  <h3>月度收支预算与储蓄率计算器</h3>
+                  <h3>家庭月度收支预算与结余储蓄率计算器</h3>
                   <p>把收入和主要支出分类放进同一页，快速看清剩余结余和储蓄空间。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -586,7 +586,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器（等额本息对照表）</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与按成本加价百分比计算器</a>
               </div>
             </div>
 
@@ -608,7 +608,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> ·
               <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>

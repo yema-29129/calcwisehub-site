@@ -1,7 +1,8 @@
 // Cloudflare Pages Middleware:
 // 1. Emit HTTP 410 Gone before static asset lookup and _redirects for retired machine-translated
 //    locales and retired non-financial / utility calculator slugs to prevent Soft 404s.
-// 2. Ensure preview/mirror domains (e.g. *.pages.dev) always emit X-Robots-Tag: noindex, nofollow
+// 2. Redirect the www domain to the canonical host and normalize the legacy English prefix.
+// 3. Ensure preview/mirror domains (e.g. *.pages.dev) always emit X-Robots-Tag: noindex, nofollow
 //    while preserving full indexability on the canonical domain https://calcwisehub.com.
 
 const RETIRED_LOCALE_RE = /^\/(ar|de|es|fr|hi|ja|ko|pt|ru)(?:\/|$)/i;
@@ -125,9 +126,20 @@ export async function onRequest(context) {
     });
   }
 
+  if (url.hostname.toLowerCase() === "www.calcwisehub.com") {
+    const targetPath = pathname === "/en" || pathname === "/en/" ? "/" : pathname.replace(/^\/en(?=\/)/i, "");
+    return new Response(null, {
+      status: 301,
+      headers: {
+        "Location": `https://calcwisehub.com${targetPath}${url.search}`,
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
+
   const response = await context.next();
 
-  if (url.hostname !== "calcwisehub.com") {
+  if (url.hostname.toLowerCase() !== "calcwisehub.com") {
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex, nofollow");
     return new Response(response.body, {

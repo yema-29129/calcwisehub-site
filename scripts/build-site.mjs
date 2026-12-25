@@ -9,7 +9,7 @@ import { GUIDES } from "./guides-data.mjs";
 
 const ROOT = process.cwd();
 const DOMAIN = "https://calcwisehub.com";
-const ASSET_VER = "20261224.1";
+const ASSET_VER = "20261225.1";
 const TODAY = "2026-12-23";
 const AFFILIATES = JSON.parse(fs.readFileSync(path.join(ROOT, "affiliates.json"), "utf8"));
 const SCENARIOS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/scenarios.json"), "utf8")).scenarios || [];
@@ -324,7 +324,9 @@ function renderLayout({
       url: `${DOMAIN}/`,
       logo: {
         "@type": "ImageObject",
-        url: `${DOMAIN}/assets/favicon.svg`,
+        url: `${DOMAIN}/assets/logo.png`,
+        width: 512,
+        height: 512,
       },
       email: "contact@calcwisehub.com",
       contactPoint: {
@@ -364,7 +366,7 @@ function renderLayout({
   ].map(item => ({
     "@context": "https://schema.org",
     ...item,
-    ...(!["BreadcrumbList", "Organization"].includes(item["@type"]) ? { dateModified: TODAY, inLanguage: isZh ? "zh-CN" : "en-US" } : {}),
+    ...(!["BreadcrumbList", "Organization", "WebAPI"].includes(item["@type"]) ? { dateModified: TODAY, inLanguage: isZh ? "zh-CN" : "en-US" } : {}),
   }));
 
   return `<!DOCTYPE html>
@@ -504,7 +506,7 @@ function renderLayout({
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. ${isZh ? "保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。" : "All rights reserved. Estimates are for informational planning only, not financial or tax advice."}</span>
             <span>
-              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> ·
               <a href="${lp("/guide/")}">${isZh ? "公式与数据源核验" : "Methodology & Sources"}</a>
             </span>
           </div>
@@ -792,8 +794,8 @@ const STATIC_PAGES = {
           <li><strong>Mortgages, DTI & Revolving Credit:</strong> U.S. Consumer Financial Protection Bureau (<a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>) Regulation Z monthly amortization and periodic-rate conventions, alongside People's Bank of China (<a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">PBOC</a>) loan benchmarks for CNY examples.</li>
           <li><strong>Compounding, Expense Ratios & Retirement Accounts:</strong> U.S. SEC <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a> compound interest & fee-drag definitions and <a href="https://www.irs.gov/retirement-plans" target="_blank" rel="noopener noreferrer">IRS</a> retirement plan publications (401(k) and Roth IRA rules).</li>
           <li><strong>Inflation, Household Reserves & FX:</strong> Bureau of Labor Statistics (<a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">BLS CPI</a>) and <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener noreferrer">Federal Reserve</a> SHED / H.10 statistical series.</li>
-          <li><strong>Unit Economics, Sales Tax & VAT:</strong> U.S. Small Business Administration (<a href="https://www.sba.gov/" target="_blank" rel="noopener noreferrer">SBA</a>) financial management guides, IRS withholding resources, and State Taxation Administration (<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>) public VAT and individual income tax brackets.</li>
-          <li><strong>Automated Boundary & Residual Auditing:</strong> Our build pipeline verifies every baseline scenario against closed-form identities, zero-interest edge cases, and Newton-Raphson NPV convergence (<code>1e-8</code> tolerance), stamping each page with its latest verification date. Report any edge-case discrepancy to <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</li>
+          <li><strong>Unit Economics, Sales Tax & VAT:</strong> <a href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener noreferrer">IRS Small Business &amp; Self-Employed Tax Center</a> resources on business expenses and withholding, and State Taxation Administration (<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>) public VAT and individual income tax brackets.</li>
+          <li><strong>Automated Boundary & Residual Auditing:</strong> Our build pipeline verifies every baseline scenario against closed-form identities, zero-interest edge cases, and Newton-Raphson NPV convergence (<code>1e-8</code> tolerance), stamping each page with its latest verification date. Report any edge-case discrepancy to <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off-->.</li>
         </ul>
       `,
     },
@@ -817,8 +819,8 @@ const STATIC_PAGES = {
         <ul>
           <li><strong>信贷摊销与负债率：</strong>参考中国人民银行（<a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">PBOC</a>）商业房贷计息口径及美国消费者金融保护局（<a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>）信贷披露标准。</li>
           <li><strong>复利、基金费率与养老账户：</strong>参考中国投资者网（<a href="https://www.investor.org.cn/" target="_blank" rel="noopener noreferrer">Investor.org.cn</a>）、美国证监会 <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a> 复利与管理费损耗说明及美国国税局（<a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">IRS</a>）退休账户规则。</li>
-          <li><strong>通胀、汇率与税务核算：</strong>参考国家统计局居民消费价格指数（CPI）、国家税务总局（<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>）增值税与综合所得累进税率表，以及美国劳工统计局（BLS）、中小企业管理局（SBA）公开财务指南。</li>
-          <li><strong>构建期自动化校验：</strong>每次发布均对零利率边界、期初/期末现金流折现残差（<code>1e-8</code> 容差）及中英文基准算例执行自动复算，并在页面顶部标注核验日期。如发现任何边界误差，请发邮件至 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>。</li>
+          <li><strong>通胀、汇率与税务核算：</strong>参考国家统计局居民消费价格指数（CPI）、国家税务总局（<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>）增值税与综合所得累进税率表，以及美国劳工统计局（BLS）、<a href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener noreferrer">美国国税局小企业与自雇人士税务中心</a>公开税务资料。</li>
+          <li><strong>构建期自动化校验：</strong>每次发布均对零利率边界、期初/期末现金流折现残差（<code>1e-8</code> 容差）及中英文基准算例执行自动复算，并在页面顶部标注核验日期。如发现任何边界误差，请发邮件至 <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off-->。</li>
         </ul>
       `,
     },
@@ -838,11 +840,11 @@ const STATIC_PAGES = {
         <h2>Data Sources & Formula Verification Process</h2>
         <p>Because financial calculations directly inform household borrowing, saving, and pricing decisions, every CalcwiseHub model follows a strict three-step editorial verification process:</p>
         <ul>
-          <li><strong>Primary Institutional Benchmarks:</strong> Formulas and terminology align with published educational and regulatory definitions from the CFPB, IRS, SEC Investor.gov, Bureau of Labor Statistics (BLS), Federal Reserve, U.S. Small Business Administration (SBA), People's Bank of China (PBOC), and State Taxation Administration (Chinatax).</li>
+          <li><strong>Primary Institutional Benchmarks:</strong> Formulas and terminology align with published educational and regulatory definitions from the CFPB, IRS, SEC Investor.gov, Bureau of Labor Statistics (BLS), Federal Reserve, <a href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener noreferrer">IRS Small Business &amp; Self-Employed Tax Center</a>, People's Bank of China (PBOC), and State Taxation Administration (Chinatax).</li>
           <li><strong>Independent Closed-Form & Edge-Case Testing:</strong> Before any calculator goes live, outputs are tested against standard spreadsheet financial functions (<code>PMT</code>, <code>FV</code>, <code>IRR</code>, <code>XIRR</code>) across normal, zero-interest, and extreme-horizon inputs.</li>
-          <li><strong>Dated Baseline Summaries & Public Corrections:</strong> Each calculator displays a dated, step-by-step baseline verification box linking directly to the relevant institutional reference. Review our full mathematical conventions on the <a href="/guide/">Formula Methodology</a> page, or send corrections to <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</li>
+          <li><strong>Dated Baseline Summaries & Public Corrections:</strong> Each calculator displays a dated, step-by-step baseline verification box linking directly to the relevant institutional reference. Review our full mathematical conventions on the <a href="/guide/">Formula Methodology</a> page, or send corrections to <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off-->.</li>
         </ul>
-        <p>Have a formula suggestion or spotted an edge case? Reach our editorial team anytime via the <a href="/contact/">Contact & Feedback</a> page or email <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>.</p>
+        <p>Have a formula suggestion or spotted an edge case? Reach our editorial team anytime via the <a href="/contact/">Contact & Feedback</a> page or email <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off-->.</p>
       `,
     },
     zh: {
@@ -859,9 +861,9 @@ const STATIC_PAGES = {
         <h2>权威参考口径与公式核验机制</h2>
         <p>针对个人信贷、复利养老与经营税费等严肃测算需求，我们执行统一的三重核验流程：</p>
         <ul>
-          <li><strong>对标官方与监管公开口径：</strong>计算逻辑与术语严格参照中国人民银行（PBOC）、国家税务总局、中国投资者网，以及美国 CFPB、IRS、SEC Investor.gov、BLS、SBA 等公开官方核算指南。</li>
+          <li><strong>对标官方与监管公开口径：</strong>计算逻辑与术语严格参照中国人民银行（PBOC）、国家税务总局、中国投资者网，以及美国 CFPB、IRS、SEC Investor.gov、BLS 与<a href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener noreferrer">美国国税局小企业与自雇人士税务中心</a>等公开官方核算指南。</li>
           <li><strong>标准财务函数交叉复算：</strong>所有公式上线前均与标准电子表格金融函数（<code>PMT</code>、<code>FV</code>、<code>IRR</code>、<code>XIRR</code>）及零利率、极端期限等边界条件做一致性比对。</li>
-          <li><strong>核验时间戳与纠错通道：</strong>每款工具顶部均提供带最后核验日期的分步算例与权威来源链接，完整推导规则详见 <a href="/zh/guide/">公式标准与方法论</a>。如有任何建议或纠错反馈，请联系 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>。</li>
+          <li><strong>核验时间戳与纠错通道：</strong>每款工具顶部均提供带最后核验日期的分步算例与权威来源链接，完整推导规则详见 <a href="/zh/guide/">公式标准与方法论</a>。如有任何建议或纠错反馈，请联系 <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off-->。</li>
         </ul>
       `,
     },
@@ -883,12 +885,12 @@ const STATIC_PAGES = {
         <ul>
           <li>Third-party vendors, including Google, use cookies (such as the Google advertising / DoubleClick DART cookie) to serve ads based on a user's prior visits to CalcwiseHub or other websites on the internet.</li>
           <li>Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to users based on their visit to this site and/or other sites across the web.</li>
-          <li>You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. You can also opt out of third-party vendor cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>, or review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+          <li>For instructions on opting out of personalized advertising, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising &amp; Cookie Controls</a>. You can also opt out of third-party vendor cookies for personalized advertising at <a href="https://youradchoices.com/control" target="_blank" rel="noopener noreferrer">Digital Advertising Alliance AdChoices (youradchoices.com/control)</a>, or review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
         </ul>
         <h2>4. Affiliate Disclosure</h2>
         <p>Certain calculator pages may display contextual product comparisons or partner recommendations (marked as "Next Step" cards with <code>rel="sponsored"</code>). If you click an affiliate link and sign up for or purchase a product or financial service, CalcwiseHub may earn a referral commission <strong>at no extra cost to you</strong>. Affiliate partnerships never alter our mathematical formulas, default calculator outputs, or sensitivity tables.</p>
         <h2>5. Contact Regarding Privacy</h2>
-        <p>For privacy inquiries, cookie questions, or data requests, email us at <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> or visit our <a href="/contact/">Contact</a> page.</p>
+        <p>For privacy inquiries, cookie questions, or data requests, email us at <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> or visit our <a href="/contact/">Contact</a> page.</p>
       `,
     },
     zh: {
@@ -906,12 +908,12 @@ const STATIC_PAGES = {
         <ul>
           <li>当本站展示第三方广告（如 Google AdSense）时，包括 Google 在内的第三方广告服务商可能会使用 Cookie（如 Google 广告 Cookie / DoubleClick DART Cookie），根据用户此前访问本站或其他网站的记录来投放和衡量广告。</li>
           <li>Google 使用广告 Cookie 可使其及其合作伙伴根据您访问本站及互联网上其他网站的情况向您展示个性化或非个性化广告。</li>
-          <li>您可随时访问 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 广告设置（Google Ads Settings）</a>停用个性化广告，也可通过 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a> 管理第三方广告商 Cookie，或查阅 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 如何使用来自采用其服务的网站或应用的信息</a>。</li>
+          <li>如需停用个性化广告，请参阅 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google 广告与 Cookie 控制政策</a>，也可通过 <a href="https://youradchoices.com/control" target="_blank" rel="noopener noreferrer">Digital Advertising Alliance AdChoices (youradchoices.com/control)</a> 管理第三方广告商 Cookie，或查阅 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 如何使用来自采用其服务的网站或应用的信息</a>。</li>
         </ul>
         <h2>四、联盟推广披露（Affiliate Disclosure）</h2>
         <p>部分高相关性计算器页面下方可能会提供克制的金融账户或商业软件对比推荐卡片（均带有明确披露说明与 <code>rel="sponsored"</code> 标记）。当您点击此类合作链接并完成开户或购买时，CalcwiseHub 可能会获得合作佣金，但<strong>不会向您收取或增加任何额外费用</strong>。任何商业合作均绝对不会影响计算器的底层数学公式、测算结果或敏感度对比表。</p>
         <h2>五、隐私联系渠道</h2>
-        <p>如对本隐私与 Cookie 政策有任何疑问，请发送邮件至 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> 或访问 <a href="/zh/contact/">联系我们</a> 页面。</p>
+        <p>如对本隐私与 Cookie 政策有任何疑问，请发送邮件至 <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> 或访问 <a href="/zh/contact/">联系我们</a> 页面。</p>
       `,
     },
   },
@@ -970,7 +972,7 @@ const STATIC_PAGES = {
         <p>We continuously refine our financial equations, regional default parameters, and sensitivity tables based on user feedback.</p>
         <h2>How to Reach Us</h2>
         <ul>
-          <li><strong>Email:</strong> <a href="mailto:contact@calcwisehub.com" style="color:var(--accent);font-weight:600;">contact@calcwisehub.com</a></li>
+          <li><strong>Email:</strong> <!--email_off--><a href="mailto:contact@calcwisehub.com" style="color:var(--accent);font-weight:600;">contact@calcwisehub.com</a><!--/email_off--></li>
           <li><strong>Formula Bug Reports:</strong> When reporting a calculation discrepancy, please copy and include the parameterized URL from the calculator page along with your expected mathematical output so we can reproduce and verify it immediately.</li>
           <li><strong>Business & Partnership Inquiries:</strong> Please include your organization name and website URL in your email subject line.</li>
         </ul>
@@ -981,7 +983,7 @@ const STATIC_PAGES = {
       body: `
         <p>我们持续根据用户反馈优化计算模型、默认地区参数与导出体验。如在使用中发现任何公式边界误差或有新工具建议，欢迎随时联系：</p>
         <ul>
-          <li><strong>联系邮箱：</strong><a href="mailto:contact@calcwisehub.com" style="color:var(--accent);font-weight:600;">contact@calcwisehub.com</a></li>
+          <li><strong>联系邮箱：</strong><!--email_off--><a href="mailto:contact@calcwisehub.com" style="color:var(--accent);font-weight:600;">contact@calcwisehub.com</a><!--/email_off--></li>
           <li><strong>公式核对建议：</strong>反馈具体计算结果时，欢迎点击页面上的「复制带参数链接」一并附上，便于我们第一时间复现与校准。</li>
         </ul>
       `,
@@ -990,12 +992,33 @@ const STATIC_PAGES = {
 };
 
 function faqSchema(faqs) {
-  return {
-    "@type": "FAQPage",
-    mainEntity: faqs.map(([name, text]) => ({
-      "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text },
-    })),
-  };
+  if (!faqs?.length) return [];
+
+  const mainEntity = faqs.map((faq) => {
+    const [name, text] = Array.isArray(faq) ? faq : [faq?.q, faq?.a];
+    if (typeof name !== "string" || !name.trim() || typeof text !== "string" || !text.trim()) {
+      throw new Error("FAQ questions and answers must be non-empty strings");
+    }
+    return { "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } };
+  });
+  return [{ "@type": "FAQPage", mainEntity }];
+}
+
+function calculatorSchemas(lang, route, { title, description }, faqs) {
+  const url = fullUrl(lang, route);
+  return [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      name: title,
+      url,
+      description,
+      isPartOf: { "@id": `${DOMAIN}/#website` },
+      publisher: { "@id": `${DOMAIN}/#organization` },
+      speakable: { "@type": "SpeakableSpecification", cssSelector: [".answer-first-box"] },
+    },
+    ...faqSchema(faqs),
+  ];
 }
 
 function guideContent(lang, engine, meta) {
@@ -1046,6 +1069,7 @@ function guideContent(lang, engine, meta) {
         publisher: { "@id": `${DOMAIN}/#organization` },
         speakable: { "@type": "SpeakableSpecification", cssSelector: [".answer-first-box"] },
       },
+      ...faqSchema(faqs),
     ],
   };
 }
@@ -1093,8 +1117,24 @@ curl -fsSL ${DOMAIN}/feed.json</code></pre>
         <a href="${routePath(lang, "/disclaimer/")}">${zh ? "财务免责声明" : "Financial disclaimer"}</a></p>
       <small>${zh ? "最后核验：" : "Last verified: "}${TODAY}</small>`,
     schemas: [
-      { "@type": "WebPage", name: meta.title, url: fullUrl(lang, route), description: meta.description, mainEntity: { "@id": DOMAIN + "/openapi.json#api" } },
-      { "@type": "WebAPI", "@id": DOMAIN + "/openapi.json#api", name: "CalcwiseHub", url: DOMAIN + "/openapi.json", documentation: fullUrl(lang, route), isAccessibleForFree: true },
+      {
+        "@type": "TechArticle",
+        headline: meta.h1,
+        name: meta.title,
+        description: meta.description,
+        url: fullUrl(lang, route),
+        mainEntityOfPage: fullUrl(lang, route),
+        datePublished: TODAY,
+        image: `${DOMAIN}/assets/og-cover.jpg`,
+        author: {
+          "@type": "Organization",
+          name: "CalcwiseHub Financial Editorial Team",
+          url: fullUrl(lang, "/about/"),
+        },
+        publisher: { "@id": `${DOMAIN}/#organization` },
+        about: { "@id": DOMAIN + "/openapi.json#api" },
+      },
+      { "@type": "WebAPI", "@id": DOMAIN + "/openapi.json#api", name: "CalcwiseHub", url: DOMAIN + "/openapi.json", documentation: fullUrl(lang, route) },
     ],
   };
 }
@@ -1151,8 +1191,8 @@ function buildAll() {
     for (const route of canonicalRoutes) {
       const meta = pageMetadata(lang, route);
       const { title, description, h1 } = meta;
-      if (!title || !h1 || h1 === title || titles.has(title) || title.length > (zh ? 32 : 60)
-          || descriptions.has(description) || description.length < (zh ? 60 : 120) || description.length > (zh ? 80 : 155)) {
+      if (!title || !h1 || h1 === title || titles.has(title) || title.length < (zh ? 16 : 25) || title.length > (zh ? 34 : 60)
+          || descriptions.has(description) || description.length < (zh ? 112 : 120) || description.length > (zh ? 145 : 155)) {
         throw new Error(`Invalid or duplicate metadata at ${lp(route)} (${title.length}/${description.length})`);
       }
       titles.add(title);
@@ -1232,15 +1272,7 @@ function buildAll() {
           affiliateHtml,
           scenariosHtml,
         });
-        schemas.push({
-          "@type": "SoftwareApplication", name: title, applicationCategory: "FinanceApplication",
-          operatingSystem: "All", url: fullUrl(lang, route), description,
-          publisher: { "@id": `${DOMAIN}/#organization` },
-          offers: { "@type": "Offer", price: "0", priceCurrency: zh ? "CNY" : "USD" },
-          featureList: zh
-            ? ["浏览器本地计算", "公式与基准算例", "参数敏感度对比表", "CSV 导出", "分享带参数的链接"]
-            : ["In-browser calculation", "Formula and baseline example", "Sensitivity tables", "CSV export", "Shareable scenarios"],
-        });
+        schemas.push(...calculatorSchemas(lang, route, meta, snapshot.faqs));
       } else {
         const data = route === "/guide/" ? guideContent(lang, engine, meta)
           : route === "/for-agents/" ? agentContent(lang, meta) : STATIC_PAGES[route][lang];
@@ -1265,8 +1297,8 @@ function buildAll() {
       if (!loc) throw new Error(`Missing ${lang} configuration for scenario ${sc.slug}`);
       const scRoute = `/calculators/${sc.tool}/${sc.slug}/`;
       const { title, description, h1 } = loc;
-      if (!title || !h1 || h1 === title || titles.has(title) || title.length > (zh ? 32 : 60)
-          || descriptions.has(description) || description.length < (zh ? 60 : 120) || description.length > (zh ? 80 : 155)) {
+      if (!title || !h1 || h1 === title || titles.has(title) || title.length < (zh ? 16 : 25) || title.length > (zh ? 34 : 60)
+          || descriptions.has(description) || description.length < (zh ? 112 : 120) || description.length > (zh ? 145 : 155)) {
         throw new Error(`Invalid or duplicate scenario metadata at ${lp(scRoute)} (${title.length}/${description.length})`);
       }
       titles.add(title);
@@ -1309,21 +1341,7 @@ function buildAll() {
         scenariosHtml,
       });
 
-      const scSchemas = [
-        {
-          "@type": "SoftwareApplication",
-          name: title,
-          applicationCategory: "FinanceApplication",
-          operatingSystem: "All",
-          url: fullUrl(lang, scRoute),
-          description,
-          publisher: { "@id": `${DOMAIN}/#organization` },
-          offers: { "@type": "Offer", price: "0", priceCurrency: zh ? "CNY" : "USD" },
-          featureList: zh
-            ? ["预设金额即时结论", "交互式参数实时微调", "敏感度对比矩阵", "CSV 导出"]
-            : ["Pre-configured scenario answer", "Interactive real-time fine-tuning", "Sensitivity matrices", "CSV export"],
-        },
-      ];
+      const scSchemas = calculatorSchemas(lang, scRoute, loc, scFaqs);
 
       const html = renderLayout({
         lang,
@@ -1343,8 +1361,8 @@ function buildAll() {
       const loc = g[lang];
       const gRoute = `/guides/${g.slug}/`;
       const { title, description, h1 } = loc;
-      if (!title || !h1 || h1 === title || titles.has(title) || title.length > (zh ? 32 : 60)
-          || descriptions.has(description) || description.length < (zh ? 60 : 120) || description.length > (zh ? 80 : 155)) {
+      if (!title || !h1 || h1 === title || titles.has(title) || title.length < (zh ? 16 : 25) || title.length > (zh ? 34 : 60)
+          || descriptions.has(description) || description.length < (zh ? 112 : 120) || description.length > (zh ? 145 : 155)) {
         throw new Error(`Invalid or duplicate guide metadata at ${lp(gRoute)} (${title.length}/${description.length})`);
       }
       titles.add(title);

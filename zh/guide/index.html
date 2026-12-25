@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>房贷摊销与复利IRR计算公式标准</title>
-    <meta name="description" content="从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。" />
+    <meta name="description" content="从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随贷款算例复算基准月供，了解零利率时如何处理，再固定本金和还款期数，对照单独调整利率后的差异。可导出对比表，并把未计入的费用与合同或账单逐项核对，避免混用计息口径。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/guide/" />
@@ -16,18 +16,18 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="房贷摊销与复利IRR计算公式标准" />
-    <meta property="og:description" content="从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。" />
+    <meta property="og:description" content="从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随贷款算例复算基准月供，了解零利率时如何处理，再固定本金和还款期数，对照单独调整利率后的差异。可导出对比表，并把未计入的费用与合同或账单逐项核对，避免混用计息口径。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/guide/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="房贷摊销与复利IRR计算公式标准" />
-    <meta name="twitter:description" content="从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。" />
+    <meta name="twitter:description" content="从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随贷款算例复算基准月供，了解零利率时如何处理，再固定本金和还款期数，对照单独调整利率后的差异。可导出对比表，并把未计入的费用与合同或账单逐项核对，避免混用计息口径。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261224.1" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261224.1" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261225.1" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261225.1" />
     <script>
       window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
@@ -39,9 +39,9 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/favicon.svg"},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"房贷摊销与复利IRR计算公式标准","item":"https://calcwisehub.com/zh/guide/","position":2}]},{"@context":"https://schema.org","@type":"Article","headline":"如何核对房贷摊销、复利和内部收益率公式","url":"https://calcwisehub.com/zh/guide/","mainEntityOfPage":"https://calcwisehub.com/zh/guide/","description":"从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。","datePublished":"2026-12-23","author":{"@type":"Organization","name":"CalcwiseHub Financial Editorial Team","url":"https://calcwisehub.com/zh/about/"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/logo.png","width":512,"height":512},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"房贷摊销与复利IRR计算公式标准","item":"https://calcwisehub.com/zh/guide/","position":2}]},{"@context":"https://schema.org","@type":"Article","headline":"如何核对房贷摊销、复利和内部收益率公式","url":"https://calcwisehub.com/zh/guide/","mainEntityOfPage":"https://calcwisehub.com/zh/guide/","description":"从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随贷款算例复算基准月供，了解零利率时如何处理，再固定本金和还款期数，对照单独调整利率后的差异。可导出对比表，并把未计入的费用与合同或账单逐项核对，避免混用计息口径。","datePublished":"2026-12-23","author":{"@type":"Organization","name":"CalcwiseHub Financial Editorial Team","url":"https://calcwisehub.com/zh/about/"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"年利率为零时，等额本息月供怎么算？","acceptedAnswer":{"@type":"Answer","text":"用本金直接除以总还款月数。没有利息，也就无需使用分母为零的含息公式。"}},{"@type":"Question","name":"定投从月初还是月末开始计息？","acceptedAnswer":{"@type":"Answer","text":"本工具的按月定投假设月初投入，当月就开始计息。改为月末投入时，每笔供款少计一个月的收益。"}},{"@type":"Question","name":"什么时候用 XIRR？","acceptedAnswer":{"@type":"Answer","text":"现金流日期不等距时使用 XIRR，按相隔天数除以 365 折算年数。等间隔年度现金流可用 IRR。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
     <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
-    <script src="/assets/site.js?v=20261224.1" defer></script>
+    <script src="/assets/site.js?v=20261225.1" defer></script>
 
   </head>
   <body>
@@ -90,7 +90,7 @@
       <aside class="answer-first-box" data-answer-first data-answer-key="guide" data-verified-date="2026-12-23"><p>核对等额本息月供，先把年利率除以12，再把年限换成月数。以贷款100万元、年利率3.25%、期限30年为例，月供为¥4,352.06。用未取整的月供乘期数再减本金，就能核对总利息。</p> <div class="answer-first-meta"><span>最后核验：2026-12-23</span> <a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">中国人民银行</a></div></aside>
       <h2>如何核验一组财务测算结果</h2>
       <ol class="verification-steps"><li><strong>核对输入单位</strong> 确认金额的币种、利率的周期和现金流日期。年利率填 3.25 表示 3.25%，代入月供公式前要除以 100 和 12。</li><li><strong>复算基准值</strong> 用上方算例的本金、利率和期限复算等额本息月供。月供乘以还款月数再减去本金，即为总利息。中途保留精度，最后再四舍五入。</li><li><strong>一次只改一个条件</strong> 保持本金和年限不变，只调整年利率。对照敏感度表中的月供和总利息，确认变化方向与金额。</li><li><strong>留存结果并核对账单</strong> 导出 CSV，另行记下输入、日期和未计入的费用。与合同或账单核对计息天数、舍入方式及手续费。</li></ol>
-      <a href="/zh/calculators/loan/">贷款月供与总利息计算器 →</a>
+      <a href="/zh/calculators/loan/">贷款月供与总利息计算器（等额本息对照表） →</a>
 
         <p>CalcwiseHub 所有计算器均基于公开、可复核的财务数学公式构建，旨在为用户提供透明的多情景决策对照。以下为四大模块的核心计算口径说明：</p>
         <h2>一、房贷摊销与提前还款口径</h2>
@@ -109,8 +109,8 @@
         <ul>
           <li><strong>信贷摊销与负债率：</strong>参考中国人民银行（<a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">PBOC</a>）商业房贷计息口径及美国消费者金融保护局（<a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>）信贷披露标准。</li>
           <li><strong>复利、基金费率与养老账户：</strong>参考中国投资者网（<a href="https://www.investor.org.cn/" target="_blank" rel="noopener noreferrer">Investor.org.cn</a>）、美国证监会 <a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">Investor.gov</a> 复利与管理费损耗说明及美国国税局（<a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">IRS</a>）退休账户规则。</li>
-          <li><strong>通胀、汇率与税务核算：</strong>参考国家统计局居民消费价格指数（CPI）、国家税务总局（<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>）增值税与综合所得累进税率表，以及美国劳工统计局（BLS）、中小企业管理局（SBA）公开财务指南。</li>
-          <li><strong>构建期自动化校验：</strong>每次发布均对零利率边界、期初/期末现金流折现残差（<code>1e-8</code> 容差）及中英文基准算例执行自动复算，并在页面顶部标注核验日期。如发现任何边界误差，请发邮件至 <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a>。</li>
+          <li><strong>通胀、汇率与税务核算：</strong>参考国家统计局居民消费价格指数（CPI）、国家税务总局（<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer">Chinatax</a>）增值税与综合所得累进税率表，以及美国劳工统计局（BLS）、<a href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener noreferrer">美国国税局小企业与自雇人士税务中心</a>公开税务资料。</li>
+          <li><strong>构建期自动化校验：</strong>每次发布均对零利率边界、期初/期末现金流折现残差（<code>1e-8</code> 容差）及中英文基准算例执行自动复算，并在页面顶部标注核验日期。如发现任何边界误差，请发邮件至 <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off-->。</li>
         </ul>
 
       <h2>常见问题</h2>
@@ -137,7 +137,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器（等额本息对照表）</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与按成本加价百分比计算器</a>
               </div>
             </div>
 
@@ -159,7 +159,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> ·
               <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>

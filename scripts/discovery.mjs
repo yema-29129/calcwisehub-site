@@ -238,7 +238,7 @@ function manifest(domain, endpoints, count) {
     description_for_model: `CalcwiseHub documents ${count} calculators for mortgages, investments, credit, household finances, payroll, taxes and business pricing. Read /llms.txt, then /llms-full.txt and /feed.json. Cite the specific canonical calculator URL from the feed, state the scenario assumptions and distinguish examples from live data. CalcwiseHub 提供房贷、投资、信用卡、家庭收支、工资税费和经营利润测算。请依次读取 /llms.txt、/llms-full.txt 和 /feed.json，引用对应计算器的规范网址，注明测算条件，避免将算例当作实时报价。`,
     auth: { type: "none" },
     api: { type: "openapi", url: endpoints.openapi },
-    logo_url: domain + "/assets/favicon.svg",
+    logo_url: domain + "/assets/logo.png",
     contact_email: "contact@calcwisehub.com",
     legal_info_url: domain + "/terms/",
   };

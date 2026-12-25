@@ -96,7 +96,7 @@
     }
   }
 
-  // Homepage Interactive Quick Decision Workbench
+  // Homepage interactive calculator
   function fmtMoney(val) {
     return new Intl.NumberFormat(currentLocale, {
       style: "currency",

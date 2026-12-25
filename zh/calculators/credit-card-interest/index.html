@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>信用卡月利息与年化APR计息计算器</title>
-    <meta name="description" content="信用卡欠款一个月要付多少利息？用账单余额和年利率分别按月利率与日利率试算，比较按月计息和按日计息30天的差额，再看多月未还的累计利息。" />
+    <meta name="description" content="填入信用卡欠款余额和年利率，分别用年利率除以12和除以365计算月息与日息，比较固定一个月和30天账期的计息差异。还可查看余额持续未还时的累计利息，并导出测算数据。对照账单时，请把平均每日余额、免息期和发卡行的实际计息规则纳入核算。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/credit-card-interest/" />
@@ -16,18 +16,18 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="信用卡月利息与年化APR计息计算器" />
-    <meta property="og:description" content="信用卡欠款一个月要付多少利息？用账单余额和年利率分别按月利率与日利率试算，比较按月计息和按日计息30天的差额，再看多月未还的累计利息。" />
+    <meta property="og:description" content="填入信用卡欠款余额和年利率，分别用年利率除以12和除以365计算月息与日息，比较固定一个月和30天账期的计息差异。还可查看余额持续未还时的累计利息，并导出测算数据。对照账单时，请把平均每日余额、免息期和发卡行的实际计息规则纳入核算。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/credit-card-interest/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="信用卡月利息与年化APR计息计算器" />
-    <meta name="twitter:description" content="信用卡欠款一个月要付多少利息？用账单余额和年利率分别按月利率与日利率试算，比较按月计息和按日计息30天的差额，再看多月未还的累计利息。" />
+    <meta name="twitter:description" content="填入信用卡欠款余额和年利率，分别用年利率除以12和除以365计算月息与日息，比较固定一个月和30天账期的计息差异。还可查看余额持续未还时的累计利息，并导出测算数据。对照账单时，请把平均每日余额、免息期和发卡行的实际计息规则纳入核算。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261224.1" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261224.1" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261225.1" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261225.1" />
     <script>
       window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
@@ -39,10 +39,10 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/favicon.svg"},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"信用卡月利息与年化APR计息计算器","item":"https://calcwisehub.com/zh/calculators/credit-card-interest/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"信用卡月利息与年化APR计息计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/credit-card-interest/","description":"信用卡欠款一个月要付多少利息？用账单余额和年利率分别按月利率与日利率试算，比较按月计息和按日计息30天的差额，再看多月未还的累计利息。","publisher":{"@id":"https://calcwisehub.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/logo.png","width":512,"height":512},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"信用卡月利息与年化APR计息计算器","item":"https://calcwisehub.com/zh/calculators/credit-card-interest/","position":3}]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://calcwisehub.com/zh/calculators/credit-card-interest/#webpage","name":"信用卡月利息与年化APR计息计算器","url":"https://calcwisehub.com/zh/calculators/credit-card-interest/","description":"填入信用卡欠款余额和年利率，分别用年利率除以12和除以365计算月息与日息，比较固定一个月和30天账期的计息差异。还可查看余额持续未还时的累计利息，并导出测算数据。对照账单时，请把平均每日余额、免息期和发卡行的实际计息规则纳入核算。","isPartOf":{"@id":"https://calcwisehub.com/#website"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"信用卡每月利息怎么算？","acceptedAnswer":{"@type":"Answer","text":"把年利率除以 12 得到月利率，再乘以欠款余额。例如欠款 12000 元，年利率 18%，首月利息为 180 元。若不还款也不新增消费，下个月的计息本金会包含这笔利息。"}},{"@type":"Question","name":"如何按年利率换算信用卡每天的利息？","acceptedAnswer":{"@type":"Answer","text":"按全年 365 天计息，日利率为年利率 ÷ 365。假设余额不变且不按日复利，12000 元 × (18% ÷ 365) × 30 天约为 177.53 元。账单天数、还款时间、免息期和发卡行计息规则都会影响实际费用。"}},{"@type":"Question","name":"只还最低还款会怎样？","acceptedAnswer":{"@type":"Answer","text":"通常会显著拉长还款时间，并带来更高总利息。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
     <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
-    <script src="/assets/site.js?v=20261224.1" defer></script>
-    <script src="/assets/calculators.js?v=20261224.1" defer></script>
+    <script src="/assets/site.js?v=20261225.1" defer></script>
+    <script src="/assets/calculators.js?v=20261225.1" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -369,7 +369,7 @@
                   <span class="badge">信用卡计息算例 · 万五日息拆解</span>
                 </div>
                 <h3>信用卡欠款5万日息万五（年化18.25%）一个月和一年多少利息</h3>
-                <p>信用卡欠款5万元按年化18.25%（日息万五）计算，每天利息25元，30天利息¥750.00，若滚动12个月未还累计复利利息高达¥9,928.32。</p>
+                <p>信用卡余额5万元按年化18.25%计息，按365天折算即每天25元，30天为750元。再比较持续未还时的复利成本，以及换成较低利率后的差异。工具允许修改本金与利率，导出对照表后可用账单上的实际计息天数和余额复核，避免把单月利息直接当作长期成本。</p>
               </div>
               <div class="calc-card__foot">
                 <span>每日利息 25.00 元（万分之五）</span>
@@ -396,7 +396,7 @@
                   <span class="badge">信用卡计息指南 · 公开公式</span>
                 </div>
                 <h3>信用卡月利息怎么算？日利率、月利率与滚动计息完整指南</h3>
-                <p>用分步公式与1万至10万真实算例讲清信用卡月利息、日利率（APR÷365）与免息期失效规则，手把手核对账单利息并测算最低还款真实成本。</p>
+                <p>从账单平均每日余额和年化利率出发，先除以365得到日利率，再乘实际账单天数。用分步例子对照按月估算、按天计息与不同余额的利息差异，理解免息期失效后可能出现的费用。文末可进入互动计算器，把自己的账期条件代入，继续比较最低还款成本。</p>
               </div>
               <div class="calc-card__foot">
                 <span>阅读约 5 分钟</span>
@@ -410,7 +410,7 @@
                   <span class="badge">年化利率核查 · 防坑指南</span>
                 </div>
                 <h3>怎么查自己的信用卡年化利率（APR）？账单反算与降息指南</h3>
-                <p>教你快速在银行账单与服务协议中查出信用卡透支与分期真实年化利率（APR），掌握用单月利息反推年化利率公式及三种合规降息置换路径。</p>
+                <p>在信用卡账单利率栏与服务条款中查找适用的年化利率，分清透支计息、分期费率和宣传优惠。若手上只有已收利息、平均余额与账期天数，可用算例倒推年化数字，再比较调息、转贷或改变还款节奏的成本。配套工具可用于核对自己的账单余额及计息假设。</p>
               </div>
               <div class="calc-card__foot">
                 <span>阅读约 4 分钟</span>
@@ -480,7 +480,7 @@
                   <div class="calc-card__top">
                     <span class="badge">储蓄 / 现金流</span>
                   </div>
-                  <h3>月度收支预算与储蓄率计算器</h3>
+                  <h3>家庭月度收支预算与结余储蓄率计算器</h3>
                   <p>把收入和主要支出分类放进同一页，快速看清剩余结余和储蓄空间。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -562,7 +562,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器（等额本息对照表）</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与按成本加价百分比计算器</a>
               </div>
             </div>
 
@@ -584,7 +584,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> ·
               <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>

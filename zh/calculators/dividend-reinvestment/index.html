@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>股息红利再投资（DRIP）复利计算器</title>
-    <meta name="description" content="收到股息后继续买入同一只股票，多年后会多出多少股？输入初始持股数、股息率与股价增速，逐年查看红利再投资后的持股数量和预计市值。" />
+    <meta name="description" content="收到股息后继续买入同一只股票，持股数怎样增加？填写初始持股数、股价、股息率、预计股价增速和持有期，逐年查看回投后新增股份与预计市值。调整收益假设观察对长期复利的影响，并保存 CSV；试算按设定的分红和股价路径推演，便于比较多组结果。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/dividend-reinvestment/" />
@@ -16,18 +16,18 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="股息红利再投资（DRIP）复利计算器" />
-    <meta property="og:description" content="收到股息后继续买入同一只股票，多年后会多出多少股？输入初始持股数、股息率与股价增速，逐年查看红利再投资后的持股数量和预计市值。" />
+    <meta property="og:description" content="收到股息后继续买入同一只股票，持股数怎样增加？填写初始持股数、股价、股息率、预计股价增速和持有期，逐年查看回投后新增股份与预计市值。调整收益假设观察对长期复利的影响，并保存 CSV；试算按设定的分红和股价路径推演，便于比较多组结果。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/dividend-reinvestment/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="股息红利再投资（DRIP）复利计算器" />
-    <meta name="twitter:description" content="收到股息后继续买入同一只股票，多年后会多出多少股？输入初始持股数、股息率与股价增速，逐年查看红利再投资后的持股数量和预计市值。" />
+    <meta name="twitter:description" content="收到股息后继续买入同一只股票，持股数怎样增加？填写初始持股数、股价、股息率、预计股价增速和持有期，逐年查看回投后新增股份与预计市值。调整收益假设观察对长期复利的影响，并保存 CSV；试算按设定的分红和股价路径推演，便于比较多组结果。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261224.1" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261224.1" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261225.1" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261225.1" />
     <script>
       window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
@@ -39,10 +39,10 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/favicon.svg"},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"股息红利再投资（DRIP）复利计算器","item":"https://calcwisehub.com/zh/calculators/dividend-reinvestment/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"股息红利再投资（DRIP）复利计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/dividend-reinvestment/","description":"收到股息后继续买入同一只股票，多年后会多出多少股？输入初始持股数、股息率与股价增速，逐年查看红利再投资后的持股数量和预计市值。","publisher":{"@id":"https://calcwisehub.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/logo.png","width":512,"height":512},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"股息红利再投资（DRIP）复利计算器","item":"https://calcwisehub.com/zh/calculators/dividend-reinvestment/","position":3}]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://calcwisehub.com/zh/calculators/dividend-reinvestment/#webpage","name":"股息红利再投资（DRIP）复利计算器","url":"https://calcwisehub.com/zh/calculators/dividend-reinvestment/","description":"收到股息后继续买入同一只股票，持股数怎样增加？填写初始持股数、股价、股息率、预计股价增速和持有期，逐年查看回投后新增股份与预计市值。调整收益假设观察对长期复利的影响，并保存 CSV；试算按设定的分红和股价路径推演，便于比较多组结果。","isPartOf":{"@id":"https://calcwisehub.com/#website"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"分红再投资一定优于拿现金吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。如果你更需要现金流或价格明显高估，选择会不同。"}},{"@type":"Question","name":"长期复利测算填多少年化收益率比较客观？","acceptedAnswer":{"@type":"Answer","text":"建议同时对比 5%（保守固收/平衡组合）、7%–8%（长期宽基权益均值）两档，并搭配通胀计算器折算真实购买力，避免单一乐观预期。"}},{"@type":"Question","name":"基金费率或税费相差 0.5% 影响大吗？","acceptedAnswer":{"@type":"Answer","text":"在 20～30 年复利周期里，每年 0.5% 的费率损耗往往会吞噬终值的 8%～12%，长期定投应优先选择低费率工具与免税/递延账户。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
     <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
-    <script src="/assets/site.js?v=20261224.1" defer></script>
-    <script src="/assets/calculators.js?v=20261224.1" defer></script>
+    <script src="/assets/site.js?v=20261225.1" defer></script>
+    <script src="/assets/calculators.js?v=20261225.1" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -379,7 +379,7 @@
                   <span class="badge">ETF定投指南 · 费率损耗实测</span>
                 </div>
                 <h3>ETF定投收益怎么算？管理费率长期复利损耗实测</h3>
-                <p>详解ETF定投复利终值公式与管理费每日计提规则，实测0.20%低费率宽基ETF与1.20%主动基金在20年定投周期下的数十万元净值差距。</p>
+                <p>用定投复利公式拆开初始本金、每月投入、预期回报和年度管理费，了解基金费率计入净值后如何逐年累积。对照0.20%与1.20%费率在20年定投期间对净资产的影响，再借配套计算器更改投入期限、定投金额或回报假设，看看自己的费用差会有多大。</p>
               </div>
               <div class="calc-card__foot">
                 <span>阅读约 5 分钟</span>
@@ -521,7 +521,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器（等额本息对照表）</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与按成本加价百分比计算器</a>
               </div>
             </div>
 
@@ -543,7 +543,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> ·
               <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>

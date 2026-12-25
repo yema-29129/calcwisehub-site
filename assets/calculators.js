@@ -2435,7 +2435,7 @@
     cpi: ["BLS CPI", "https://www.bls.gov/cpi/"],
     cpiCN: ["国家统计局", "https://www.stats.gov.cn/zs/tjws/zytjzbqs/jmxxggzs/202409/t20240910_1956353.html"],
     fed: ["Federal Reserve", "https://www.federalreserve.gov/consumerscommunities/shed.htm"],
-    sba: ["SBA", "https://www.sba.gov/counseling/manage-your-business/"],
+    irsBusiness: ["IRS Small Business", "https://www.irs.gov/businesses/small-businesses-self-employed"],
     fx: ["Federal Reserve", "https://www.federalreserve.gov/releases/h10/"],
   };
 
@@ -2618,13 +2618,13 @@
       }],
     },
     "scenario:margin-vs-markup": {
-      en: ["sba", ({ v, m, k }) => {
+      en: ["irsBusiness", ({ v, m, k }) => {
         const c = Math.max(v.cost, 0);
         const priceMargin30 = Number((c / 0.7).toFixed(2));
         const priceMarkup30 = Number((c * 1.3).toFixed(2));
         return `On a ${m(c)} unit cost, a 30% profit margin requires a ${m(priceMargin30)} selling price (${m(Number((priceMargin30 - c).toFixed(2)))} profit, or 42.86% markup), whereas a 30% markup sets the price at ${m(priceMarkup30)} (${m(Number((priceMarkup30 - c).toFixed(2)))} profit, or 23.08% margin). At your current ${m(v.revenue)} selling price below, unit profit is ${k[0]} (${k[1]} margin / ${k[4]} markup).`;
       }],
-      zh: ["sba", ({ v, m, k }) => {
+      zh: ["irsBusiness", ({ v, m, k }) => {
         const c = Math.max(v.cost, 0);
         const priceMargin30 = Number((c / 0.7).toFixed(2));
         const priceMarkup30 = Number((c * 1.3).toFixed(2));
@@ -2636,19 +2636,19 @@
       zh: ["taxCN", ({ v, m, k }) => `税前月薪${m(v["monthly-income"])}，减去社保${m(v["social-insurance"])}、基本减除费用5000元和专项附加扣除${m(v["special-deduction"])}。假设全年收入稳定，按年计算个税再除以12，月均税额${k[1]}，月均到手${k[0]}。`],
     },
     "profit-margin": {
-      en: ["sba", ({ v, m, k }) => `Revenue of ${m(v.revenue)} less ${m(v.cost)} in total costs leaves ${k[0]} in profit. Dividing that profit by revenue gives a margin of ${k[1]}. Dividing the same profit by cost gives a markup of ${k[4]}. The percentages differ because each uses a different base.`],
-      zh: ["sba", ({ v, m, k }) => `销售收入${m(v.revenue)}，扣除全部成本${m(v.cost)}，利润为${k[0]}。用利润除以销售收入，得到销售利润率${k[1]}。把分母换成总成本，得到成本加价率${k[4]}。两项指标的差别在于计算基数。`],
+      en: ["irsBusiness", ({ v, m, k }) => `Revenue of ${m(v.revenue)} less ${m(v.cost)} in total costs leaves ${k[0]} in profit. Dividing that profit by revenue gives a margin of ${k[1]}. Dividing the same profit by cost gives a markup of ${k[4]}. The percentages differ because each uses a different base.`],
+      zh: ["irsBusiness", ({ v, m, k }) => `销售收入${m(v.revenue)}减去总成本${m(v.cost)}，利润为${k[0]}。利润除以收入是销售利润率${k[1]}；利润除以成本是加价率${k[4]}。比较报价时请统一分母。`],
     },
     "gross-margin": {
-      en: ["sba", ({ v, m, k }) => `A product selling for ${m(v["sale-price"])} with a direct unit cost of ${m(v["product-cost"])} earns ${k[0]} in gross profit per sale. Divide that difference by the selling price to get a gross margin of ${k[1]}. Rent, advertising and other overhead still have to come out of gross profit.`],
-      zh: ["sba", ({ v, m, k }) => `商品每件售价${m(v["sale-price"])}，减去直接进货成本${m(v["product-cost"])}，单件毛利为${k[0]}。将这笔毛利除以售价，得出毛利率${k[1]}。要核算最终净利润，还需从毛利中扣除房租、推广费等经营开支。`],
+      en: ["irsBusiness", ({ v, m, k }) => `A product selling for ${m(v["sale-price"])} with a direct unit cost of ${m(v["product-cost"])} earns ${k[0]} in gross profit per sale. Divide that difference by the selling price to get a gross margin of ${k[1]}. Rent, advertising and other overhead still have to come out of gross profit.`],
+      zh: ["irsBusiness", ({ v, m, k }) => `商品单件售价${m(v["sale-price"])}减去直接进货成本${m(v["product-cost"])}，单件毛利为${k[0]}。毛利除以售价即得毛利率${k[1]}。核算最终净利润时，再从毛利中扣除房租、推广费等经营开支。`],
     },
     "sales-tax": {
       en: ["salesTax", ({ v, m, k }) => `A ${m(v.amount)} purchase at an assumed ${v["tax-rate"]}% sales tax rate adds ${k[1]} in tax, bringing the checkout total to ${k[2]}. Multiply the taxable price by the combined rate, then add the tax to the price. Actual rates and exemptions depend on the item and location.`],
       zh: ["salesTax", ({ v, m, k }) => `以人民币演示美国购物结算，税前标价${m(v.amount)}，假设州和地方销售税率合计${v["tax-rate"]}%，两者相乘得税额${k[1]}。税额加回标价后共需支付${k[2]}。不同地区和商品的适用税率可能不同。`],
     },
     vat: {
-      en: ["sba", ({ v, k }) => `At an illustrative ${v["vat-rate"]}% VAT rate, multiplying a net price of ${k[0]} by ${Number((1 + v["vat-rate"] / 100).toFixed(4))} gives a gross price of ${k[2]}. To remove VAT, divide that gross amount by ${Number((1 + v["vat-rate"] / 100).toFixed(4))}. The difference of ${k[1]} is the tax, calculated on the net price.`],
+      en: ["irsBusiness", ({ v, k }) => `At an illustrative ${v["vat-rate"]}% VAT rate, multiplying a net price of ${k[0]} by ${Number((1 + v["vat-rate"] / 100).toFixed(4))} gives a gross price of ${k[2]}. To remove VAT, divide that gross amount by ${Number((1 + v["vat-rate"] / 100).toFixed(4))}. The difference of ${k[1]} is the tax, calculated on the net price.`],
       zh: ["taxCN", ({ v, k }) => `未税价${k[0]}，若适用${v["vat-rate"]}%增值税率，乘以${Number((1 + v["vat-rate"] / 100).toFixed(4))}后含税价为${k[2]}。反算时先除以${Number((1 + v["vat-rate"] / 100).toFixed(4))}还原未税金额，再用含税价减去未税金额，所得税额为${k[1]}。`],
     },
     "exchange-rate": {

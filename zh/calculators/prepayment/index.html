@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>提前还房贷计算器（缩短年限 vs 减少月供）</title>
-    <meta name="description" content="房贷提前还一笔，月供能降多少，保持原月供又能提前多久结清？输入剩余本金、年限和提前还款金额，直接对比缩短年限与减少月供两种方案。" />
+    <meta name="description" content="房贷提前还一笔后，是缩短期限省息多，还是减少月供更适合眼下的预算？填写剩余本金、利率、原期限与拟提前还款额，按剩余本金重新摊销，对照两种方案的月供、结清时间和总利息。可导出 CSV 带着结果核对银行的提前还款规则和实际手续费。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/prepayment/" />
@@ -16,18 +16,18 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="提前还房贷计算器（缩短年限 vs 减少月供）" />
-    <meta property="og:description" content="房贷提前还一笔，月供能降多少，保持原月供又能提前多久结清？输入剩余本金、年限和提前还款金额，直接对比缩短年限与减少月供两种方案。" />
+    <meta property="og:description" content="房贷提前还一笔后，是缩短期限省息多，还是减少月供更适合眼下的预算？填写剩余本金、利率、原期限与拟提前还款额，按剩余本金重新摊销，对照两种方案的月供、结清时间和总利息。可导出 CSV 带着结果核对银行的提前还款规则和实际手续费。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/prepayment/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="提前还房贷计算器（缩短年限 vs 减少月供）" />
-    <meta name="twitter:description" content="房贷提前还一笔，月供能降多少，保持原月供又能提前多久结清？输入剩余本金、年限和提前还款金额，直接对比缩短年限与减少月供两种方案。" />
+    <meta name="twitter:description" content="房贷提前还一笔后，是缩短期限省息多，还是减少月供更适合眼下的预算？填写剩余本金、利率、原期限与拟提前还款额，按剩余本金重新摊销，对照两种方案的月供、结清时间和总利息。可导出 CSV 带着结果核对银行的提前还款规则和实际手续费。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261224.1" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261224.1" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261225.1" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261225.1" />
     <script>
       window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
@@ -39,10 +39,10 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/favicon.svg"},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"提前还房贷计算器（缩短年限 vs 减少月供）","item":"https://calcwisehub.com/zh/calculators/prepayment/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"提前还房贷计算器（缩短年限 vs 减少月供）","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/prepayment/","description":"房贷提前还一笔，月供能降多少，保持原月供又能提前多久结清？输入剩余本金、年限和提前还款金额，直接对比缩短年限与减少月供两种方案。","publisher":{"@id":"https://calcwisehub.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/logo.png","width":512,"height":512},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"提前还房贷计算器（缩短年限 vs 减少月供）","item":"https://calcwisehub.com/zh/calculators/prepayment/","position":3}]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://calcwisehub.com/zh/calculators/prepayment/#webpage","name":"提前还房贷计算器（缩短年限 vs 减少月供）","url":"https://calcwisehub.com/zh/calculators/prepayment/","description":"房贷提前还一笔后，是缩短期限省息多，还是减少月供更适合眼下的预算？填写剩余本金、利率、原期限与拟提前还款额，按剩余本金重新摊销，对照两种方案的月供、结清时间和总利息。可导出 CSV 带着结果核对银行的提前还款规则和实际手续费。","isPartOf":{"@id":"https://calcwisehub.com/#website"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什么人更适合降低月供？","acceptedAnswer":{"@type":"Answer","text":"收入不稳定、准备生育、换工作或现金流压力较大的人，更适合优先降低月供。"}},{"@type":"Question","name":"等额本息与缩短年限怎么取舍？","acceptedAnswer":{"@type":"Answer","text":"如果家庭现金流有波动或有更高回报的低风险去处，可优先保证月供安全垫；如果利率偏高且现金充裕，缩短年限或提前还本能显著削减总利息。"}},{"@type":"Question","name":"结果包含房产税、物业费和房屋保险吗？","acceptedAnswer":{"@type":"Answer","text":"基础本息计算仅涵盖银行贷款本金与利息，实际买房月度持有支出还应预留物业费、维修基金及当地房产税费。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
     <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
-    <script src="/assets/site.js?v=20261224.1" defer></script>
-    <script src="/assets/calculators.js?v=20261224.1" defer></script>
+    <script src="/assets/site.js?v=20261225.1" defer></script>
+    <script src="/assets/calculators.js?v=20261225.1" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -373,7 +373,7 @@
                   <span class="badge">加速还贷算例 · 每月定额多还</span>
                 </div>
                 <h3>房贷100万每月多还1500元能省多少利息、提前几年还清？</h3>
-                <p>100万元30年房贷（年利率3.2%）在原月供4324.67元基础上每月多还1500元，结清期缩短至230月，累计省息¥217,981.24。</p>
+                <p>100万元房贷按3.2%利率等额本息还30年，以原月供约4325元为出发点，试算每月额外归还1500元本金后会提前多少期结清。对照各种额外月还款金额下的累计利息及省息金额，再用自己的余额和利率重算、导出，核对长期现金流是否留有余量。</p>
               </div>
               <div class="calc-card__foot">
                 <span>缩短至 230月 结清</span>
@@ -400,7 +400,7 @@
                   <span class="badge">贷款摊销指南 · 多档算例</span>
                 </div>
                 <h3>贷款月供与总利息怎么算？车贷、消费贷与房贷提前还款省息指南</h3>
-                <p>详解车贷、个人消费贷与房贷通用的等额本息月供公式，附15万车贷、30万消费贷及100万-200万房贷月供对照表，拆解缩短年限与减少月供两种提前还款策略。</p>
+                <p>用一条等额本息公式复算车贷、个人消费贷与房贷的固定月供，从年利率换算月利率，再把贷款年限换成总期数。文章以15万元车贷、30万元消费贷和多档房贷金额对照月供与总息，并解释提前偿还本金后怎样比较缩短期限和降低月供。也可打开配套工具重算。</p>
               </div>
               <div class="calc-card__foot">
                 <span>阅读约 5 分钟</span>
@@ -428,7 +428,7 @@
                   <div class="calc-card__top">
                     <span class="badge">贷款 / 房贷 / 车贷</span>
                   </div>
-                  <h3>贷款月供与总利息计算器</h3>
+                  <h3>贷款月供与总利息计算器（等额本息对照表）</h3>
                   <p>输入本金、利率与期限，马上看清月供压力、总利息成本和总还款规模。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -442,7 +442,7 @@
                   <div class="calc-card__top">
                     <span class="badge">贷款 / 房产</span>
                   </div>
-                  <h3>存量房贷利率调整月供差额计算器</h3>
+                  <h3>存量房贷利率调整与月供利息差额计算器</h3>
                   <p>比较利率上调或下调后，月供和总利息会发生多大变化。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -547,7 +547,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器（等额本息对照表）</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与按成本加价百分比计算器</a>
               </div>
             </div>
 
@@ -569,7 +569,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> ·
               <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>

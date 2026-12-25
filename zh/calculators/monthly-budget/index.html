@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>月度收支预算与储蓄率计算器</title>
-    <meta name="description" content="工资到账后，扣除房租、餐饮、交通和其他开销，还能剩多少钱？按月梳理各项支出，算出收支结余、住房占比与储蓄率，再对比房租变化的影响。" />
+    <title>家庭月度收支预算与结余储蓄率计算器</title>
+    <meta name="description" content="按月记录可支配收入，以及住房、餐饮、交通等支出项目，计算总支出、现金结余、住房支出占比和储蓄率。查看分类支出表，逐档调整房租并比较还能留下的余额，方便评估搬家或重新分配预算的影响。个人收支在浏览器计算，结果可导出供下月安排预算时核对。" />
     <meta name="baidu-site-verification" content="codeva-j1JJaSBcuM" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://calcwisehub.com/zh/calculators/monthly-budget/" />
@@ -15,19 +15,19 @@
     <meta property="og:site_name" content="CalcwiseHub" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="月度收支预算与储蓄率计算器" />
-    <meta property="og:description" content="工资到账后，扣除房租、餐饮、交通和其他开销，还能剩多少钱？按月梳理各项支出，算出收支结余、住房占比与储蓄率，再对比房租变化的影响。" />
+    <meta property="og:title" content="家庭月度收支预算与结余储蓄率计算器" />
+    <meta property="og:description" content="按月记录可支配收入，以及住房、餐饮、交通等支出项目，计算总支出、现金结余、住房支出占比和储蓄率。查看分类支出表，逐档调整房租并比较还能留下的余额，方便评估搬家或重新分配预算的影响。个人收支在浏览器计算，结果可导出供下月安排预算时核对。" />
     <meta property="og:url" content="https://calcwisehub.com/zh/calculators/monthly-budget/" />
     <meta property="og:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="月度收支预算与储蓄率计算器" />
-    <meta name="twitter:description" content="工资到账后，扣除房租、餐饮、交通和其他开销，还能剩多少钱？按月梳理各项支出，算出收支结余、住房占比与储蓄率，再对比房租变化的影响。" />
+    <meta name="twitter:title" content="家庭月度收支预算与结余储蓄率计算器" />
+    <meta name="twitter:description" content="按月记录可支配收入，以及住房、餐饮、交通等支出项目，计算总支出、现金结余、住房支出占比和储蓄率。查看分类支出表，逐档调整房租并比较还能留下的余额，方便评估搬家或重新分配预算的影响。个人收支在浏览器计算，结果可导出供下月安排预算时核对。" />
     <meta name="twitter:image" content="https://calcwisehub.com/assets/og-cover.jpg" />
 
-    <link rel="icon" href="/assets/favicon.svg?v=20261224.1" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles.css?v=20261224.1" />
+    <link rel="icon" href="/assets/favicon.svg?v=20261225.1" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261225.1" />
     <script>
       window.__cwAnalytics = {"googleAnalyticsId":"G-6HV8RX1ERQ","baiduId":"df4ca5e3a970fc53ae2bc1bff79ee581","adsenseClient":""};
       (function () {
@@ -39,10 +39,10 @@
         } catch (e) {}
       })();
     </script>
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/favicon.svg"},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"月度收支预算与储蓄率计算器","item":"https://calcwisehub.com/zh/calculators/monthly-budget/","position":3}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"月度收支预算与储蓄率计算器","applicationCategory":"FinanceApplication","operatingSystem":"All","url":"https://calcwisehub.com/zh/calculators/monthly-budget/","description":"工资到账后，扣除房租、餐饮、交通和其他开销，还能剩多少钱？按月梳理各项支出，算出收支结余、住房占比与储蓄率，再对比房租变化的影响。","publisher":{"@id":"https://calcwisehub.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["浏览器本地计算","公式与基准算例","参数敏感度对比表","CSV 导出","分享带参数的链接"],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://calcwisehub.com/#organization","name":"CalcwiseHub","url":"https://calcwisehub.com/","logo":{"@type":"ImageObject","url":"https://calcwisehub.com/assets/logo.png","width":512,"height":512},"email":"contact@calcwisehub.com","contactPoint":{"@type":"ContactPoint","email":"contact@calcwisehub.com","contactType":"customer support","availableLanguage":["en","zh-CN"]},"knowsAbout":["Mortgage Amortization","Compound Interest","Credit Card APR","Retirement Planning","Business Profit Margin"],"sameAs":["https://github.com/yema-29129/calcwisehub-site"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://calcwisehub.com/#website","name":"CalcwiseHub","url":"https://calcwisehub.com/","publisher":{"@id":"https://calcwisehub.com/#organization"},"inLanguage":"zh-CN","description":"面向房贷摊销、复利投资、退休规划、债务管理与商业利润核算的专业财务决策计算器平台。","potentialAction":{"@type":"SearchAction","target":"https://calcwisehub.com/zh/calculators/?q={search_term_string}","query-input":"required name=search_term_string"},"dateModified":"2026-12-23"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"首页","item":"https://calcwisehub.com/zh/","position":1},{"@type":"ListItem","name":"全部计算器","item":"https://calcwisehub.com/zh/calculators/","position":2},{"@type":"ListItem","name":"家庭月度收支预算与结余储蓄率计算器","item":"https://calcwisehub.com/zh/calculators/monthly-budget/","position":3}]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://calcwisehub.com/zh/calculators/monthly-budget/#webpage","name":"家庭月度收支预算与结余储蓄率计算器","url":"https://calcwisehub.com/zh/calculators/monthly-budget/","description":"按月记录可支配收入，以及住房、餐饮、交通等支出项目，计算总支出、现金结余、住房支出占比和储蓄率。查看分类支出表，逐档调整房租并比较还能留下的余额，方便评估搬家或重新分配预算的影响。个人收支在浏览器计算，结果可导出供下月安排预算时核对。","isPartOf":{"@id":"https://calcwisehub.com/#website"},"publisher":{"@id":"https://calcwisehub.com/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer-first-box"]},"dateModified":"2026-12-23","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"预算是不是越细越好？","acceptedAnswer":{"@type":"Answer","text":"不一定。先抓住几类大头支出，通常比把所有小额消费记得很细更有效。"}},{"@type":"Question","name":"有信用卡欠款时，应该先存备用金还是先还卡债？","acceptedAnswer":{"@type":"Answer","text":"通常建议先留出 1 个月基础生活费作为极小应急垫，随后优先消灭年化 18%+ 的高息滚动卡债，清零后再补齐 3～6 个月完整备用金。"}},{"@type":"Question","name":"负债收入比（DTI）控制在多少以内比较安全？","acceptedAnswer":{"@type":"Answer","text":"一般建议总债务月供占税前月收入不超过 36%（其中住房月供不超过 28%）；超过 43% 时新申请房贷和周转抗风险能力都会明显收紧。"}}],"dateModified":"2026-12-23","inLanguage":"zh-CN"}]</script>
     <!-- AdSense head hook reserved: set PUBLIC_ADSENSE_CLIENT=ca-pub-xxxx to enable -->
-    <script src="/assets/site.js?v=20261224.1" defer></script>
-    <script src="/assets/calculators.js?v=20261224.1" defer></script>
+    <script src="/assets/site.js?v=20261225.1" defer></script>
+    <script src="/assets/calculators.js?v=20261225.1" defer></script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -394,7 +394,7 @@
                   <div class="calc-card__top">
                     <span class="badge">目标规划</span>
                   </div>
-                  <h3>存钱目标每月需存多少钱计算器</h3>
+                  <h3>存钱目标月储蓄额计算器（按金额与期限倒推）</h3>
                   <p>从目标金额反推每月该存多少，让目标不再停留在愿望层面。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -408,7 +408,7 @@
                   <div class="calc-card__top">
                     <span class="badge">储蓄 / 现金流</span>
                   </div>
-                  <h3>个人与家庭净资产负债表计算器</h3>
+                  <h3>个人与家庭净资产及资产负债率计算器</h3>
                   <p>把现金、投资、房产和负债放到一起，快速知道自己真正拥有多少净资产。</p>
                 </div>
                 <div class="calc-card__foot">
@@ -494,7 +494,7 @@
             <div class="site-footer__col">
               <h3>核心专栏</h3>
               <div class="site-footer__links">
-                <a href="/zh/calculators/loan/">贷款月供与总利息计算器</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与成本加价率计算器</a>
+                <a href="/zh/calculators/loan/">贷款月供与总利息计算器（等额本息对照表）</a><a href="/zh/calculators/prepayment/">提前还房贷计算器（缩短年限 vs 减少月供）</a><a href="/zh/calculators/sip-compound/">定投复利计算器（按月定投终值表）</a><a href="/zh/calculators/credit-card-interest/">信用卡月利息与年化APR计息计算器</a><a href="/zh/calculators/profit-margin/">销售净利润率与按成本加价百分比计算器</a>
               </div>
             </div>
 
@@ -516,7 +516,7 @@
           <div class="site-footer__bottom">
             <span>© 2026 CalcwiseHub. 保留所有权利。测算结果仅供参考，不构成投资、信贷或税务建议。</span>
             <span>
-              <a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a> ·
+              <!--email_off--><a href="mailto:contact@calcwisehub.com">contact@calcwisehub.com</a><!--/email_off--> ·
               <a href="/zh/guide/">公式与数据源核验</a>
             </span>
           </div>

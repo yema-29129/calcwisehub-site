@@ -36,7 +36,7 @@ Last verified: 2026-12-23
 - **等额本息与缩短年限怎么取舍？** 如果家庭现金流有波动或有更高回报的低风险去处，可优先保证月供安全垫；如果利率偏高且现金充裕，缩短年限或提前还本能显著削减总利息。
 - **结果包含房产税、物业费和房屋保险吗？** 基础本息计算仅涵盖银行贷款本金与利息，实际买房月度持有支出还应预留物业费、维修基金及当地房产税费。
 
-### [Loan Calculator: Monthly Payment & Total Interest](https://calcwisehub.com/calculators/loan/) / [贷款月供与总利息计算器](https://calcwisehub.com/zh/calculators/loan/)
+### [Loan Calculator: Monthly Payment & Total Interest](https://calcwisehub.com/calculators/loan/) / [贷款月供与总利息计算器（等额本息对照表）](https://calcwisehub.com/zh/calculators/loan/)
 
 #### USD worked example
 
@@ -184,7 +184,7 @@ Last verified: 2026-12-23
 
 - **什么人更适合降低月供？** 收入不稳定、准备生育、换工作或现金流压力较大的人，更适合优先降低月供。
 
-### [Home Affordability Calculator by Income & DTI](https://calcwisehub.com/calculators/mortgage-affordability/) / [买房预算与购房承受力计算器](https://calcwisehub.com/zh/calculators/mortgage-affordability/)
+### [Home Affordability Calculator by Income & DTI](https://calcwisehub.com/calculators/mortgage-affordability/) / [购房预算与房贷承受力计算器（按月收入反推）](https://calcwisehub.com/zh/calculators/mortgage-affordability/)
 
 #### USD worked example
 
@@ -262,7 +262,7 @@ Floor the payment ceiling at zero. At a zero interest rate, principal equals the
 
 - **银行审批额度就是我应该买的房价吗？** 不一定，审批额度和舒适承受力往往不是一回事。
 
-### [Rent vs Buy Break-Even Calculator](https://calcwisehub.com/calculators/rent-vs-buy/) / [租房还是买房划算计算器](https://calcwisehub.com/zh/calculators/rent-vs-buy/)
+### [Rent vs Buy Break-Even Calculator](https://calcwisehub.com/calculators/rent-vs-buy/) / [租房或买房成本对比计算器（含房屋估值）](https://calcwisehub.com/zh/calculators/rent-vs-buy/)
 
 #### USD worked example
 
@@ -344,7 +344,7 @@ For m payments made on a 360-month mortgage, remaining principal = M × [1 − (
 
 - **买房一定比租房划算吗？** 不一定。短期流动性和生活变动较大的阶段，租房往往更灵活。
 
-### [Home Down Payment & Loan-to-Value Calculator](https://calcwisehub.com/calculators/down-payment/) / [买房首付比例与月供计算器](https://calcwisehub.com/zh/calculators/down-payment/)
+### [Home Down Payment & Loan-to-Value Calculator](https://calcwisehub.com/calculators/down-payment/) / [买房首付比例与房贷月供计算器（多档对比）](https://calcwisehub.com/zh/calculators/down-payment/)
 
 #### USD worked example
 
@@ -570,7 +570,7 @@ Monthly payment decline = P × r / n. Total interest = (n + 1) × P × r / 2.
 
 - **等额本金一定更省钱吗？** 在同样本金和利率下，通常总利息更低，但不代表更适合所有人。
 
-### [Mortgage Rate Change & Refinance Payment Calculator](https://calcwisehub.com/calculators/mortgage-rate-change/) / [存量房贷利率调整月供差额计算器](https://calcwisehub.com/zh/calculators/mortgage-rate-change/)
+### [Mortgage Rate Change & Refinance Payment Calculator](https://calcwisehub.com/calculators/mortgage-rate-change/) / [存量房贷利率调整与月供利息差额计算器](https://calcwisehub.com/zh/calculators/mortgage-rate-change/)
 
 #### USD worked example
 
@@ -644,7 +644,7 @@ Monthly payment decline = P × r / n. Total interest = (n + 1) × P × r / 2.
 
 - **只看月供变化就够了吗？** 不够。月供决定当下压力，总利息变化决定长期成本。
 
-### [Piggyback & Split Mortgage Calculator (80-10-10)](https://calcwisehub.com/calculators/combination-loan/) / [公积金与商业组合贷款计算器](https://calcwisehub.com/zh/calculators/combination-loan/)
+### [Piggyback & Split Mortgage Calculator (80-10-10)](https://calcwisehub.com/calculators/combination-loan/) / [公积金与商业组合贷款月供及总利息计算器](https://calcwisehub.com/zh/calculators/combination-loan/)
 
 #### USD worked example
 
@@ -2060,7 +2060,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 
 - **应急金一定要放现金吗？** 至少核心部分应该保持高流动性和低波动，方便随时使用。
 
-### [Monthly Budget & Savings Rate Calculator](https://calcwisehub.com/calculators/monthly-budget/) / [月度收支预算与储蓄率计算器](https://calcwisehub.com/zh/calculators/monthly-budget/)
+### [Monthly Budget & Savings Rate Calculator](https://calcwisehub.com/calculators/monthly-budget/) / [家庭月度收支预算与结余储蓄率计算器](https://calcwisehub.com/zh/calculators/monthly-budget/)
 
 #### USD worked example
 
@@ -2136,7 +2136,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 
 - **预算是不是越细越好？** 不一定。先抓住几类大头支出，通常比把所有小额消费记得很细更有效。
 
-### [Net Worth Calculator: Assets, Liabilities & Debt Ratio](https://calcwisehub.com/calculators/net-worth/) / [个人与家庭净资产负债表计算器](https://calcwisehub.com/zh/calculators/net-worth/)
+### [Net Worth Calculator: Assets, Liabilities & Debt Ratio](https://calcwisehub.com/calculators/net-worth/) / [个人与家庭净资产及资产负债率计算器](https://calcwisehub.com/zh/calculators/net-worth/)
 
 #### USD worked example
 
@@ -2214,7 +2214,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 
 - **净资产是负数是不是很糟？** 不一定。买房初期、创业早期都可能出现负数，关键是趋势是否在改善。
 
-### [Savings Goal & Target Calculator: Monthly Deposit Plan](https://calcwisehub.com/calculators/savings-goal/) / [存钱目标每月需存多少钱计算器](https://calcwisehub.com/zh/calculators/savings-goal/)
+### [Savings Goal & Target Calculator: Monthly Deposit Plan](https://calcwisehub.com/calculators/savings-goal/) / [存钱目标月储蓄额计算器（按金额与期限倒推）](https://calcwisehub.com/zh/calculators/savings-goal/)
 
 #### USD worked example
 
@@ -2300,7 +2300,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 - **毛利率（Margin）和加价率（Markup）有什么区别？** 利润率 = 利润 ÷ 售价，加价率 = 利润 ÷ 成本。例如成本 100 卖 150，加价率是 50%，但毛利率只有 33.33%——报价时混淆两者极易导致亏损。
 - **谈薪或接单报价时为什么要先折算有效税负？** 累进税档、社保自付部分或流转税会让账面涨幅打折，用实发净现金流对比不同城市 Offer 或项目报价才不会误判。
 
-### [Hourly Paycheck & Net Take-Home Pay Calculator](https://calcwisehub.com/calculators/paycheck/) / [时薪与排班月到手工资计算器](https://calcwisehub.com/zh/calculators/paycheck/)
+### [Hourly Paycheck & Net Take-Home Pay Calculator](https://calcwisehub.com/calculators/paycheck/) / [时薪与排班工时换算税后月收入计算器](https://calcwisehub.com/zh/calculators/paycheck/)
 
 #### USD worked example
 
@@ -2374,7 +2374,7 @@ Round the months needed up to a whole month. Current coverage = current fund / m
 
 - **结果是精确工资单吗？** 不是，它更适合作为快速估算和比较。
 
-### [Income Tax & Salary Calculator: Monthly Take-Home Pay](https://calcwisehub.com/calculators/income-tax/) / [个人所得税与税后到手月薪计算器](https://calcwisehub.com/zh/calculators/income-tax/)
+### [Income Tax & Salary Calculator: Monthly Take-Home Pay](https://calcwisehub.com/calculators/income-tax/) / [个人所得税与五险一金扣除后月薪计算器](https://calcwisehub.com/zh/calculators/income-tax/)
 
 #### USD worked example
 
@@ -2475,7 +2475,7 @@ Use the first matching annual ceiling below. Net pay = gross pay − social or b
 - **为什么税后结果只是估算？** 因为各国税务制度、社保缴纳基数、专项扣除和个人情况可能不同。这个结果适合做初步判断，不等于最终薪资单。
 - **跨国求职时还能用吗？** 可以。它特别适合用来做相对比较，但正式决定前仍建议核对当地税务和雇主福利规则。
 
-### [Profit Margin & Markup Percentage Calculator](https://calcwisehub.com/calculators/profit-margin/) / [销售净利润率与成本加价率计算器](https://calcwisehub.com/zh/calculators/profit-margin/)
+### [Profit Margin & Markup Percentage Calculator](https://calcwisehub.com/calculators/profit-margin/) / [销售净利润率与按成本加价百分比计算器](https://calcwisehub.com/zh/calculators/profit-margin/)
 
 #### USD worked example
 
@@ -2549,7 +2549,7 @@ Use the first matching annual ceiling below. Net pay = gross pay − social or b
 
 - **利润率多少才算健康？** 没有绝对标准，要看行业、固定成本和增长阶段。
 
-### [Gross Margin & Unit COGS Profit Calculator](https://calcwisehub.com/calculators/gross-margin/) / [商品毛利率与进销差价计算器](https://calcwisehub.com/zh/calculators/gross-margin/)
+### [Gross Margin & Unit COGS Profit Calculator](https://calcwisehub.com/calculators/gross-margin/) / [商品毛利额、毛利率与售价对照计算器](https://calcwisehub.com/zh/calculators/gross-margin/)
 
 #### USD worked example
 
@@ -2623,7 +2623,7 @@ Use the first matching annual ceiling below. Net pay = gross pay − social or b
 
 - **毛利率高就一定赚钱吗？** 不一定，还要看投放、人工、租金和其他费用。
 
-### [Sales Tax & Out-the-Door Price Calculator](https://calcwisehub.com/calculators/sales-tax/) / [消费税与美国购物税后总价计算器](https://calcwisehub.com/zh/calculators/sales-tax/)
+### [Sales Tax & Out-the-Door Price Calculator](https://calcwisehub.com/calculators/sales-tax/) / [美国购物销售税与含税结账价格计算器](https://calcwisehub.com/zh/calculators/sales-tax/)
 
 #### USD worked example
 
@@ -2697,7 +2697,7 @@ Use the first matching annual ceiling below. Net pay = gross pay − social or b
 
 - **销售税一定是统一税率吗？** 不一定，不同州、城市和产品类别可能有差异。
 
-### [VAT Calculator (Add or Remove VAT Inclusive Price)](https://calcwisehub.com/calculators/vat/) / [增值税含税与不含税价互转计算器](https://calcwisehub.com/zh/calculators/vat/)
+### [VAT Calculator (Add or Remove VAT Inclusive Price)](https://calcwisehub.com/calculators/vat/) / [增值税含税报价、不含税价与税额计算器](https://calcwisehub.com/zh/calculators/vat/)
 
 #### USD worked example
 

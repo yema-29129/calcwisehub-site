@@ -8,9 +8,9 @@ const pages = {
       description: "Compare mortgage payments, compound investment growth and business profit margins in one place. Explore 36 calculators with formulas and CSV export.",
     },
     zh: {
-      title: "房贷复利与商业利润决策计算器",
+      title: "房贷月供、定投复利与商业利润决策计算器",
       h1: "房贷、复利和经营利润怎么算？",
-      description: "输入本金、利率或经营成本，马上试算房贷月供、定投复利和销售利润。再从36款计算器中选择适合的工具，查看公式、比较多组方案并导出表格。",
+      description: "输入本金、利率、投资金额或经营成本，即可试算房贷月供、定投复利与商品利润。从36款工具中找到适合的计算器，对照公开公式和示例核算结果，再逐项调整贷款年限、预期收益或售价，看看哪些条件最影响结果。测算在浏览器中完成，对比数据可导出为 CSV。",
     },
   },
   "/calculators/": {
@@ -20,9 +20,9 @@ const pages = {
       description: "Find a calculator by name or category. Browse 36 tools for home loans, retirement savings, credit card debt, take-home pay and business pricing.",
     },
     zh: {
-      title: "个人财务与商业计算器大全",
+      title: "个人财务与商业决策计算器大全（36款）",
       h1: "按用途查找个人财务与商业计算器",
-      description: "按名称搜索或分类浏览36款计算器，快速找到提前还贷、退休储蓄、信用卡计息、税后工资与商品定价工具。每款工具都附公式说明和多组测算对比。",
+      description: "按名称搜索或按主题浏览36款计算器，查找提前还贷、退休储蓄、信用卡利息、税后工资或商品定价工具。各工具提供预填算例和公式说明，可直接换成自己的数字，再用对照表观察利率、年限或成本变化带来的差异。输入在浏览器内计算，测算结果可导出为 CSV。",
     },
   },
   "/guide/": {
@@ -34,7 +34,7 @@ const pages = {
     zh: {
       title: "房贷摊销与复利IRR计算公式标准",
       h1: "如何核对房贷摊销、复利和内部收益率公式",
-      description: "从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随算例一次只改一个参数，找出两次测算结果不同的原因。",
+      description: "从等额本息月供、定投终值到内部收益率，逐项核对公式、利率单位和现金流日期。跟随贷款算例复算基准月供，了解零利率时如何处理，再固定本金和还款期数，对照单独调整利率后的差异。可导出对比表，并把未计入的费用与合同或账单逐项核对，避免混用计息口径。",
     },
   },
   "/guides/": {
@@ -44,9 +44,9 @@ const pages = {
       description: "Step-by-step answers to common money questions: how credit card interest works, where to find your APR, ETF fee drag, loan payoff math and retirement age.",
     },
     zh: {
-      title: "个人财务测算指南与高频问题解答",
+      title: "个人财务测算与常见账单计算实用指南",
       h1: "信用卡计息、贷款提前还款、ETF费率与退休测算实战指南",
-      description: "围绕日常高频财务疑问，用公开公式、真实账单规则和分步算例讲清信用卡月息与年化利率、贷款摊销省息、ETF管理费损耗及退休年龄资产测算。",
+      description: "用分步算例回答五个常见财务问题，包括信用卡月息怎么算、账单上的年化利率在哪、车贷和房贷月供如何复算、ETF 管理费如何影响终值，以及如何倒推退休所需资产。阅读公式和对照表后，可打开配套工具输入自己的余额、期限或预算，继续比较不同假设。",
     },
   },
   "/for-agents/": {
@@ -58,7 +58,7 @@ const pages = {
     zh: {
       title: "CalcwiseHub AI 智能体与大模型检索指南",
       h1: "AI 智能体如何检索和引用 CalcwiseHub",
-      description: "了解智能体读取计算器目录、公式语料和结构化数据的推荐顺序。通过 curl 和 JavaScript 示例获取默认结果，并引用对应的中英文计算器页面。",
+      description: "了解智能体读取计算器目录、公式语料与结构化数据的推荐顺序。先通过 llms.txt 定位工具，再用 JSON 数据或 OpenAPI 核对输入单位、默认假设与示例结果。页面附 curl 和 JavaScript 请求示例，方便找到对应的中英文原页并准确引用。",
     },
   },
   "/about/": {
@@ -70,7 +70,7 @@ const pages = {
     zh: {
       title: "关于 CalcwiseHub 与计算器设计原则",
       h1: "我们怎样设计和核对计算器",
-      description: "了解 CalcwiseHub 如何选取房贷、投资、家庭收支和经营定价场景，在浏览器内完成计算，并通过公开公式与多组对照表帮助你核对结果。",
+      description: "了解 CalcwiseHub 如何选取房贷、投资、家庭收支和经营定价场景，如何参照公开资料核对公式，并用标准财务函数和边界输入复算。页面说明对比表与 CSV 如何帮助留存结果，也解释为什么薪资、贷款余额和经营数据可以直接在浏览器内完成计算。",
     },
   },
   "/privacy/": {
@@ -82,7 +82,7 @@ const pages = {
     zh: {
       title: "隐私与 Cookie 政策 | CalcwiseHub",
       h1: "计算器如何处理输入数据和浏览偏好",
-      description: "了解 CalcwiseHub 怎样在浏览器中处理测算数据、保存主题偏好，以及分享链接可能包含的参数。查看网站访问统计和第三方广告的 Cookie 说明。",
+      description: "了解 CalcwiseHub 如何在浏览器中处理计算输入和保存主题偏好，及复制分享链接时哪些参数可能随网址带出。页面也说明访问统计与第三方广告可能使用的 Cookie，并提供 Google 和数字广告联盟的控制入口、反馈方式以及隐私问题联系邮箱。",
     },
   },
   "/terms/": {
@@ -94,7 +94,7 @@ const pages = {
     zh: {
       title: "服务使用条款 | CalcwiseHub",
       h1: "使用在线计算器前需了解的服务条款",
-      description: "查看 CalcwiseHub 在线财务工具的适用范围与责任限制，了解计算结果在个人规划和经营测算中的用途，以及签约或申报前需要复核的事项。",
+      description: "查看 CalcwiseHub 在线财务工具的使用条款，了解计算结果有哪些适用范围，如何在个人规划或经营测算中使用示例、参数分享链接和导出的 CSV，以及使用者应承担的核对责任。正式签约、交易或申报前，请用实际合同、账单或适用规则复核相关金额。",
     },
   },
   "/disclaimer/": {
@@ -106,7 +106,7 @@ const pages = {
     zh: {
       title: "财务与税务免责声明 | CalcwiseHub",
       h1: "财务与税务估算有哪些局限？",
-      description: "房贷月供、退休收益和税后工资估算可能与实际结果有差异。查看利率、手续费、市场波动和地区税务规则对测算的影响，以及正式决策前应核对的事项。",
+      description: "月供、退休储备与税后工资的估算会随利率、手续费、市场回报和地区税务规则变化。查看哪些成本可能没有纳入公开算例、示例利率怎样影响对比结果，以及什么时候应按合同、官方税务资料或专业意见复核。页面还说明这些估算在签约与申报前的适用边界。",
     },
   },
   "/contact/": {
@@ -118,7 +118,7 @@ const pages = {
     zh: {
       title: "联系我们与公式纠错 | CalcwiseHub",
       h1: "联系团队反馈公式问题或建议新工具",
-      description: "发现公式误差、地区默认值不合适，或想建议一款新工具？查看 CalcwiseHub 团队的联系邮箱，了解如何用示例参数和预期结果说明问题。",
+      description: "发现公式误差、地区默认值不合适，或希望增加一种测算场景？查看 CalcwiseHub 的联系邮箱及反馈方式。说明所用工具、地区与币种，附上能复现问题的示例参数、页面显示值和预期值，方便团队定位计算口径或显示问题。提交前可先把个人财务数字替换成示例值。",
     },
   },
   "/calculators/loan/": {
@@ -128,9 +128,9 @@ const pages = {
       description: "Free loan calculator for personal, auto and home loans. Enter amount, APR and term to see your exact monthly payment, total interest and CSV schedule.",
     },
     zh: {
-      title: "贷款月供与总利息计算器",
+      title: "贷款月供与总利息计算器（等额本息对照表）",
       h1: "贷款每月还多少，总利息是多少？",
-      description: "输入贷款本金、年利率和期限，算出每月应还金额、本息合计与利息占比。用不同还款年限和利率的对照表，比较车贷或个人贷款的月供与总成本。",
+      description: "输入贷款本金、年利率和还款期限，按等额本息公式算出固定月供、还款合计和总利息。对照不同利率或年限下的还款方案，查看延长期限能少付多少月供、又会增加多少利息。适合先比较车贷和个人贷款的报价，测算在浏览器内完成，对比表可下载为 CSV。",
     },
   },
   "/calculators/prepayment/": {
@@ -142,7 +142,7 @@ const pages = {
     zh: {
       title: "提前还房贷计算器（缩短年限 vs 减少月供）",
       h1: "提前还房贷，缩短年限还是减少月供？",
-      description: "房贷提前还一笔，月供能降多少，保持原月供又能提前多久结清？输入剩余本金、年限和提前还款金额，直接对比缩短年限与减少月供两种方案。",
+      description: "房贷提前还一笔后，是缩短期限省息多，还是减少月供更适合眼下的预算？填写剩余本金、利率、原期限与拟提前还款额，按剩余本金重新摊销，对照两种方案的月供、结清时间和总利息。可导出 CSV 带着结果核对银行的提前还款规则和实际手续费。",
     },
   },
   "/calculators/mortgage-affordability/": {
@@ -152,9 +152,9 @@ const pages = {
       description: "Estimate how much house you can afford from income, monthly debt, a target DTI and your down payment. Test how mortgage rates change your budget.",
     },
     zh: {
-      title: "买房预算与购房承受力计算器",
+      title: "购房预算与房贷承受力计算器（按月收入反推）",
       h1: "按月收入和负债反推买房预算",
-      description: "月收入能支撑多高的房价？填入月收入、每月还债金额、首付款和目标负债收入比，反推可承受月供与贷款额度，再比较不同房贷利率下的购房预算。",
+      description: "用税前月收入、每月其他债务、可用首付和目标负债收入比，倒推家庭能承担的房贷月供。再按贷款利率及期限折算贷款本金和购房预算，比较利率变化后同样的收入可以支持多高的总房价。可在浏览器里改写假设，并导出对比表留作看房、询价时参考。",
     },
   },
   "/calculators/rent-vs-buy/": {
@@ -164,9 +164,9 @@ const pages = {
       description: "Compare rent with a down payment and mortgage payments over the same years. Vary home price, loan rate and appreciation to test break-even assumptions.",
     },
     zh: {
-      title: "租房还是买房划算计算器",
+      title: "租房或买房成本对比计算器（含房屋估值）",
       h1: "住几年更划算？对比租房和买房的支出",
-      description: "打算在同一座城市住几年，租房还是买房划算？对比这段时间的累计租金、首付和月供支出，再调整房贷利率与房价涨幅，查看期末房屋估值。",
+      description: "计划在同一地点住几年，先算一遍租房和买房各要付多少。输入月租、房价、首付、贷款利率、持有年限和预期房价涨幅，对照累计租金、买房现金支出与期末房屋估值。可变更利率或涨幅做敏感度比较，并下载详细对比表格记录用于比较的假设和对应结果。",
     },
   },
   "/calculators/down-payment/": {
@@ -176,9 +176,9 @@ const pages = {
       description: "Compare down payment amounts and mortgage balances at different percentages. See how the share you finance affects your monthly principal and interest.",
     },
     zh: {
-      title: "买房首付比例与月供计算器",
+      title: "买房首付比例与房贷月供计算器（多档对比）",
       h1: "首付比例不同，房贷月供相差多少？",
-      description: "同一套房子首付两成、三成或四成，分别要准备多少钱？对照不同首付比例下的贷款本金，再按房贷利率和年限估算月供，安排购房后的现金储备。",
+      description: "同一套房付两成、三成或四成首付，购房时各要准备多少钱？填写房屋总价、首付比例、贷款利率与期限，先用房价减首付得出贷款本金，再按等额本息估算月供与总利息。对照不同首付比例下的现金需求和按月压力，可导出结果留作购房预算表的参考。",
     },
   },
   "/calculators/mortgage-amortized/": {
@@ -190,7 +190,7 @@ const pages = {
     zh: {
       title: "房贷等额本息计算器（含计算公式）",
       h1: "用等额本息公式计算固定房贷月供",
-      description: "等额本息为什么每月还款额相同，本金和利息占比却会变化？按房贷本金、利率和期数计算固定月供，查看摊销公式并比较不同期限下的利息总额。",
+      description: "填入房贷本金、年利率与贷款年限，按月利率和总期数计算等额本息的固定月供。查看每期为何先从剩余本金计算利息、再把月供差额用于还本，并用期限与利率对照表比较总利息的变化。选定方案后可导出 CSV，再同贷款合同上的月供和费用核对。",
     },
   },
   "/calculators/mortgage-principal/": {
@@ -202,7 +202,7 @@ const pages = {
     zh: {
       title: "房贷等额本金计算器（首月月供与递减表）",
       h1: "等额本金首月还多少，每月递减多少？",
-      description: "房贷选等额本金，首月还款压力有多大？按每月固定本金与剩余本金计息，算出首月、末月月供和每月递减额，并比较不同年限下的总利息。",
+      description: "输入房贷本金、年利率和期限，把本金平均分到每期，再按逐月下降的未还本金计算利息。查看等额本金的首月月供、末月月供、每月递减额及累计利息，改变利率或期限后查看核心结果表，估算前期压力。可将数据导出，用于和同期限的等额本息方案逐项比较。",
     },
   },
   "/calculators/mortgage-rate-change/": {
@@ -212,9 +212,9 @@ const pages = {
       description: "Enter your mortgage balance, remaining term and two rates to compare monthly payments and total interest before and after refinancing, excluding fees.",
     },
     zh: {
-      title: "存量房贷利率调整月供差额计算器",
+      title: "存量房贷利率调整与月供利息差额计算器",
       h1: "存量房贷利率调整后，月供能少多少？",
-      description: "房贷重定价后每月能少还多少钱？在剩余本金与期限不变的条件下，输入调整前后的贷款利率，查看两档月供、每月差额及剩余期限内的总利息变化。",
+      description: "存量房贷重定价前后每月能少还多少？在剩余本金和期限不变时分别代入新旧年利率，按等额本息重算两档月供，并比较剩余期限内利息总额的变化。可用对照表预演其他利率报价，导出测算结果后再跟银行通知核对生效日，方便更新家庭每月还款预算。",
     },
   },
   "/calculators/combination-loan/": {
@@ -224,9 +224,9 @@ const pages = {
       description: "Model an 80-10-10 piggyback mortgage or another loan split. Enter two balances and rates to compare each payment, combined cost and total interest.",
     },
     zh: {
-      title: "公积金与商业组合贷款计算器",
+      title: "公积金与商业组合贷款月供及总利息计算器",
       h1: "公积金贷款和商贷合起来每月还多少？",
-      description: "同时使用公积金贷款和商业贷款，如何计算总月供？分别填写两笔贷款的本金和利率，按相同还款年限测算各自月供、合计还款额和全期总利息。",
+      description: "公积金贷款和商业贷款同时办理时，分别输入两笔的本金及年利率，按共同期限各自计算等额本息月供，再汇总月供、总还款和累计利息。用对照表看两类贷款条件变动时合计负担如何改变，可把 CSV 留给家人一起复核公积金额度、商贷报价与现金预算。",
     },
   },
   "/calculators/sip-compound/": {
@@ -238,7 +238,7 @@ const pages = {
     zh: {
       title: "定投复利计算器（按月定投终值表）",
       h1: "每月定投加复利，到期能攒多少钱？",
-      description: "已有一笔本金，以后每月再投入一笔，多年后账户能有多少？输入定投金额、频率和预期年化收益率，查看不同期限的累计投入、复利收益和期末余额。",
+      description: "已有一笔本金，之后每月或每年继续定投，期末能积累多少钱？输入初始金额、定投金额、频率、预期年化收益率和投资年限，按期初供款与复利口径查看累计本金和投资增值。对照不同收益率或期限的期末资产，再导出 CSV 记录适合自己的长期计划。",
     },
   },
   "/calculators/401k/": {
@@ -250,7 +250,7 @@ const pages = {
     zh: {
       title: "401(k)退休账户与雇主匹配复利计算器",
       h1: "雇主匹配能让 401(k) 多积累多少？",
-      description: "每月投入一笔退休金，雇主再按比例配缴，退休时能积累多少？分别查看个人供款、雇主匹配金额与复利收益，比较不同月供款额下的账户余额。",
+      description: "在浏览器输入 401(k) 账户已有余额、个人月供款、雇主匹配条件、投资年限和预计年化回报，把个人与雇主的供款分别计入复利模型。查看累计供款与增值分别贡献多少，再用不同供款额下的账户余额评估预算变化。表格可导出，便于回头核对单位配缴规则。",
     },
   },
   "/calculators/roth-ira/": {
@@ -262,7 +262,7 @@ const pages = {
     zh: {
       title: "Roth IRA免税退休金增长计算器",
       h1: "逐年供款，Roth IRA 能积累多少收益？",
-      description: "输入 Roth IRA 现有余额、每年供款额与预计收益率，比较不同持有年限的累计供款和账户增值，了解满足合格提取条件时的免税收益。",
+      description: "输入 Roth IRA 已有余额、每年计划供款、持有年限和预期年化收益率，按期初供款的复利模型拆分本金与投资增长。可比较不同持有期限下的期末余额，并导出数据留存。实际供款资格、额度及合格提取的免税条件，应按账户规则和当年要求另行核对。",
     },
   },
   "/calculators/fire-retirement/": {
@@ -274,7 +274,7 @@ const pages = {
     zh: {
       title: "FIRE财务自由与4%法则退休计算器",
       h1: "按 4% 法则测算财务自由目标与退休年限",
-      description: "每年需要多少生活费，存够多少钱才有机会提前退休？用年支出和提取率反推财务自由目标，再结合现有资产、每年储蓄与预期回报估算达标年限。",
+      description: "先用退休后的全年支出除以目标提取率，算出 FIRE 所需的投资资产规模，再把现有资产、年度储蓄与预计回报代入复利模型，估算达标年限。通过分别调整提取率和储蓄额，判断计划对支出和回报假设的敏感度。可导出对照结果，按家庭预算更新假设。",
     },
   },
   "/calculators/retirement/": {
@@ -286,7 +286,7 @@ const pages = {
     zh: {
       title: "退休养老金目标与退休年龄储蓄缺口计算器",
       h1: "考虑通胀与目标退休年龄后，养老金还差多少钱？",
-      description: "退休后想维持现在的生活水平，需要准备多少养老金？考虑通胀、退休年龄与退休前后的收益率，对照所需资产和预计储蓄，算出退休资金缺口。",
+      description: "输入当前年龄、计划退休年龄、现有储蓄、每月新增储蓄和当前月开支，把通胀、退休前后投资回报纳入测算。然后比较退休时预计积累的资产和维持开支所需的金额，查看储蓄缺口。可调整退休年龄与储蓄投入，对照结果并下载数据备查，便于和家人一起更新规划。",
     },
   },
   "/calculators/etf-return/": {
@@ -298,7 +298,7 @@ const pages = {
     zh: {
       title: "ETF定投收益率与管理费损耗计算器",
       h1: "ETF 管理费会让定投收益少多少？",
-      description: "同样的本金和每月定投金额，基金费率相差一点，长期收益会差多少？按预期年化收益率扣除管理费，对照不同费率下的期末市值、累计投入和净收益。",
+      description: "输入起投金额、每月定投额、投资期限、预期年回报及 ETF 年度管理费，先扣除费率再计算定投复利。对照不同费率下的累计投入、期末市值与净收益，看看很小的费率差距经过多年能积累多少。可导出 CSV 比较候选基金，再核对基金文件中的其他费用。",
     },
   },
   "/calculators/dividend-reinvestment/": {
@@ -310,7 +310,7 @@ const pages = {
     zh: {
       title: "股息红利再投资（DRIP）复利计算器",
       h1: "股息再投资后，持股数量和市值怎么变？",
-      description: "收到股息后继续买入同一只股票，多年后会多出多少股？输入初始持股数、股息率与股价增速，逐年查看红利再投资后的持股数量和预计市值。",
+      description: "收到股息后继续买入同一只股票，持股数怎样增加？填写初始持股数、股价、股息率、预计股价增速和持有期，逐年查看回投后新增股份与预计市值。调整收益假设观察对长期复利的影响，并保存 CSV；试算按设定的分红和股价路径推演，便于比较多组结果。",
     },
   },
   "/calculators/dividend-yield/": {
@@ -322,7 +322,7 @@ const pages = {
     zh: {
       title: "股票股息率与年度分红现金流计算器",
       h1: "用每股分红计算股息率和全年股息收入",
-      description: "知道每股年度分红和当前股价，怎样算出股息率？输入持股数量估算全年现金分红，再查看股价变化时股息率如何波动，以及分红金额是否随之改变。",
+      description: "给定每股年度分红、当前股价与持股数量，先用每股股息除以股价计算股息率，再乘持股数估计全年现金分红。在每股派息固定时，对照不同价格下的收益率变化，分清报价波动和实际收到的分红。可导出对照数据，用公告中的实际派息额和发放频次另行核对。",
     },
   },
   "/calculators/cagr/": {
@@ -334,7 +334,7 @@ const pages = {
     zh: {
       title: "CAGR年复合增长率计算器（含公式）",
       h1: "从期初和期末金额算出年复合增长率",
-      description: "一笔投资几年间从本金涨到现在的金额，折算成年化收益率是多少？输入期初值、期末值和持有年限，按复合增长公式对比年化增速与累计回报。",
+      description: "输入投资的期初金额、期末金额和持有年限，用期末值与期初值之比开对应年数的方根，算出年复合增长率。把年化增速和累计回报放在一起看，再用对照表观察不同持有期或终值下的变化。可保存 CSV，用于比较投资项目或业务规模在不同周期的增长。",
     },
   },
   "/calculators/irr/": {
@@ -346,7 +346,7 @@ const pages = {
     zh: {
       title: "IRR内部收益率计算器（多期现金流）",
       h1: "用四年现金流求净现值为零时的内部收益率",
-      description: "项目期初投入、随后分年回款，怎样判断实际回报？填写初始投资和接下来四年的现金流，用净现值为零的条件求出内部收益率，并核对累计回款。",
+      description: "填写项目初始投资和后续四个等间隔年度的净现金流，计算使净现值等于零的内部收益率。结合累计回款、净收益与对照结果，观察调整回款条件后折现率如何变化。试算可在本地完成并导出数据；如分红和退出日期不等距，可改用同站的 XIRR 工具。",
     },
   },
   "/calculators/xirr/": {
@@ -358,7 +358,7 @@ const pages = {
     zh: {
       title: "XIRR非固定日期现金流年化收益率计算器",
       h1: "按实际收付款日期计算 XIRR 年化收益率",
-      description: "投资、分红和退出的日期间隔不固定，年化回报怎么算？按每笔资金实际进出日期和金额折现，核对持有天数、累计回款、净收益与不等期内部收益率。",
+      description: "填写初始投资、分红和退出款的日期与金额，以首笔现金流为起点按实际相隔天数折现，求净现值为零时的不等期年化收益率。核对实际持有天数、累计回款与净收益，调整金额或到账日期观察结果变化。测算在浏览器内完成，可导出按日期排序的现金流测算表备查。",
     },
   },
   "/calculators/inflation/": {
@@ -370,7 +370,7 @@ const pages = {
     zh: {
       title: "通货膨胀与未来现金购买力折算计算器",
       h1: "考虑通胀后，未来的钱相当于今天多少？",
-      description: "今天的生活费过几年需要准备多少？给定年通胀率和时间，计算维持同等购买力所需的未来金额，也能反过来查看一笔固定现金届时相当于今天多少钱。",
+      description: "输入现有金额、预计年通胀率和时间，算出未来需要多少钱才能维持相同购买力，也能反向查看一笔固定现金以今天的价格计值相当于多少。对比不同通胀率与年份的影响，把各档结果导出后可用于规划生活费、养老金或学费预算，并按自己的开销结构复核。",
     },
   },
   "/calculators/credit-card-interest/": {
@@ -382,7 +382,7 @@ const pages = {
     zh: {
       title: "信用卡月利息与年化APR计息计算器",
       h1: "信用卡月利息怎么算，滚动计息会多付多少？",
-      description: "信用卡欠款一个月要付多少利息？用账单余额和年利率分别按月利率与日利率试算，比较按月计息和按日计息30天的差额，再看多月未还的累计利息。",
+      description: "填入信用卡欠款余额和年利率，分别用年利率除以12和除以365计算月息与日息，比较固定一个月和30天账期的计息差异。还可查看余额持续未还时的累计利息，并导出测算数据。对照账单时，请把平均每日余额、免息期和发卡行的实际计息规则纳入核算。",
     },
   },
   "/calculators/credit-card-minimum/": {
@@ -394,7 +394,7 @@ const pages = {
     zh: {
       title: "信用卡最低还款利息与还清时间计算器",
       h1: "信用卡一直只还最低额，多久才能还清？",
-      description: "信用卡每月只还最低还款额，最终要多付多少利息？输入欠款本金、年利率和最低还款比例，查看首月应还额、预计还清月数与累计利息。",
+      description: "每个月只还信用卡最低额，会多花多少利息？输入欠款、年利率和最低还款比例，按剩余余额逐月计息，同时考虑最低还款额下限，估算首月应还、还清月数及总利息。可调整最低还款条件，把各档还款方案导出为 CSV，选择能长期承担的月度还款额。",
     },
   },
   "/calculators/credit-card-installment/": {
@@ -406,7 +406,7 @@ const pages = {
     zh: {
       title: "信用卡账单分期手续费与真实成本计算器",
       h1: "信用卡账单分期，每期还多少、总共花多少？",
-      description: "信用卡账单分期的月手续费率很低，总费用也低吗？输入分期金额、期数、月费率和一次性费用，对照每期还款、累计手续费与费用占本金的比例。",
+      description: "填写账单分期金额、期数、每月手续费率和一次性费用，拆开看每期本金及手续费，并比较总费用占分期本金的比例。用不同期数或费率的结果权衡月度压力与总成本，把对照表带去核对银行报价及提前结清条款。输入留在浏览器中，便于用账单数字试算。",
     },
   },
   "/calculators/debt-ratio/": {
@@ -418,7 +418,7 @@ const pages = {
     zh: {
       title: "负债收入比（DTI）安全线计算器",
       h1: "每月还债占收入多少？算一算负债收入比",
-      description: "把每月还款总额除以税前月收入，算出负债收入比和扣除还款后的余额。对照不同收入与债务水平下的结果，判断新增贷款会给每月预算带来多大压力。",
+      description: "将房贷、车贷和分期账款等每月需还的债务合计除以税前月收入，算出负债收入比，并查看税前收入扣除这些还款后的余额。参照表中的风险区间，调整还款额估算新增贷款会让比例上升多少。可导出数据比较预算，核对时也应区分机构采用的收入和债务认定口径。",
     },
   },
   "/calculators/emergency-fund/": {
@@ -430,7 +430,7 @@ const pages = {
     zh: {
       title: "家庭紧急备用金目标与存钱周期计算器",
       h1: "家庭备用金能撑几个月，多久能存够？",
-      description: "如果收入暂时中断，现有存款能维持几个月的基本生活？按照每月必要支出和目标保障月数计算备用金，再根据现有余额与每月储蓄估算补齐时间。",
+      description: "填入房租、食品、交通等每月必要开支的合计额，与希望保障的月数相乘，算出家庭应急储备目标。再用现有备用金和每月新增储蓄算出缺口与补齐时间。对照不同覆盖月数的目标额，用 CSV 留存几档计划，方便收入波动或固定支出变化时重新安排。",
     },
   },
   "/calculators/monthly-budget/": {
@@ -440,9 +440,9 @@ const pages = {
       description: "Build a monthly budget from take-home pay, housing, food and transport. Calculate your savings rate and see how a change in rent affects cash left over.",
     },
     zh: {
-      title: "月度收支预算与储蓄率计算器",
+      title: "家庭月度收支预算与结余储蓄率计算器",
       h1: "每月收支结余多少，储蓄率有多高？",
-      description: "工资到账后，扣除房租、餐饮、交通和其他开销，还能剩多少钱？按月梳理各项支出，算出收支结余、住房占比与储蓄率，再对比房租变化的影响。",
+      description: "按月记录可支配收入，以及住房、餐饮、交通等支出项目，计算总支出、现金结余、住房支出占比和储蓄率。查看分类支出表，逐档调整房租并比较还能留下的余额，方便评估搬家或重新分配预算的影响。个人收支在浏览器计算，结果可导出供下月安排预算时核对。",
     },
   },
   "/calculators/net-worth/": {
@@ -452,9 +452,9 @@ const pages = {
       description: "Calculate your personal net worth by adding cash, investments and property minus all debts. Track your debt-to-asset ratio and export a clean CSV.",
     },
     zh: {
-      title: "个人与家庭净资产负债表计算器",
+      title: "个人与家庭净资产及资产负债率计算器",
       h1: "盘点家庭资产、负债和净资产",
-      description: "把家庭现金、存款、投资和房产等资产逐项汇总，再扣除房贷及其他负债，算出家庭净资产和资产负债率。调整投资市值，查看资产负债表如何变化。",
+      description: "逐项填入现金、存款、投资和房产等资产，再扣除房贷和其他负债，汇总家庭净资产与资产负债率。可先改动投资市值，再用净资产结构表观察资产和负债所占比例如何改变，并导出一份同日口径的记录，留待月末或换年与上次数据比较，测算过程在本地浏览器中完成。",
     },
   },
   "/calculators/savings-goal/": {
@@ -464,9 +464,9 @@ const pages = {
       description: "Set a savings goal and deadline to calculate your exact monthly deposit. Factor in current savings and APY compound interest across timelines.",
     },
     zh: {
-      title: "存钱目标每月需存多少钱计算器",
+      title: "存钱目标月储蓄额计算器（按金额与期限倒推）",
       h1: "想按时存够目标金额，每月需要存多少？",
-      description: "为首付、旅行或学费定好金额和期限后，每月要存多少钱？结合已有存款和预期年化收益率倒推月储蓄额，比较提前或推迟达标时间对预算的影响。",
+      description: "把首付、旅行或学费的目标金额、已有存款和准备期限填入工具，用预期年化收益率倒推每月需要存多少。对比提早或延后达标时月存款的变化，也可换成零收益假设检查只靠存款能否达成。可导出各档月存额，再按自己的工资和固定支出选定能够持续执行的一档。",
     },
   },
   "/calculators/paycheck/": {
@@ -476,9 +476,9 @@ const pages = {
       description: "Convert an hourly wage and weekly hours into gross and take-home pay. Adjust withholding and weeks per month to compare the value of different shifts.",
     },
     zh: {
-      title: "时薪与排班月到手工资计算器",
+      title: "时薪与排班工时换算税后月收入计算器",
       h1: "按时薪和每周排班算出月到手工资",
-      description: "时薪不变，每周多排几个小时班，一个月能多拿多少钱？按每周工时和月均周数换算税前工资，再扣除预估税费，对比不同排班下的月到手收入。",
+      description: "填写时薪、每周工时、月均周数和预估扣缴比例，先按排班换算税前收入，再估算每月到账的工资。可比较不同工时下税前与税后金额，评估兼职、增班或改班对整月预算的影响。测算在浏览器进行，导出表后可结合实际工资单上的代扣的各项税费逐项复核。",
     },
   },
   "/calculators/income-tax/": {
@@ -488,9 +488,9 @@ const pages = {
       description: "Free salary tax calculator to estimate monthly income tax and net take-home pay after pre-tax benefits and deductions under illustrative tax brackets.",
     },
     zh: {
-      title: "个人所得税与税后到手月薪计算器",
+      title: "个人所得税与五险一金扣除后月薪计算器",
       h1: "固定月薪扣除个税和五险一金后到手多少？",
-      description: "输入税前月薪、个人承担的五险一金与专项附加扣除，按简化累进税率估算个人所得税。对照应纳税所得额、预估税额和预计到手工资，比较调薪前后差异。",
+      description: "输入税前月薪、个人缴纳的五险一金和专项附加扣除，在收入稳定的假设下按简化的累进税率估计月均个税和到手工资。可对照不同薪资的应纳税所得额、税额及实发金额，并导出表格。若有奖金、收入波动或年度汇算差异，应结合当年适用的税务规则复算。",
     },
   },
   "/calculators/profit-margin/": {
@@ -500,9 +500,9 @@ const pages = {
       description: "Calculate profit from revenue and total cost. Compare the profit margin and markup formulas to see how each percentage changes when you adjust pricing.",
     },
     zh: {
-      title: "销售净利润率与成本加价率计算器",
+      title: "销售净利润率与按成本加价百分比计算器",
       h1: "销售净利润率和成本加价率有什么区别？",
-      description: "同样赚一笔钱，为什么销售利润率和成本加价率不一样？输入营业收入与总成本，算出净利润，再按收入和成本两个分母对照公式，核对报价空间。",
+      description: "输入销售收入与总成本，先算利润金额，再分别用收入和成本作分母计算销售利润率与成本加价率。按不同收入与成本组合对照两个比例，判断调价或成本上涨会吃掉多少利润。可导出 CSV 留存报价假设，也可用实际经营数据在浏览器中重复测算。",
     },
   },
   "/calculators/gross-margin/": {
@@ -512,9 +512,9 @@ const pages = {
       description: "Subtract unit cost from selling price to find gross profit per item. Compare gross margin at different prices and see how higher COGS affects your margin.",
     },
     zh: {
-      title: "商品毛利率与进销差价计算器",
+      title: "商品毛利额、毛利率与售价对照计算器",
       h1: "一件商品能赚多少毛利，毛利率怎么算？",
-      description: "商品进价和售价相差多少，毛利率就是多少吗？输入单件售价和直接进货成本，分清每件商品的毛利额与毛利率，再用不同售价对照表核对促销空间。",
+      description: "填写商品单件售价和直接进货成本，用售价减成本算单件毛利，再用毛利除以售价得到毛利率。对照不同售价下的单件毛利和毛利率，测算促销折扣还能留下多少空间。可下载数据供定价复核，估算最终净利润时另外扣除租金、广告投放和其他经营费用。",
     },
   },
   "/calculators/sales-tax/": {
@@ -524,9 +524,9 @@ const pages = {
       description: "Add state and local sales tax to a listed price to estimate your checkout total. Compare tax rates and export a breakdown of price, tax and final cost.",
     },
     zh: {
-      title: "消费税与美国购物税后总价计算器",
+      title: "美国购物销售税与含税结账价格计算器",
       h1: "美国购物加上销售税后实际要付多少？",
-      description: "美国购物时看到的标价通常未含销售税。输入税前价格和适用的州及地方合计税率，查看应付税额、结账总价，再对比不同地区税率下的采购成本。",
+      description: "输入美国购物的税前标价和适用的州及地方合计销售税率，用税前价格乘税率算出应付税额，再核对结账总价。对比不同税率下同一商品的采购成本，必要时导出对照数据用于估算跨州采购预算或核对报价。税率与豁免条件需按交易地点和商品类型单独确认。",
     },
   },
   "/calculators/vat/": {
@@ -536,9 +536,9 @@ const pages = {
       description: "Calculate VAT on a net price and check the formula for removing VAT from a gross amount. Compare invoice totals at different rates and export a CSV.",
     },
     zh: {
-      title: "增值税含税与不含税价互转计算器",
+      title: "增值税含税报价、不含税价与税额计算器",
       h1: "开票时含税价和不含税价怎么换算？",
-      description: "开票报价时，已知不含税金额怎样加税，拿到含税总价又怎样反推税额？输入金额和增值税率，查看价税合计、反算公式与不同税率下的报价对照表。",
+      description: "填写含税或不含税金额与适用增值税率，用乘法从净价计算含税总价，或用除法从报价还原不含税金额，再核对税额。可调整税率并核对每次测算的价税拆分，导出 CSV 给采购或开票环节复核。工具按填入的税率试算，便于比较不同商品或服务的价税明细报价。",
     },
   },
   "/calculators/exchange-rate/": {
@@ -550,7 +550,7 @@ const pages = {
     zh: {
       title: "跨境外汇汇率换算与结汇金额计算器",
       h1: "按不同汇率换算跨境结汇到账金额",
-      description: "跨境收款时，银行或平台的报价相差一点，结汇金额会差多少？输入原币金额和实际兑换汇率，查看折算结果，再比较汇率上下浮动对到账金额的影响。",
+      description: "跨境收付款时填入原币金额和银行或平台实际报价，按输入汇率折算目标币种的到账金额。通过汇率上下浮动的对照表，比较同一笔款在不同报价下相差多少，并把结果导出留档。准备换汇前，可另行核对报价方向、到账币种与平台单列的跨境汇款手续费。",
     },
   },
 };

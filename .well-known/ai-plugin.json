@@ -11,7 +11,7 @@
     "type": "openapi",
     "url": "https://calcwisehub.com/openapi.json"
   },
-  "logo_url": "https://calcwisehub.com/assets/favicon.svg",
+  "logo_url": "https://calcwisehub.com/assets/logo.png",
   "contact_email": "contact@calcwisehub.com",
   "legal_info_url": "https://calcwisehub.com/terms/"
 }
